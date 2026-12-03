@@ -389,13 +389,13 @@ def main():
 
     # ------------------------------------------------------------------ Manifests Table (7 hard-pinned manifests + RAGE.md)
     manifest_meta = [
-        ("v4", r"Step~1 gap ($]0,\Sigma]$)", r"\texttt{%s}" % tt("REVIEW-FIXES-2026-11-29.md")),
-        ("v6", r"Step~2 near-threshold ($]\Sigma,1.2\Sigma]$)", r"\texttt{%s}" % tt("REVIEW-FIXES-2026-11-29.md")),
-        ("GATE3", r"Gate~3 ($]1.2\Sigma,1.25\Sigma]$)", r"\texttt{%s}" % tt("REVIEW-MID-GATE3-2026-12-02.md")),
-        ("PHASE2_V2", r"Phase~2~v2 ($[5/4,79/20]\cup[9/2,34/5]$)", r"v2 freeze (S4/S5/S10; audit pending)"),
-        ("THRESH4_V2", r"$4\Sigma$ bridge~v2 ($[79/20,9/2]$)", r"v2 freeze (S4/S5/S10; audit pending)"),
-        ("CELLS_V3", r"Scalar trace v3 + Z0 ($[34/5,800]$)", r"v3 freeze (S9/S10; audit pending)"),
-        ("TAIL_V3", r"Uniform tail v3 ($[800,\infty[$)", r"v3 freeze (S9/S10; audit pending)"),
+        ("v4", r"Step~1 gap ($]0,\Sigma]$)", r"internal reviews; cross-model audits (2~Dec)"),
+        ("v6", r"Step~2 near-threshold ($]\Sigma,1.2\Sigma]$)", r"internal reviews; cross-model audits (2~Dec)"),
+        ("GATE3", r"Gate~3 ($]1.2\Sigma,1.25\Sigma]$)", r"internal reviews; cross-model audits (2~Dec)"),
+        ("PHASE2_V2", r"Phase~2~v2 ($[5/4,79/20]\cup[9/2,34/5]$)", r"re-audit (3~Dec): 36/36 exact replays; no cell recomputed"),
+        ("THRESH4_V2", r"$4\Sigma$ bridge~v2 ($[79/20,9/2]$)", r"re-audit (3~Dec): 6/6 exact replays; cell \texttt{c3} recomputed"),
+        ("CELLS_V3", r"Scalar trace v3 + Z0 ($[34/5,800]$)", r"re-audit (3~Dec): 980/980 cells recomputed bit for bit"),
+        ("TAIL_V3", r"Uniform tail v3 ($[800,\infty[$)", r"re-audit (3~Dec): full rerun, bit for bit"),
     ]
     man_tex = []
     for key, desc, rev in manifest_meta:
@@ -405,8 +405,8 @@ def main():
             % (desc, tt(mi["path"]), str(mi["files_total"]), mi["sha256"][:8], rev)
         )
     man_tex.append(
-        r"Step~3 RAGE proof & \texttt{%s} & 1 & \texttt{%s} & \texttt{%s} \\"
-        % (tt("damping/rage/RAGE.md"), m["FullRageSha"], tt("REVIEW-RAGE-2026-12-01.md"))
+        r"Step~3 RAGE note & \texttt{%s} & 1 & \texttt{%s} & revised 3~Dec to agree with \S\ref{sec:rage} \\"
+        % (tt("damping/rage/RAGE.md"), m["FullRageSha"])
     )
     with open(os.path.join(GEN, "manifests_table.tex"), "w", encoding="utf-8") as f:
         f.write("\n".join(man_tex) + "\n")

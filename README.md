@@ -2,7 +2,7 @@
 
 Computer-assisted proof of **unconditional radial linear gravitational Landau damping (RAGE time-averaged field decay)** for the purely self-gravitating isotropic $k = 3/2$ Lane--Emden polytrope (for every central depth $\kappa > 0$) **without an external central point mass**.
 
-- **Manuscript:** [`paper_full/main.pdf`](paper_full/main.pdf) (102 pages; LaTeX source in [`paper_full/main.tex`](paper_full/main.tex))
+- **Manuscript:** [`paper_full/main.pdf`](paper_full/main.pdf) (107 pages; LaTeX source in [`paper_full/main.tex`](paper_full/main.tex))
 - **Binary Artifact Archive (GitHub Release):** [`v1.0.0-rc1`](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/tag/v1.0.0-rc1) *(Zenodo DOI pending final review)*
 
 ---
@@ -45,12 +45,22 @@ python3 -I paper_full/scripts/verify_all_0_inf.py
 
 `verify_all_0_inf.py` fails closed and exits `0` only after verifying:
 - all **7 hard-pinned SHA-256 manifests** (`1,307/1,307` entries, exact entry counts and manifest digests) plus `damping/rage/RAGE.md`;
-- **exact-`Fraction` Collatz--Wielandt replay** (zero BLAS) directly from all **42 archived `.npz` operator matrices** (`36` Phase 2 v2 + `6` `$4\Sigma$` bridge v2);
+- **exact-`Fraction` Collatz--Wielandt replay** (zero BLAS) directly from all **42 archived `.npz` operator matrices** (`36` Phase 2 v2 + `6` `$4\Sigma$` bridge v2), with exact symmetry of every stored matrix checked;
 - independent file and content SHA-256 verification of both archived local ARM64 orbit-box caches (`L512` `5f5efad0...` and `L1024` `87d8e4bb...`) across all 980 scalar trace cells;
 - **strict disjoint-interior exact-`Fraction` tiling** (`prev.x_hi == cur.x_lo`, zero gaps and zero overlaps) across all **1,034 certified cells** on $]0, \infty[$;
 - Step 2 `v6` threshold row equality, $c_E$-region preconditions ($T_c > \xi T_0$, $T_{c,2} > \xi_2 T_0$), Lemma M `src_v3/qeval.py` provenance, and exact-`Fraction` uniform tail closure ($800 - \mathrm{total}^2 > 111.2097$).
 
-*(Note: `verify_all_0_inf.py` verifies frozen manifests, archived caches, exact-rational tiling, and exact-rational Collatz--Wielandt replays on stored matrices; see `paper_full/main.tex` §18 for full from-scratch recomputation commands for every regime.)*
+*(Note: `verify_all_0_inf.py` verifies frozen manifests, archived caches, exact-rational tiling, and exact-rational Collatz--Wielandt replays on stored matrices. It does not recompute the cell bounds: scalars such as each scalar cell's β and the tail's X term are read from the hash-pinned records, so a pass shows that the pinned records are consistent and close, not that they have been reproduced. The certificate programs that recompute them are named in `paper_full/main.tex` §18.)*
+
+---
+
+## Review Status
+
+All reviews so far were carried out by AI agents, not by human referees (details in `paper_full/main.tex` §18, "Checks, not part of the proofs").
+
+- Two cross-model audits on 2 December 2026 (OpenAI Codex and Claude) found that the freeze of that date did **not** establish the eigenvalue exclusion: the scalar trace engine combined two bounds by a maximum where a sum is required, and one cell then failed. The `phase2_v2`, `phase2_t4_v2`, `cells_v3` and `tail/v3` freezes are the repair.
+- A Claude re-audit on 3 December 2026 recomputed all 980 scalar cells, both orbit-box caches, the tail certificate and Lemma M bit for bit, and replayed all 42 stored matrices in exact arithmetic; it found no defect that makes a recorded bound unsound. It did not recompute the 36 Phase 2 cells, and all reruns were on the builder's machine.
+- A Codex re-audit of the repaired freezes was in progress when this version was prepared. The paper text and master verifier changed after the Claude re-audit and have not been re-reviewed.
 
 ---
 
@@ -65,7 +75,7 @@ cd paper_full && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflat
 
 ## Repository Layout
 
-- `paper_full/` — Unified 102-page manuscript (`main.tex`, `main.pdf`, `refs.bib`), automated extractors, master verifier `verify_all_0_inf.py`, and frozen manifest (`32/32` OK).
+- `paper_full/` — Unified 107-page manuscript (`main.tex`, `main.pdf`, `refs.bib`), automated extractors, master verifier `verify_all_0_inf.py`, and frozen manifest (`32/32` OK).
 - `damping/cert/` — Frozen Step 1 (`v4` + `src_v3`) enclosure engine and gap certificates ($]0, \Sigma]$).
 - `damping/embedded_cert/v6/` — Frozen Step 2 near-threshold certifier ($]\Sigma, 1.2\Sigma]$).
 - `damping/embedded_cert/mid/` — Gate 3 (`]1.2\Sigma, 1.25\Sigma]`), Phase 2 v2 (`phase2_v2/`), and `$4\Sigma$` bridge v2 (`phase2_t4_v2/`).

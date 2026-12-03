@@ -45,7 +45,7 @@ PINNED_ARBPREP_CONTENT_SHA256 = (
     "7d7f04a27a5f82c206b47a59e0e74d70a509a45d1ce2e68929fe3f3f31139663"
 )
 PINNED_RAGE_MD_SHA256 = (
-    "6e1add396de6648cc96d1be96ea3d37e84001bd26a39b5a267597ed7a04cf4f0"
+    "8f2cb29af2a98ffd9dfe92756b5acff374518cc569f5f6423a8e2fdfb226c7ad"
 )
 PINNED_LEMMA_M_JSON = "damping/tail/v3/records/records_supm_Ny400_Nv800_M16384.json"
 PINNED_LEMMA_M_A1_FR = Fr(4.545780128773522)
@@ -231,6 +231,10 @@ def _exact_cw_from_matrix(A, v=None):
         raise ValueError("invalid matrix shape/dtype for exact CW: %r %r" % (A.shape, A.dtype))
     if not (np.all(np.isfinite(A)) and np.all(A >= 0.0)):
         raise ValueError("non-finite or negative entry in matrix for exact CW")
+    # Symmetry is NOT required of A here. The callers check that every stored U matrix is exactly
+    # symmetric, so B = D U D is symmetric and lambda_max(B) = rho(B); A is the entrywise upward
+    # rounding of B (0 <= B <= A; A itself is not bit-symmetric because of the rounding order),
+    # hence rho(B) <= rho(A) <= max_i (A v)_i / v_i for any v > 0.
     nr = A.shape[0]
     if v is None:
         sym = _up(0.5 * _up(A + A.T))
@@ -483,8 +487,13 @@ def verify_cellbox_caches():
             errors.append("cellbox %s meta lattice mismatch: %s" % (spec["filename"], meta))
         h = hashlib.sha256()
         for k in sorted(arrs):
+            a_c = np.ascontiguousarray(arrs[k])
+            # NaN is never a valid bound.  +inf is legitimate in upper-bound arrays (N0_1 = +inf means
+            # "cell-0 bound does not apply"), so only NaN is rejected here.
+            if np.issubdtype(a_c.dtype, np.floating) and np.any(np.isnan(a_c)):
+                errors.append("cellbox %s array %s contains NaN" % (spec["filename"], k))
             h.update(k.encode())
-            h.update(np.ascontiguousarray(arrs[k]).tobytes())
+            h.update(a_c.tobytes())
         csha = h.hexdigest()
         if csha != spec["content_sha256"]:
             errors.append(
@@ -908,6 +917,9 @@ def _verify_single_phase2_v2_cell(rel, expected_n_res=None):
                     if arr.shape != (nr, nr) or arr.dtype != np.float64 or not (np.all(np.isfinite(arr)) and np.all(arr >= 0.0)):
                         errors.append("invalid matrix %s in %s" % (k, npz_rel))
                         npz_ok = False
+                    elif not np.array_equal(arr, arr.T):
+                        errors.append("non-symmetric matrix %s in %s" % (k, npz_rel))
+                        npz_ok = False
             if "D" not in z:
                 errors.append("missing D in %s" % npz_rel)
                 npz_ok = False
@@ -928,8 +940,8 @@ def _verify_single_phase2_v2_cell(rel, expected_n_res=None):
                     cw_rep_q = _exact_cw_from_matrix(A_all)
                     if not (cw_rep_q + exact_sup_strip < 1):
                         errors.append("replayed exact-Fr CW + strip >= 1 (%s)" % ceil_dec(cw_rep_q + exact_sup_strip, 10))
-                    if cw_rep_q > cw_op_q + Fr(1, 10 ** 10):
-                        errors.append("replayed exact-Fr CW exceeds stored cw_op_all by > 1e-10")
+                    if abs(cw_rep_q - cw_op_q) > Fr(1, 10 ** 10):
+                        errors.append("replayed exact-Fr CW differs from stored cw_op_all by > 1e-10")
 
     cw_eff_q = max(cw_op_q, exact_cw_q, cw_rep_q) if cw_rep_q is not None else max(cw_op_q, exact_cw_q)
     tot_q = cw_eff_q + exact_sup_strip
@@ -1132,6 +1144,9 @@ def verify_thresh4_v2():
                         arr = z[k]
                         if arr.shape != (nr, nr) or arr.dtype != np.float64 or not (np.all(np.isfinite(arr)) and np.all(arr >= 0.0)):
                             errors.append("%s invalid matrix %s in %s" % (name, k, npz_rel))
+                            npz_ok = False
+                        elif not np.array_equal(arr, arr.T):
+                            errors.append("%s non-symmetric matrix %s in %s" % (name, k, npz_rel))
                             npz_ok = False
                 for k, pos_strict in (("D", False), ("cw_v", True)):
                     if k not in z:
@@ -1466,14 +1481,21 @@ def verify_tail_v3():
     contrib = z["contrib"]
     if not (np.all(np.isfinite(contrib)) and np.all(contrib >= 0.0) and contrib.size == d["nboxes"]):
         errors.append("tail_v3 npz contrib invalid")
-    sum_c_q = sum((Fr(float(x)) for x in contrib), Fr(0))
-    bw_npz_q = Fr(8) * Fr(d["T0_hi"]) * sum_c_q
+        sum_c_q = Fr(0)
+        bw_npz_q = Fr(0)
+    else:
+        sum_c_q = sum((Fr(float(x)) for x in contrib), Fr(0))
+        bw_npz_q = Fr(8) * Fr(d["T0_hi"]) * sum_c_q
     bw_json_q = Fr(d["B_Wprime"])
     if bw_json_q < bw_npz_q:
         errors.append("json B_Wprime below exact npz sum")
     a1_q = Fr(d["A_beta"])
     if a1_q != Fr(lm["A1_upper"]):
         errors.append("tail_v3 A_beta != Lemma M A1_upper")
+    if Fr(d["beta"]) != 1:
+        errors.append("tail_v3 beta != 1 (A_beta = A_1 requires beta = 1)")
+    if Fr(d["T0_hi"]) != Fr(lm["T0_hi"]):
+        errors.append("tail_v3 T0_hi != Lemma M T0_hi")
     x_q = Fr(d["X"])
     tot_q = a1_q + max(bw_npz_q, bw_json_q) + x_q
     lam_q = Fr(d["Lam_over_Sigma"])
