@@ -16,7 +16,7 @@
   ],
   "macros": {
     "FullArbCacheSha": "7d7f04a2",
-    "FullRageSha": "6e1add39",
+    "FullRageSha": "8f2cb29a",
     "CellboxFiveSha": "5f5efad0",
     "CellboxTenSha": "87d8e4bb",
     "CellboxFiveFileSha": "738407d2",
@@ -1677,7 +1677,7 @@
       "ok": true,
       "errors": [],
       "path": "damping/rage/RAGE.md",
-      "sha256": "6e1add396de6648cc96d1be96ea3d37e84001bd26a39b5a267597ed7a04cf4f0",
+      "sha256": "8f2cb29af2a98ffd9dfe92756b5acff374518cc569f5f6423a8e2fdfb226c7ad",
       "provenance": "Pure analytic proof (0 computer assistance; reviewed ACCEPT)"
     }
   }

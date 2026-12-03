@@ -41,6 +41,18 @@ EXTRA_GIT_FILES = [
     "damping/cert/src_v3/ivl.py",
     "damping/cert/src_v3/kernel.py",
     "damping/cert/src_v3/run.py",
+    # Cited by hash in the paper's Tables 16-18 (or by path in Section 10) but listed in no manifest
+    "damping/embedded_cert/boxwise_dec.py",
+    "damping/embedded_cert/boxwise_off.py",
+    "damping/embedded_cert/boxwise_v2.py",
+    "damping/embedded_cert/threshold_cell.py",
+    "damping/embedded_cert/theorem_T_sum.py",
+    "damping/embedded_cert/logs/colab_emb3/records_boxwise_dec_A2d_L1024_nr512_ew.json",
+    "damping/embedded_cert/logs/colab_emb3/records_boxwise_dec_A3_L1024_nr512_ew.json",
+    "damping/cert/runs/v3_k3_2_L1024_nr512_ew.npz",  # binary: goes to the artifact tarball
+    "damping/probe/out_grade_poly_a.jsonl",
+    "damping/probe/out_grade_poly_b.jsonl",
+    "damping/probe/out_grade_poly_c.jsonl",
 ]
 
 V6_TOTAL_JSONS = [
