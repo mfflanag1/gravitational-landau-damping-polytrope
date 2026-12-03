@@ -1,0 +1,31 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# macOS & editor noise
+.DS_Store
+._*
+
+# LaTeX intermediates (keep paper_full/main.pdf and paper_full/generated/)
+paper_full/*.aux
+paper_full/*.bbl
+paper_full/*.blg
+paper_full/*.log
+paper_full/*.out
+paper_full/*.toc
+paper_full/*.fls
+paper_full/*.fdb_latexmk
+
+# Large binary artifacts & release tarballs (hosted on GitHub Releases / Zenodo;
+# restored to exact manifest paths via `python3 scripts/fetch_artifacts.py`)
+release_dist/
+*.npz
+*.npy
+*.tgz
+period/cert/colab_n64000/*.jsonl
+period/cert/cover_*.jsonl
+cert5/cover_*.jsonl
+cert5/logs/

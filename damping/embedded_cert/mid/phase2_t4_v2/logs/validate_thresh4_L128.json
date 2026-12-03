@@ -1,0 +1,62 @@
+{
+ "n_lat": 128,
+ "nr": 64,
+ "seed": 42,
+ "tail": {
+  "4": {
+   "true": 7.472612631430083e-05,
+   "bound": 8.094052894635667e-05,
+   "ratio": 0.9232226090816081
+  },
+  "9/2": {
+   "true": 7.480936191241439e-05,
+   "bound": 8.108277943659631e-05,
+   "ratio": 0.92262947116795
+  }
+ },
+ "viol_tail": 0,
+ "left_mode2_g1": {
+  "checked": 172,
+  "viol": 0,
+  "max_ratio": 0.9874247160150423
+ },
+ "left_mode2_corner": {
+  "checked": 86,
+  "viol": 0,
+  "max_ratio": 0.6082225119885402
+ },
+ "right_mode2_off": {
+  "checked": 77,
+  "viol": 0,
+  "max_ratio": 0.9885860582670265
+ },
+ "right_mode2_dropped": {
+  "checked": 36,
+  "viol": 0
+ },
+ "right_F2_chi": {
+  "checked": 77,
+  "viol": 0
+ },
+ "right_F2_cell": {
+  "checked": 3717,
+  "viol": 0,
+  "max_ratio": 0.9999999873395103
+ },
+ "right_F2_norm": {
+  "checked": 77,
+  "viol": 0,
+  "max_ratio": 0.9131370956210374
+ },
+ "right_S2_M_lines": {
+  "checked": 31,
+  "viol": 0,
+  "max_ratio": 0.0018696351655888102
+ },
+ "right_S2_X_lines": {
+  "checked": 8,
+  "viol": 0,
+  "max_ratio": 0.16159078731874685
+ },
+ "total_violations": 0
+}

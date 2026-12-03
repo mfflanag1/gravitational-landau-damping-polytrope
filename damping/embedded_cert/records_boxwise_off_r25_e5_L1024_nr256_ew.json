@@ -1,0 +1,35 @@
+{
+ "what": "rigorous CW bound of ||M^(eta, rho)|| with box-wise increment factors (Lemma 9.3)",
+ "rho_over_T0": "1/25",
+ "eta_hi": "1/20",
+ "nlat": 1024,
+ "nr": 256,
+ "accum": "ew",
+ "bound": 0.8932283326560013,
+ "result": {
+  "bound_combined": 0.8932283326560013,
+  "bound_ab_plus_HSct": 0.8937086773378602,
+  "bound_ab_plus_opct": 0.893255370911925,
+  "lam_ab": 0.8743973015969613,
+  "HS_ct": 0.019311375740898834,
+  "op_ct": 0.01885806931496357,
+  "float_eig_combined": 0.893228332655949,
+  "float_eig_ab": 0.8743973015969102,
+  "bound": 0.8932283326560013,
+  "float_eig_part_a": 0.639283821015215,
+  "float_eig_part_b": 0.32697178942878835,
+  "float_eig_part_c": 0.01874779457595071,
+  "float_eig_part_t": 0.00013593209875409996
+ },
+ "sources": {
+  "damping/embedded_cert/boxwise_off.py": "5dc63d477ebc68ac8218ab6620a5918c7917885a595a026701fbf48b33720013",
+  "damping/cert/ivl.py": "1f9de5e6e73e9047cb51752aada01552381235029103644d8080f1012871ba6a",
+  "damping/cert/arbprep.py": "df484fa74bcd2c22cd8e41e8aaa6b2f547c30917b4e28f6535311c99c494563a",
+  "damping/cert/qeval.py": "643b6577a3f7ae0002d676ae149366fc5ef482ef986f31813598b7961f8422a3",
+  "damping/cert/kernel.py": "dd47cb2339f1884700626ae8cd7ceff27bb00a971808dee8694d7d8ce6870b6c"
+ },
+ "arbprep_cache_sha256": "7d7f04a27a5f82c206b47a59e0e74d70a509a45d1ce2e68929fe3f3f31139663",
+ "T0_lo": 4.4611870258304345,
+ "T0_hi": 4.461773051048081,
+ "seconds": 1114.9
+}

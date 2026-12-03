@@ -1,0 +1,59 @@
+{
+ "ok": true,
+ "cellbox_content_sha256": "5f5efad089d4114db28c2d8669140bd185011f7b607f687aed82e00843236aae",
+ "arbprep_cache_sha256": "7d7f04a27a5f82c206b47a59e0e74d70a509a45d1ce2e68929fe3f3f31139663",
+ "witness_box_43942": {
+  "box": 43942,
+  "x": "2411/250",
+  "n": 3,
+  "nodes": [
+   5947,
+   6008,
+   27611,
+   27672
+  ],
+  "lemmaB": {
+   "O_M": 3.9442607318279375e-08,
+   "O_X": 3.6840256917413287e-07,
+   "O_both": 4.078451764924123e-07,
+   "O_0": 0.0
+  },
+  "lemmaZ0": {
+   "O_M": 0.00022145603806198653,
+   "O_X": 3.6840256917413287e-07,
+   "O_both": 0.0002218244406311607,
+   "O_0": 0.0
+  }
+ },
+ "parent": {
+  "x_lo": "241/25",
+  "x_hi": "242/25",
+  "beta": "5",
+  "lhs_ceil10": "1.0005358703",
+  "certified": false
+ },
+ "split_left": {
+  "x_lo": "241/25",
+  "x_hi": "483/50",
+  "beta": "5",
+  "lhs_ceil10": "0.9772431482",
+  "certified": true
+ },
+ "split_right": {
+  "x_lo": "483/50",
+  "x_hi": "242/25",
+  "beta": "5",
+  "lhs_ceil10": "0.9796120680",
+  "certified": true
+ },
+ "tiling": {
+  "cells": 2,
+  "covered": [
+   "241/25",
+   "242/25"
+  ],
+  "strict_disjoint": true,
+  "worst_lhs_ceil10": "0.9796120680",
+  "ok": true
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "n_lat": 64,
+ "nr": 32,
+ "Lam": 800,
+ "beta": 1.0,
+ "grade": -2.0,
+ "seed": 42,
+ "nboxes": 2699,
+ "lemma_P": {
+  "checked": 500,
+  "violations": 0,
+  "max_true_over_up": 0.997973,
+  "min_lo_over_true": 0.999589,
+  "q1max": 300.43412299228316
+ },
+ "lemma_O": {
+  "checked": 200,
+  "violations": 0,
+  "max_oa_ratio": 0.969062,
+  "max_ob_ratio": 0.913077
+ },
+ "lemma_CE_plus": {
+  "checked": 260,
+  "checked_diag": 45,
+  "violations": 0,
+  "max_cE_over_dET": 0.999643
+ },
+ "lemma_R_Rprime": {
+  "checked": 216,
+  "violations": 0,
+  "max_abq_over_L": 0.99999,
+  "max_invsra_over_sqrt2L": 0.996765
+ },
+ "lemma_LB": {
+  "checked_pairs": 150,
+  "violations_pairs": 0,
+  "max_D_over_bound": 0.651476,
+  "checked_rem": 60,
+  "violations_rem": 0,
+  "max_rem_ratio": 0.48476
+ },
+ "lemma_Wprime": {
+  "checked_orbits": 69,
+  "violations": 0,
+  "max_float_over_box": 0.108177
+ },
+ "lemma_Z": {
+  "checked_boxes": 34,
+  "origin_boxes_checked": 2,
+  "violations": 0,
+  "max_quad_over_Z": 0.049767
+ },
+ "lemma_Cprime": {
+  "checked_boxes": 31,
+  "violations": 0,
+  "max_quad_over_C": 0.007667
+ },
+ "lemma_Z_integrals": {
+  "checked_boxes": 2699,
+  "violations": 0,
+  "per_integral_violations": {
+   "I0": 0,
+   "I1": 0,
+   "J1": 0,
+   "J2": 0,
+   "J3": 0,
+   "J4": 0,
+   "J5": 0,
+   "J6": 0,
+   "J7": 0,
+   "J8": 0
+  },
+  "max_quad_over_bound": {
+   "I0": 1.0,
+   "I1": 1.0,
+   "J1": 1.0,
+   "J2": 1.0,
+   "J3": 0.988717,
+   "J4": 1.0,
+   "J5": 1.0,
+   "J6": 0.965859,
+   "J7": 0.996021,
+   "J8": 1.0
+  }
+ },
+ "xsup_unit_tests": {
+  "checked": 5,
+  "violations": 0,
+  "cases": [
+   {
+    "label": "b1_nonmono_first_cell",
+    "beta": 1.0,
+    "psiB": 1.0,
+    "K_act": 74,
+    "K": 74,
+    "rf_ratio": 1.0,
+    "rl_ratio": 1.0,
+    "ok": true
+   },
+   {
+    "label": "b1_nonmono_multi_Kact_lt_K",
+    "beta": 1.0,
+    "psiB": 2.0,
+    "K_act": 71,
+    "K": 74,
+    "rf_ratio": 1.0,
+    "rl_ratio": 1.0,
+    "ok": true
+   },
+   {
+    "label": "b15_j1_hits_last_cell_K",
+    "beta": 1.5,
+    "psiB": 1.0,
+    "K_act": 74,
+    "K": 74,
+    "rf_ratio": 1.0,
+    "rl_ratio": 1.0,
+    "ok": true
+   },
+   {
+    "label": "b15_j1_hits_Kact_lt_K",
+    "beta": 1.5,
+    "psiB": 1.2,
+    "K_act": 73,
+    "K": 74,
+    "rf_ratio": 1.0,
+    "rl_ratio": 1.0,
+    "ok": true
+   },
+   {
+    "label": "b15_nonmono_mixed",
+    "beta": 1.5,
+    "psiB": 1.05,
+    "K_act": 74,
+    "K": 74,
+    "rf_ratio": 1.0,
+    "rl_ratio": 1.0,
+    "ok": true
+   }
+  ]
+ },
+ "sf1_unclamped_shell_tests": {
+  "checked": 9,
+  "violations": 0,
+  "cases": [
+   {
+    "label": "auditor_counterexample_rho_1_minus_2m21",
+    "rho": 0.9999995231628418,
+    "g1": 1447.1546880386375,
+    "exact_integral_floor": 1447.1546878700494,
+    "cin": 3037000501.0367117,
+    "exact_cin_floor": 3037000499.97605,
+    "ok": true
+   },
+   {
+    "label": "dE_1_minus_2m52_finite_unclamped",
+    "dEmax": 0.9999999999999998,
+    "g1": 94906264.6242516,
+    "cin": 8.548396450010098e+23,
+    "ok": true
+   },
+   {
+    "label": "dE_1_minus_2m53_rounds_to_1_guard",
+    "dEmax": 0.9999999999999999,
+    "cin_is_inf": true,
+    "sin_cap_is_inf": true,
+    "ok": true
+   },
+   {
+    "label": "rho_eq_1",
+    "cin_is_inf": true,
+    "sin_cap_is_inf": true,
+    "ok": true
+   },
+   {
+    "label": "rho_gt_1",
+    "cin_is_inf": true,
+    "sin_cap_is_inf": true,
+    "ok": true
+   },
+   {
+    "label": "rho_inf",
+    "cin_is_inf": true,
+    "sin_cap_is_inf": true,
+    "ok": true
+   },
+   {
+    "label": "subnormal_a0_underflow_guard",
+    "sin_cap_is_inf": true,
+    "ok": true
+   },
+   {
+    "label": "rho_ge_1_fallback_to_g2",
+    "g2": 1.0000000000000016,
+    "ok": true
+   },
+   {
+    "label": "psi_eval2_inf_cin_nu0_no_nan",
+    "lipv": 5.250000000000004,
+    "rem_is_inf": true,
+    "ok": true
+   }
+  ]
+ },
+ "s10_guard_tests": {
+  "checked": 12,
+  "violations": 0,
+  "cases": [
+   {
+    "label": "logp_up_domain_and_nan",
+    "ok": true
+   },
+   {
+    "label": "I_up_nan_and_neg",
+    "ok": true
+   },
+   {
+    "label": "I_rem_nan_and_neg",
+    "ok": true
+   },
+   {
+    "label": "galpha_underflow_and_nan",
+    "ok": true
+   },
+   {
+    "label": "xsup_exact_zero_rl_no_denormal",
+    "ok": true,
+    "rl": 0.0
+   },
+   {
+    "label": "xsup_nan_Df_fail_closed",
+    "ok": true
+   },
+   {
+    "label": "xsup_nan_DL_fail_closed",
+    "ok": true
+   },
+   {
+    "label": "xsup_nan_r0_neg_empty",
+    "ok": true
+   },
+   {
+    "label": "X_binned_empty_band_raises",
+    "ok": true
+   },
+   {
+    "label": "restrict_nan_cE_fail_closed",
+    "ok": true
+   },
+   {
+    "label": "exact_tail_closure_rejects_negative",
+    "ok": true
+   },
+   {
+    "label": "psi_eval2_zero_denL_guard",
+    "ok": true
+   }
+  ]
+ },
+ "total_violations": 0,
+ "seconds": 89.0,
+ "sources": {
+  "damping/cert/ivl.py": "1f9de5e6e73e9047cb51752aada01552381235029103644d8080f1012871ba6a",
+  "damping/cert/arbprep.py": "df484fa74bcd2c22cd8e41e8aaa6b2f547c30917b4e28f6535311c99c494563a",
+  "damping/cert/src_v3/qeval.py": "643b6577a3f7ae0002d676ae149366fc5ef482ef986f31813598b7961f8422a3",
+  "damping/cert/src_v3/kernel.py": "dd47cb2339f1884700626ae8cd7ceff27bb00a971808dee8694d7d8ce6870b6c",
+  "damping/embedded_cert/v6/corner_cert.py": "e3265b9cc0e1db30f27bff6b857f8189c2dea0d75163d4d18c82bb990096cf6b",
+  "damping/embedded_cert/v6/strip_cert.py": "e5a6ec610a4f4f2ed845c36fc5a001e69b937a536a8b39a6dd72b37fe10e83ea",
+  "damping/embedded_cert/v6/cE_diag.py": "8424278a9f7ed20373f105aa0ce9f8822f7bd5c560fbc28595115bd0deb0fa14",
+  "damping/tail/v3/supm_cert.py": "fd80869ca531ba8cca645d7175f687717239a651dc49bc6848c6d4d57baf8fc8",
+  "damping/tail/v3/records/records_supm_Ny400_Nv800_M16384.json": "ca93bad07bee77db20ff0627c2666c0ea2e0aefb04565174c2f3e1a93ffeba60",
+  "damping/tail/v3/records/records_supm_Ny400_Nv800_M16384_Mhat.npy": "4f376a5db369b76216108a5f85f7b0c2c6bc6d8e33722d2c1fa58d6207577919",
+  "damping/tail/v3/tail_ops.py": "fde14ecf94c8a09f7e753d840fad8133c212fdd3ceefa7ded04dac5261d67528",
+  "damping/tail/v3/bw_cert.py": "6f7f8b33f5c36ec4436cbc497b584a450269d5f54cd848bf7e23ec6de46ddf39",
+  "damping/tail/v3/bwp_cert.py": "557cd527beb650ee4ddcfce529b622b8f0c11416748a99bba8081e267f07630f",
+  "damping/tail/v3/validate_bwp.py": "1f0aeab182a2cdb69bda565224d1a00789247a79f12acd739acd0ec92e30e227"
+ }
+}

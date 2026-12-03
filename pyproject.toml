@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gravitational-landau-damping-polytrope"
+version = "1.0.0"
+description = "Computer-assisted proof and certificates of linear gravitational Landau damping for the isotropic k = 3/2 polytrope without a central point mass."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT AND CC-BY-4.0" }
+dependencies = [
+    "numpy==2.2.6",
+    "python-flint==0.9.0",
+]
+
+[tool.setuptools]
+py-modules = []

@@ -1,0 +1,18 @@
+=== [n2b] Verifying pinned bundle SHA-256 ===
+damping/embedded_cert/mid/phase2_v2/nc_strip.py: OK
+damping/embedded_cert/mid/phase2_v2/one_lambda_cell.py: OK
+damping/embedded_cert/mid/phase2_v2/phase2_sweep.py: OK
+damping/embedded_cert/mid/phase2_v2/verify_phase2_tiling.py: OK
+damping/embedded_cert/mid/phase2_v2/run_phase2_v2_colab.sh: OK
+damping/cert/ivl.py: OK
+damping/cert/arbprep.py: OK
+damping/cert/qeval.py: OK
+damping/cert/kernel.py: OK
+damping/cert/cache/arbprep_3_2_cc7ca1c912dfd09e.npz: OK
+period/cert/qbounds.py: OK
+cert3/steady.py: OK
+cert/certify.py: OK
+period/cert/edge_sup_points_2026-11-27.jsonl: OK
+=== [n2b] Running Phase 2 v2 sweep 07:24:27 ===
+sweep OK 08:45:36
+=== [n2b] Archiving results to phase2_v2_results_n2b.tgz ===

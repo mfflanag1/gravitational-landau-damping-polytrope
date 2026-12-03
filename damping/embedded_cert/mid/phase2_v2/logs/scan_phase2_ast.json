@@ -1,0 +1,65 @@
+{
+ "ok": true,
+ "total_issues": 0,
+ "files": [
+  {
+   "file": "nc_strip.py",
+   "double_roundings": [],
+   "blas_matmul": [],
+   "forbidden_np_reductions": [],
+   "allowances_2m40": [],
+   "issues": 0
+  },
+  {
+   "file": "one_lambda_cell.py",
+   "double_roundings": [],
+   "blas_matmul": [],
+   "forbidden_np_reductions": [],
+   "allowances_2m40": [],
+   "issues": 0
+  },
+  {
+   "file": "phase2_sweep.py",
+   "double_roundings": [],
+   "blas_matmul": [],
+   "forbidden_np_reductions": [],
+   "allowances_2m40": [],
+   "issues": 0
+  },
+  {
+   "file": "verify_phase2_tiling.py",
+   "double_roundings": [],
+   "blas_matmul": [],
+   "forbidden_np_reductions": [],
+   "allowances_2m40": [],
+   "issues": 0
+  }
+ ],
+ "pinned_deps": {
+  "damping/cert/ivl.py": {
+   "expected": "1f9de5e6e73e9047cb51752aada01552381235029103644d8080f1012871ba6a",
+   "actual": "1f9de5e6e73e9047cb51752aada01552381235029103644d8080f1012871ba6a",
+   "ok": true
+  },
+  "damping/cert/arbprep.py": {
+   "expected": "df484fa74bcd2c22cd8e41e8aaa6b2f547c30917b4e28f6535311c99c494563a",
+   "actual": "df484fa74bcd2c22cd8e41e8aaa6b2f547c30917b4e28f6535311c99c494563a",
+   "ok": true
+  },
+  "damping/cert/qeval.py": {
+   "expected": "d27a501173bf7d2226a1dc5b635039aa34da1a33244b238685f3ad6bbdbd012a",
+   "actual": "d27a501173bf7d2226a1dc5b635039aa34da1a33244b238685f3ad6bbdbd012a",
+   "ok": true
+  },
+  "damping/cert/kernel.py": {
+   "expected": "126251eeb27d4ff9a3ae394558d3843341866e5e2b5d112a723ee0ca191515a9",
+   "actual": "126251eeb27d4ff9a3ae394558d3843341866e5e2b5d112a723ee0ca191515a9",
+   "ok": true
+  },
+  "damping/embedded_cert/mid/phase2_v2/nc_strip.py": {
+   "expected": "930a18af185c53d2832f26877642bd06227a5b826a49c36faed23b8c31efee7b",
+   "actual": "930a18af185c53d2832f26877642bd06227a5b826a49c36faed23b8c31efee7b",
+   "ok": true
+  }
+ }
+}

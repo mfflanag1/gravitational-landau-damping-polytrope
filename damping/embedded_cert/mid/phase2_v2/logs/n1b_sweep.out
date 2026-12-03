@@ -1,0 +1,12 @@
+{
+ "n_res": 1,
+ "n_lat": 512,
+ "nr": 256,
+ "shard_tag": "n1b",
+ "save_npz": true,
+ "certified_count": 10,
+ "failed_count": 0,
+ "worst_total_decimal_up_1e10": "0.9960436121",
+ "min_margin": 0.003956387965290964,
+ "total_seconds": 13310.3
+}

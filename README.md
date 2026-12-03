@@ -1,0 +1,85 @@
+# Linear Gravitational Landau Damping for the Isotropic $k = 3/2$ Polytrope
+
+Computer-assisted proof of **unconditional radial linear gravitational Landau damping (RAGE time-averaged field decay)** for the purely self-gravitating isotropic $k = 3/2$ Lane--Emden polytrope (for every central depth $\kappa > 0$) **without an external central point mass**.
+
+- **Manuscript:** [`paper_full/main.pdf`](paper_full/main.pdf) (102 pages; LaTeX source in [`paper_full/main.tex`](paper_full/main.tex))
+- **Binary Artifact Archive (GitHub Release):** [`v1.0.0-rc1`](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/tag/v1.0.0-rc1) *(Zenodo DOI pending final review)*
+
+---
+
+## Main Results
+
+1. **Unconditional Radial Linear Landau Damping ($k = 3/2$, all $\kappa > 0$, no point mass):** Every radial perturbation in the odd subspace satisfies time-averaged gravitational field decay
+   $$\lim_{T \to \infty} \frac{1}{T} \int_0^T \|\nabla U_{f(t)}\|_{L^2(\mathbb{R}^3)}^2 \, dt = 0$$
+   (together with the first-order lift with stationary projection, $H^1$ decay, negative times, and weak relaxation).
+2. **Absence of Embedded and Gap Eigenvalues on $]0, \infty[$:** $\sigma_{\mathrm{p}}(A_{\mathrm{odd}}) \cap ]0, \infty[ = \emptyset$, proved across **8 contiguous, strictly disjoint-interior spectral regimes** (`1,034` certified cells, zero gaps, zero overlaps):
+
+| Spectral Interval ($\lambda / \Sigma$) | Method / Directory | Cells | Worst Certified Bound | Hard-Pinned Manifest |
+| :--- | :--- |---:|:---|:---|
+| $]0, 1]$ | Gap + threshold (`damping/cert/`, v4) | 1 | $\le 0.8508960786 < 1$ | `FREEZE_v4_MANIFEST.sha256` (`96b9ba56`, 34 files) |
+| $]1, \tfrac65]$ | Near-threshold (`damping/embedded_cert/v6/`) | 8 | $\le 0.9887846684 < 1$ | `FREEZE_v6_MANIFEST.sha256` (`e2181c1a`, 67 files) |
+| $]\tfrac65, \tfrac54]$ | Gate 3 Lemma NC v2 (`damping/embedded_cert/mid/`) | 2 | $\le 0.9928590335 < 1$ | `FREEZE_GATE3_MANIFEST.sha256` (`1928d1c4`, 30 files) |
+| $[\tfrac54, \tfrac{79}{20}]$ | Phase 2 v2, $n_{\mathrm{res}}=1$ (`mid/phase2_v2/`) | 20 | $\le 0.9998476385 < 1$ | `FREEZE_PHASE2_V2_MANIFEST.sha256` (`0d1a4f04`, 106 files) |
+| $[\tfrac{79}{20}, \tfrac92]$ | $4\Sigma$ mode-2 bridge v2 (`mid/phase2_t4_v2/`) | 6 | $\le 0.9390855758 < 1$ | `FREEZE_THRESH4_V2_MANIFEST.sha256` (`42fe4530`, 25 files) |
+| $[\tfrac92, \tfrac{34}{5}]$ | Phase 2 v2, $n_{\mathrm{res}}=2$ (`mid/phase2_v2/`) | 16 | $\le 0.9984590366 < 1$ | `FREEZE_PHASE2_V2_MANIFEST.sha256` (`0d1a4f04`, 106 files) |
+| $[\tfrac{34}{5}, 800]$ | Scalar trace cells v3 + Lemma Z0 (`tail/cells_v3/`) | 980 | $\le 0.9999657849 < 1$ | `FREEZE_CELLS_V3_MANIFEST.sha256` (`5fec3050`, 1,019 files) |
+| $[800, \infty[$ | Uniform high-$\lambda$ tail v3 (`tail/v3/`) | 1 | $26.2448141928 < \sqrt{800}$ | `FREEZE_TAIL_V3_MANIFEST.sha256` (`991c2948`, 26 files) |
+
+3. **Strict Radial Period Monotonicity ($T'(E) < 0$ at $k = 3/2$):** Doubly certified via both the direct cover (`period/cert/colab_n64000/`, 285,854 boxes, 0 failed) and the independent `cert5/` route (26,870 leaves, 0 failed).
+4. **Step 3 Conditional RAGE Without a Point Mass (`damping/rage/RAGE.md`):** Extending Straub's thesis Lemma C.0.7 to all data in $X$, $H^1$ decay, negative times, first-order lift with stationary projection, and direct Hilbert--Schmidt compactness ($\|K\|_{\mathrm{HS}} = \sqrt{2\pi/3}\,R$) for all polytropes $0 < k < 7/2$ and King models.
+
+---
+
+## Quick Verification (4 Commands)
+
+Requires Python 3.10+ (`numpy==2.2.6`, `python-flint==0.9.0`).
+
+```bash
+git clone https://github.com/mfflanag1/gravitational-landau-damping-polytrope.git
+cd gravitational-landau-damping-polytrope
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .
+python3 scripts/fetch_artifacts.py
+python3 -I paper_full/scripts/verify_all_0_inf.py
+```
+
+`verify_all_0_inf.py` fails closed and exits `0` only after verifying:
+- all **7 hard-pinned SHA-256 manifests** (`1,307/1,307` entries, exact entry counts and manifest digests) plus `damping/rage/RAGE.md`;
+- **exact-`Fraction` Collatz--Wielandt replay** (zero BLAS) directly from all **42 archived `.npz` operator matrices** (`36` Phase 2 v2 + `6` `$4\Sigma$` bridge v2);
+- independent file and content SHA-256 verification of both archived local ARM64 orbit-box caches (`L512` `5f5efad0...` and `L1024` `87d8e4bb...`) across all 980 scalar trace cells;
+- **strict disjoint-interior exact-`Fraction` tiling** (`prev.x_hi == cur.x_lo`, zero gaps and zero overlaps) across all **1,034 certified cells** on $]0, \infty[$;
+- Step 2 `v6` threshold row equality, $c_E$-region preconditions ($T_c > \xi T_0$, $T_{c,2} > \xi_2 T_0$), Lemma M `src_v3/qeval.py` provenance, and exact-`Fraction` uniform tail closure ($800 - \mathrm{total}^2 > 111.2097$).
+
+*(Note: `verify_all_0_inf.py` verifies frozen manifests, archived caches, exact-rational tiling, and exact-rational Collatz--Wielandt replays on stored matrices; see `paper_full/main.tex` §18 for full from-scratch recomputation commands for every regime.)*
+
+---
+
+## Rebuilding the Manuscript from Certificates
+
+```bash
+python3 -I paper_full/scripts/extract_full.py
+cd paper_full && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+```
+
+---
+
+## Repository Layout
+
+- `paper_full/` — Unified 102-page manuscript (`main.tex`, `main.pdf`, `refs.bib`), automated extractors, master verifier `verify_all_0_inf.py`, and frozen manifest (`32/32` OK).
+- `damping/cert/` — Frozen Step 1 (`v4` + `src_v3`) enclosure engine and gap certificates ($]0, \Sigma]$).
+- `damping/embedded_cert/v6/` — Frozen Step 2 near-threshold certifier ($]\Sigma, 1.2\Sigma]$).
+- `damping/embedded_cert/mid/` — Gate 3 (`]1.2\Sigma, 1.25\Sigma]`), Phase 2 v2 (`phase2_v2/`), and `$4\Sigma$` bridge v2 (`phase2_t4_v2/`).
+- `damping/tail/cells_v3/` — Repaired scalar trace-cell engine (`lemmaB.py`, `lemmaZ0.py`, mixed-box `up(O_M + O_X)`, `O2 >= 0` & NaN guards) and 980 strictly-disjoint cells on $[6.8\Sigma, 800\Sigma]$.
+- `damping/tail/v3/` — Unclamped, NaN-guarded uniform tail certifier ($[800\Sigma, \infty[$) and frozen `src_v3`-pinned Lemma M (`supm_cert.py`).
+- `damping/rage/` — Self-contained Step 3 RAGE proof (`RAGE.md`).
+- `period/` & `cert5/` — Dual certificates of radial period monotonicity $T'(E) < 0$.
+- `scripts/` — Artifact staging (`stage_from_source.py`) and SHA-256-verified artifact downloader (`fetch_artifacts.py`).
+
+---
+
+## License
+
+- **Code** (`*.py`, `*.sh`): MIT License.
+- **Manuscript & Certificate Data** (`paper_full/`, `*.md`, `*.json`, `*.npz`, `*.jsonl`): Creative Commons Attribution 4.0 International (CC-BY-4.0).
+
+See [`LICENSE`](LICENSE) for full terms.

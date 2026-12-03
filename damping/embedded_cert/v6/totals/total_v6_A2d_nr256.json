@@ -1,0 +1,26 @@
+{
+ "what": "threshold-type cell: sup_G q~+_lambda/||G||^2 <= B_off^bw + sup Tr C_lambda (upward-rounded sum)",
+ "eta_lo": "1/20",
+ "eta_hi": "3/40",
+ "xi": "23/25",
+ "zeta": "3/100",
+ "trace_subcells": 20,
+ "B_off_bw": 0.8799368505620077,
+ "B_off_lattice": [
+  1024,
+  256,
+  "ew"
+ ],
+ "sup_trace_bound": 0.06399331059409417,
+ "sum_float_up": 0.9439301611561018,
+ "sum_decimal_up_1e10": "0.9439301612",
+ "below_one": true,
+ "margin": 0.05606983884389816,
+ "inputs": {
+  "damping/embedded_cert/records_boxwise_v2_A2d_L1024_nr256_ew.json": "8667e0821091bf9ede0860a9e25124e8b7e6cd16989d0ba22e56723ad7ceb7ce",
+  "damping/embedded_cert/v6/records_v6_A2d.json": "e1a76d09aa111ff0e7f48489cd3f79d2e3e80336ad4c6b3db3d4ae43dc19ca2a"
+ },
+ "sources": {
+  "damping/embedded_cert/v6/cell_sum.py": "619d33f693dccb324ae8061cd8f04f0a12e8870b3dfbb1ff9ba8b2f619642e39"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "record": "damping/cert/runs/v3_k3_2_L1024_nr512_ew.npz",
+ "record_bound": 0.8508960798484834,
+ "CW_Msigma_recomputed": 0.8508960798484834,
+ "record_sources": {
+  "ivl.py": "1f9de5e6e73e9047cb51752aada01552381235029103644d8080f1012871ba6a",
+  "arbprep.py": "df484fa74bcd2c22cd8e41e8aaa6b2f547c30917b4e28f6535311c99c494563a",
+  "qeval.py": "643b6577a3f7ae0002d676ae149366fc5ef482ef986f31813598b7961f8422a3",
+  "kernel.py": "dd47cb2339f1884700626ae8cd7ceff27bb00a971808dee8694d7d8ce6870b6c",
+  "run.py": "c616905160dcee301150219a6c44c8faa49197d3f3324e1d124e366e414dded7",
+  "period/cert/qbounds.py": "f53c4e8b967f170a5d810c44f230cc4af311feefa6db5413e4413d510495fdb2",
+  "cert3/steady.py": "ead4237447e7377d62e7deb793fc7c5e452441bbf51777f81018b81a154de868",
+  "cert/certify.py": "39531f1edf5640177fc63b00cacda4be740b112eb353aefd4becef4900559a1b",
+  "period/cert/edge_sup_points_2026-11-27.jsonl": "a99fa3885394f9739b5b9d9cc538adfa823d5f84eff3bf0ef67075504779b075",
+  "period/cert/edge_sup_points_ext_2026-11-28.jsonl": "c25060f406bb16e41d7268a6f79ce205f72d8c25cf684f3e3ac71d8a25e19954"
+ },
+ "sources": {
+  "damping/embedded_cert/v6/threshold_cell.py": "9c3393a36a44443cd812c01a257d2abe4dfa0b14298f77c17d8e0cdad1b0bac4",
+  "damping/cert/ivl.py": "1f9de5e6e73e9047cb51752aada01552381235029103644d8080f1012871ba6a",
+  "damping/cert/arbprep.py": "df484fa74bcd2c22cd8e41e8aaa6b2f547c30917b4e28f6535311c99c494563a",
+  "damping/cert/src_v3/qeval.py": "643b6577a3f7ae0002d676ae149366fc5ef482ef986f31813598b7961f8422a3",
+  "damping/cert/src_v3/kernel.py": "dd47cb2339f1884700626ae8cd7ceff27bb00a971808dee8694d7d8ce6870b6c",
+  "damping/cert/runs/v3_k3_2_L1024_nr512_ew.npz": "ca6aabf24ce8e6ed1a2789a54366a117b4390d4271d3d3c022d8d30a10128a1f",
+  "damping/cert/runs/v3_k3_2_L1024_nr512_ew.json": "88bebd30f8eea357e9fe704f7020df9bd87f8e2b33dcff71b290e7d37c7d3752"
+ },
+ "rows": [
+  {
+   "rho_over_T0": "1/40",
+   "eta": "1/1000",
+   "admissible": true,
+   "eps_b": 0.010352234788685008,
+   "eps_c": 0.001333777925975325,
+   "B_off": 0.853318618349511,
+   "float_eig": 0.8533186183494125
+  },
+  {
+   "rho_over_T0": "1/40",
+   "eta": "3/1000",
+   "admissible": true,
+   "eps_b": 0.03164807342353034,
+   "eps_c": 0.004004004004004004,
+   "B_off": 0.8583134650186335,
+   "float_eig": 0.8583134650185341
+  },
+  {
+   "rho_over_T0": "1/40",
+   "eta": "1/100",
+   "admissible": true,
+   "eps_b": 0.11302627860977678,
+   "eps_c": 0.013377926421404682,
+   "B_off": 0.8775384022236938,
+   "float_eig": 0.8775384022235927
+  },
+  {
+   "rho_over_T0": "1/40",
+   "eta": "1/50",
+   "admissible": true,
+   "eps_b": 0.2517306482064191,
+   "eps_c": 0.026845637583892617,
+   "B_off": 0.9107857835698029,
+   "float_eig": 0.9107857835696983
+  },
+  {
+   "rho_over_T0": "1/20",
+   "eta": "3/1000",
+   "admissible": true,
+   "eps_b": 0.01599402889587887,
+   "eps_c": 0.004004004004004004,
+   "B_off": 0.8546745360716919,
+   "float_eig": 0.8546745360715932
+  },
+  {
+   "rho_over_T0": "1/20",
+   "eta": "1/100",
+   "admissible": true,
+   "eps_b": 0.05497526113249038,
+   "eps_c": 0.013377926421404682,
+   "B_off": 0.8639167715445717,
+   "float_eig": 0.8639167715444721
+  },
+  {
+   "rho_over_T0": "1/20",
+   "eta": "1/50",
+   "admissible": true,
+   "eps_b": 0.11507479861910241,
+   "eps_c": 0.026845637583892617,
+   "B_off": 0.8782566014145798,
+   "float_eig": 0.8782566014144787
+  }
+ ],
+ "note": "B_off rigorous given the step-1 record (upward rounding, CW)"
+}

@@ -1,0 +1,12 @@
+loc	strip_cert.py	T	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/100", "eta_max": "1/50", "rho_over_T0": "1/40", "ncell": 8, "nstep": 64, "Mphi": 256, "out": "records_v6_T.json"}
+loc	cell_trace.py	Tp	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/100", "eta_lo": "1/50", "eta_hi": "1/20", "rho_over_T0": "1/25", "ncell": 12, "out": "records_v6_Tp.json"}
+loc	band_cert.py	A2d	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/200", "eta_lo": "1/20", "eta_hi": "3/40", "xi": "23/25", "zeta": "3/100", "ncell": 20, "nstep": 64, "Mphi": 256, "out": "records_v6_A2d.json"}
+loc	band_cert.py	A3	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/200", "eta_lo": "3/40", "eta_hi": "1/10", "xi": "1843/2000", "zeta": "1/50", "ncell": 20, "nstep": 64, "Mphi": 256, "out": "records_v6_A3.json"}
+loc	band_cert.py	A4	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/400", "eta_lo": "1/10", "eta_hi": "1/8", "xi": "73/80", "zeta": "1/50", "ncell": 40, "nstep": 64, "Mphi": 256, "out": "records_v6_A4.json"}
+a	band_cert2.py	A4x_band2	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/400", "eta_lo": "1/10", "eta_hi": "1/8", "xi": "1821/2000", "zeta": "1/50", "ncell": 40, "nstep": 64, "Mphi": 256, "out": "records_v6_A4x_band2.json"}
+a	band_cert4.py	A6_band4_n80	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/800", "eta_lo": "3/20", "eta_hi": "7/40", "xi": "41/50", "zeta": "9/100", "ncell": 80, "nstep": 64, "Mphi": 256, "out": "records_v6_A6_band4_n80.json"}
+a	band_cert2.py	A6_band2_n160	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/1600", "eta_lo": "3/20", "eta_hi": "7/40", "xi": "41/50", "zeta": "9/100", "ncell": 160, "nstep": 64, "Mphi": 256, "out": "records_v6_A6_band2_n160.json"}
+a	band_cert3.py	A6_band3_n160	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/1600", "eta_lo": "3/20", "eta_hi": "7/40", "xi": "41/50", "zeta": "9/100", "ncell": 160, "nstep": 64, "Mphi": 256, "out": "records_v6_A6_band3_n160.json"}
+b	band_cert4.py	A7_band4_n80	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/800", "eta_lo": "7/40", "eta_hi": "1/5", "xi": "4/5", "zeta": "21/200", "ncell": 80, "nstep": 64, "Mphi": 256, "out": "records_v6_A7_band4_n80.json"}
+b	band_cert2.py	A5_band2_n40	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/400", "eta_lo": "1/8", "eta_hi": "3/20", "xi": "21/25", "zeta": "3/40", "ncell": 40, "nstep": 64, "Mphi": 256, "out": "records_v6_A5_band2_n40.json"}
+b	band_cert4.py	A5_band4_n40	{"n_lat": 1024, "nr": 256, "w_over_T0": "1/400", "eta_lo": "1/8", "eta_hi": "3/20", "xi": "21/25", "zeta": "3/40", "ncell": 40, "nstep": 64, "Mphi": 256, "out": "records_v6_A5_band4_n40.json"}

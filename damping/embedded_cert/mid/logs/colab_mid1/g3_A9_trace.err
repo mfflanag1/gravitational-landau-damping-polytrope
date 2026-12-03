@@ -1,0 +1,4 @@
+T0 in [4.4611870, 4.4617731] (own lower 4.4611870, record 4.4606415)  1s
+corner: A=0.00091021 (node 899), B0'=1.078637 (node 30982), c1=1.8802, c2'=18.7173
+70285 corner boxes (1022 top-edge, 99 diag, 49 ib1e<=ia1)  3808s
+c_E on 24236 boxes (14 diagonal; T_up >= 3.971468): min 11.5600

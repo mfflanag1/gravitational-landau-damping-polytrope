@@ -1,0 +1,63 @@
+{
+ "ok": true,
+ "checked": 13,
+ "violations": 0,
+ "cases": [
+  {
+   "label": "log_up_nonpos_and_nan_inf",
+   "ok": true
+  },
+  {
+   "label": "f_I_nan_and_underflow",
+   "ok": true
+  },
+  {
+   "label": "frozen_imports_pins_v3_supm",
+   "ok": true
+  },
+  {
+   "label": "trace_cell_O2_negative_raises",
+   "ok": true
+  },
+  {
+   "label": "trace_cell_z0_O2_negative_raises",
+   "ok": true
+  },
+  {
+   "label": "trace_cell_O2_nan_raises",
+   "ok": true
+  },
+  {
+   "label": "trace_cell_z0_O2_nan_raises",
+   "ok": true
+  },
+  {
+   "label": "trace_cell_z0_OZ_negative_raises",
+   "ok": true
+  },
+  {
+   "label": "trace_cell_z0_OZ_nan_raises",
+   "ok": true
+  },
+  {
+   "label": "lemmaB_zero_rounding_w0_wo_U1_nonneg",
+   "ok": true,
+   "tested_boxes": 10,
+   "origin": 6,
+   "cout0": 1,
+   "narrow": 5
+  },
+  {
+   "label": "nan_cE_fail_closed_lemmaB_and_lemmaZ0",
+   "ok": true
+  },
+  {
+   "label": "nan_to_int_ub_ui_guard_no_warning_fail_closed",
+   "ok": true
+  },
+  {
+   "label": "verify_tiling_pins_A1_upper",
+   "ok": true
+  }
+ ]
+}

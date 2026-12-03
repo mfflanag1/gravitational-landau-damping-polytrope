@@ -1,0 +1,18 @@
+{
+ "what": "Theorem T: sup_G q~+_lambda(G)/||G||^2 <= B_off + sup Tr C_lambda (upward-rounded sum)",
+ "rho_over_T0": "1/40",
+ "eta_max": "1/50",
+ "B_off": 0.9107857835698029,
+ "sup_trace_bound": 0.04446725025672463,
+ "sum_float_up": 0.9552530338265276,
+ "sum_decimal_up_1e10": "0.9552530339",
+ "below_one": true,
+ "exact_sum_repr": "0.9552530338265275144937760388",
+ "inputs": {
+  "damping/embedded_cert/records_threshold_offcorner_v3ew.json": "53a125d2a0aea327df59d8035f0f6600f08445dd356a288d9641ae3b97a69dc2",
+  "damping/embedded_cert/v6/records_v6_T.json": "da2cb4afd65eefc1116998ab44f1e7e7f1d28c68b33ed7a781f98be7cb90e930"
+ },
+ "sources": {
+  "damping/embedded_cert/theorem_T_sum.py": "54aef19253c2becdfcf43377e3cf90424bc2eb5c512c2ec46cd7c1f4dc282b60"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "cE": 11.638461634513238,
+ "Tc": 4.000184302246936,
+ "diag_strip_boxes_seen": 9,
+ "badQ_partner_boxes_seen": 74,
+ "checked_Lhi": 125,
+ "viol_Lhi": 0,
+ "checked_width": 20,
+ "viol_width": 0,
+ "checked_shift": 20,
+ "viol_shift": 0,
+ "checked_lip": 20,
+ "viol_lip": 0,
+ "checked_crude": 116,
+ "viol_crude": 0,
+ "lines": 64,
+ "lines_diag": 8,
+ "lines_nondiag": 56,
+ "viol_line": 0,
+ "viol_box": 0,
+ "params": {
+  "xi": "77/100",
+  "zeta": "3/25",
+  "eta_lo": "1/5",
+  "eta_hi": "9/40",
+  "w_over_T0": "1/800",
+  "n_lat": 512,
+  "ncell": 80
+ },
+ "ratio_lipschitz": {
+  "n": 20,
+  "max": 0.08321756642691974,
+  "median": 0.0011266747185717722
+ },
+ "ratio_crude": {
+  "n": 116,
+  "max": 0.5931267905852351,
+  "median": 0.00024106684810062826
+ },
+ "ratio_line_integral": {
+  "n": 64,
+  "max": 0.00463071122863482,
+  "median": 3.9041752183849554e-08
+ },
+ "ratio_perline_over_box": {
+  "n": 64,
+  "max": 0.9946567103368331,
+  "median": 0.9621743317254289
+ },
+ "partner_width": {
+  "n": 116,
+  "max": 0.9468842057249691,
+  "median": 0.34657369977562474
+ },
+ "sources": {
+  "validate_nc.py": "65b1422c5aa54fcd",
+  "nc_strip.py": "914313a9f151796a"
+ },
+ "note": "float validation of Tightened Lemma NC v2 + S2 Q_lo_safe, NOT rigorous; every ratio should be <= 1"
+}

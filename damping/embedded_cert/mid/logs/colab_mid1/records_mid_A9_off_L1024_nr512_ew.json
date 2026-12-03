@@ -1,0 +1,38 @@
+{
+ "what": "rigorous CW bound of off-corner majorant (mid v4-pinned, BLAS-free matvec_up + exact CW replay; Lemma 9.3-bw0)",
+ "xi": "77/100",
+ "zeta": "11/100",
+ "eta_hi": "1/4",
+ "nlat": 1024,
+ "nr": 512,
+ "accum": "ew",
+ "bound": 0.8369746308748393,
+ "exact_cw_bound": 0.8369746308747721,
+ "result": {
+  "bound_combined": 0.8369746308748393,
+  "bound_ab_plus_HSct": 0.8376587154829361,
+  "bound_ab_plus_opct": 0.8371250400503177,
+  "lam_ab": 0.814648982175913,
+  "HS_ct": 0.02300973330702308,
+  "op_ct": 0.022476057874404612,
+  "float_eig_combined": 0.8369746308747716,
+  "float_eig_ab": 0.8146489821758457,
+  "bound": 0.8369746308748393,
+  "float_eig_part_a": 0.6268243280082626,
+  "float_eig_part_b": 0.2326050602870503,
+  "float_eig_part_c": 0.022346902860705314,
+  "float_eig_part_t": 0.00015884699407554066
+ },
+ "sources": {
+  "damping/embedded_cert/mid/boxwise_v2_mid.py": "463865a29a387e37f870bcf62b83203a09431f99297c25624b799686c2eb83d9",
+  "damping/embedded_cert/mid/nc_strip.py": "914313a9f151796ad611bacab794abe69cd49097d2a486f8bfe629df2da79d1a",
+  "damping/cert/ivl.py": "1f9de5e6e73e9047cb51752aada01552381235029103644d8080f1012871ba6a",
+  "damping/cert/arbprep.py": "df484fa74bcd2c22cd8e41e8aaa6b2f547c30917b4e28f6535311c99c494563a",
+  "damping/cert/qeval.py": "d27a501173bf7d2226a1dc5b635039aa34da1a33244b238685f3ad6bbdbd012a",
+  "damping/cert/kernel.py": "126251eeb27d4ff9a3ae394558d3843341866e5e2b5d112a723ee0ca191515a9"
+ },
+ "arbprep_cache_sha256": "7d7f04a27a5f82c206b47a59e0e74d70a509a45d1ce2e68929fe3f3f31139663",
+ "T0_lo": 4.461187028453239,
+ "T0_hi": 4.46177305104808,
+ "seconds": 4670.8
+}

@@ -1,0 +1,13 @@
+T0 in [4.4611870, 4.4617731] (own lower 4.4611870, record 4.4606415)  1s
+corner: A=0.00091021 (node 899), B0'=1.078637 (node 30982), c1=1.8802, c2'=18.7173
+loaded verified R1 cache r1cache_L512_nr256_nres1_N16.npz (sha=55f7c69ecd77, 74773 boxes)  6.7s
+SKIP (cached OK) [2, 43/20] total=0.9998476385
+SKIP (cached OK) [43/20, 23/10] total=0.9989830220
+SKIP (cached OK) [23/10, 49/20] total=0.9964908955
+SKIP (cached OK) [49/20, 13/5] total=0.9919081297
+SKIP (cached OK) [37/25, 161/100] total=0.9772048091
+CELL [27/20, 37/25] (1.3500..1.4800): cw=0.7892 strip=0.1700 total=0.9592075757 (OK < 1) npz=ef7753e1b789  2333.2s
+SKIP (cached OK) [87/50, 187/100] total=0.9939350651
+SKIP (cached OK) [187/100, 2] total=0.9993331454
+SKIP (cached OK) [161/100, 87/50] total=0.9905429811
+SKIP (cached OK) [5/4, 27/20] total=0.9679197113

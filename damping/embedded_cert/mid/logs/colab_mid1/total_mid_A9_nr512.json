@@ -1,0 +1,27 @@
+{
+ "what": "mid threshold-type cell: sup_G q~+_lambda/||G||^2 <= B_off^bw + sup Tr C_lambda (exact rational sum, rounded up)",
+ "eta_lo": "9/40",
+ "eta_hi": "1/4",
+ "xi": "77/100",
+ "zeta": "11/100",
+ "trace_subcells": 80,
+ "B_off_bw": 0.8369746308748393,
+ "B_off_exact_cw": 0.8369746308747721,
+ "B_off_lattice": [
+  1024,
+  512,
+  "ew"
+ ],
+ "sup_trace_bound": 0.1558844025341898,
+ "sum_float_up": 0.9928590334090291,
+ "sum_decimal_up_1e10": "0.9928590335",
+ "below_one": true,
+ "margin": 0.007140966590970854,
+ "inputs": {
+  "damping/embedded_cert/mid/logs/records_mid_A9_off_L1024_nr512_ew.json": "9077d7a8bffe60a4cacb74d7c5563b1fcde4c084491e424df127931402054aab",
+  "damping/embedded_cert/mid/logs/records_mid_A9_trace_L1024_n80_w800.json": "cbd7984b0bd5026fcf0be6ccd92e1d615005d7548638d4685e9d327c0fe5d7f2"
+ },
+ "sources": {
+  "damping/embedded_cert/mid/cell_sum_mid.py": "8a41cc8894d9e642bcc0b667e19e2d215551dff42178cbedd971711c2ed1acc6"
+ }
+}

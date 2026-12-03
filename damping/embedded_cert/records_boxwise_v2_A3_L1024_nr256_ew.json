@@ -1,0 +1,38 @@
+{
+ "what": "rigorous CW bound of the off-corner majorant, box-wise factors, n = 1 increment dropped inside the corner (Lemma 9.3-bw0)",
+ "xi": "1843/2000",
+ "zeta": "1/50",
+ "eta_hi": "1/10",
+ "nlat": 1024,
+ "nr": 256,
+ "accum": "ew",
+ "bound": 0.9026157253383826,
+ "result": {
+  "bound_combined": 0.9026157253383826,
+  "bound_ab_plus_HSct": 0.9031276045261882,
+  "bound_ab_plus_opct": 0.9026513518322201,
+  "lam_ab": 0.8827891664310127,
+  "HS_ct": 0.020338438095175486,
+  "op_ct": 0.019862185401207273,
+  "float_eig_combined": 0.9026157253383299,
+  "float_eig_ab": 0.8827891664309617,
+  "bound": 0.9026157253383826,
+  "float_eig_part_a": 0.639283821015215,
+  "float_eig_part_b": 0.33828412206559133,
+  "float_eig_part_c": 0.019746741556230164,
+  "float_eig_part_t": 0.00014241205780213018
+ },
+ "sources": {
+  "damping/embedded_cert/boxwise_v2.py": "3d2463a194fca59388d81068b56d3470b4a78e870a76a3880b81c1a0d436b235",
+  "damping/embedded_cert/boxwise_dec.py": "596380d3a433f90f825e47b2caca568c8df79daf8c71e53afb0c31cc6d30e457",
+  "damping/embedded_cert/boxwise_off.py": "5dc63d477ebc68ac8218ab6620a5918c7917885a595a026701fbf48b33720013",
+  "damping/cert/ivl.py": "1f9de5e6e73e9047cb51752aada01552381235029103644d8080f1012871ba6a",
+  "damping/cert/arbprep.py": "df484fa74bcd2c22cd8e41e8aaa6b2f547c30917b4e28f6535311c99c494563a",
+  "damping/cert/qeval.py": "643b6577a3f7ae0002d676ae149366fc5ef482ef986f31813598b7961f8422a3",
+  "damping/cert/kernel.py": "dd47cb2339f1884700626ae8cd7ceff27bb00a971808dee8694d7d8ce6870b6c"
+ },
+ "arbprep_cache_sha256": "7d7f04a27a5f82c206b47a59e0e74d70a509a45d1ce2e68929fe3f3f31139663",
+ "T0_lo": 4.4611870258304345,
+ "T0_hi": 4.461773051048081,
+ "seconds": 530.5
+}
