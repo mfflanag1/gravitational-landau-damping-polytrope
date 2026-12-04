@@ -28,4 +28,9 @@ release_dist/
 period/cert/colab_n64000/*.jsonl
 period/cert/cover_*.jsonl
 cert5/cover_*.jsonl
-cert5/logs/
+cert5/records/cover_*.jsonl
+# cert5 logs: only the check logs cited by the paper are tracked
+cert5/logs/*
+!cert5/logs/check_k*_postMF1.log
+!cert5/logs/check_k3_2_SA64.log
+!cert5/logs/check_k7_4_SA72.log

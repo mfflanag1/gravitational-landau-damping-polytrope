@@ -1,0 +1,46 @@
+{
+ "k": [
+  5,
+  4
+ ],
+ "steady": "data/steady_k5_4_H14.json",
+ "sha_steady": "f1af79a0e6263c04135304e38990f284eea8284d4cbb3cbbfb3a59baf2d90f47",
+ "HEXP": 14,
+ "LEV": 4,
+ "NU_EXP": 18,
+ "PREC_COVER": 192,
+ "init_exp": 7,
+ "side_units": 2048,
+ "n_xtop": 55296,
+ "jx": 3444,
+ "n_sa": 104448,
+ "n_btop": 188416,
+ "R2_hi": "[0.718524568226077977853886179477994295193734031071141692657 +/- 3.84e-58]",
+ "maxdepth": 22,
+ "workers": 8,
+ "counts": {
+  "A": {
+   "cert": 10722,
+   "excl": 662,
+   "FAIL": 0
+  },
+  "B": {
+   "cert": 913,
+   "excl": 917,
+   "FAIL": 0
+  }
+ },
+ "certified": true,
+ "sha_start": {
+  "steady.py": "56d6e95151b06882b66e31bf332b8bbd866a4d910fb3f581c524414f726e153a",
+  "core.py": "5ff9153eadc379ecd573db09477a3ecb2abd3385a734ac8b2aa96614fda8fc47",
+  "cover.py": "5069d89d7e1f25d333b7ec337544e7bd0e6c259fbf36f98487245afc1d1af134"
+ },
+ "sha_end": {
+  "steady.py": "56d6e95151b06882b66e31bf332b8bbd866a4d910fb3f581c524414f726e153a",
+  "core.py": "5ff9153eadc379ecd573db09477a3ecb2abd3385a734ac8b2aa96614fda8fc47",
+  "cover.py": "5069d89d7e1f25d333b7ec337544e7bd0e6c259fbf36f98487245afc1d1af134"
+ },
+ "runtime_s": 221.6,
+ "cmd": "cover.py 5 4 data/steady_k5_4_H14.json 7 51 22 8 records/cover_k5_4"
+}

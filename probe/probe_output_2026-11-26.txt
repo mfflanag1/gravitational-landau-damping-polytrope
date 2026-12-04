@@ -1,0 +1,47 @@
+polytrope k=0    LHS_Kunze=  49.6275 |W|/I=  23.1367 RHS=4pi^2/supT^2=  51.2388 supT=0.87777 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.87777 | Kunze HOLDS (need T<0.8919, margin +1.6%) | virial HOLDS (need T<1.3063, margin +48.8%)
+  R=0.299445 M=0.222432  proven bound 2pi*sqrt(R^3/M)=2.1830  central radial period pi/omega0=0.4460
+  T(e, L/Lmax) landscape for k=0 (rows e/kappa, cols L/Lmax = 0, 0.0001, 0.001, 0.01, 0.03, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 0.97, 0.995)
+   e/kappa=0.0000: 0.8778 0.8778 0.8777 0.8769 0.8753 0.8694 0.8610 0.8484 0.8357 0.8231 0.8107 0.8025 0.7969 0.7948
+   e/kappa=0.0001: 0.8776 0.8776 0.8775 0.8768 0.8751 0.8693 0.8609 0.8482 0.8356 0.8230 0.8106 0.8024 0.7968 0.7948
+   e/kappa=0.0010: 0.8764 0.8764 0.8763 0.8755 0.8739 0.8681 0.8597 0.8471 0.8345 0.8220 0.8097 0.8016 0.7960 0.7940
+   e/kappa=0.0030: 0.8736 0.8736 0.8735 0.8728 0.8711 0.8654 0.8571 0.8447 0.8322 0.8199 0.8077 0.7997 0.7941 0.7922
+   e/kappa=0.0100: 0.8640 0.8640 0.8639 0.8632 0.8616 0.8561 0.8482 0.8362 0.8244 0.8126 0.8009 0.7932 0.7879 0.7860
+   e/kappa=0.0351: 0.8320 0.8320 0.8320 0.8313 0.8300 0.8252 0.8183 0.8081 0.7979 0.7878 0.7779 0.7713 0.7668 0.7651
+   e/kappa=0.1105: 0.7544 0.7544 0.7543 0.7539 0.7530 0.7500 0.7456 0.7390 0.7326 0.7261 0.7198 0.7156 0.7127 0.7116
+   e/kappa=0.2613: 0.6507 0.6507 0.6506 0.6505 0.6501 0.6488 0.6469 0.6441 0.6413 0.6386 0.6358 0.6340 0.6327 0.6323
+   e/kappa=0.4121: 0.5832 0.5832 0.5832 0.5831 0.5830 0.5824 0.5816 0.5804 0.5792 0.5780 0.5768 0.5760 0.5754 0.5752
+   e/kappa=0.5628: 0.5348 0.5348 0.5348 0.5347 0.5347 0.5344 0.5341 0.5336 0.5331 0.5326 0.5321 0.5318 0.5316 0.5315
+   e/kappa=0.7136: 0.4977 0.4977 0.4977 0.4977 0.4977 0.4976 0.4975 0.4973 0.4972 0.4970 0.4968 0.4967 0.4967 0.4966
+   e/kappa=0.8644: 0.4681 0.4681 0.4681 0.4681 0.4681 0.4681 0.4681 0.4680 0.4680 0.4680 0.4679 0.4679 0.4679 0.4679
+
+== isotropic polytropes, kappa = 1 ==
+polytrope k=0    LHS_Kunze=  49.6275 |W|/I=  23.1367 RHS=4pi^2/supT^2=  51.2388 supT=0.87777 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.87777 | Kunze HOLDS (need T<0.8919, margin +1.6%) | virial HOLDS (need T<1.3063, margin +48.8%)
+polytrope k=0.01 LHS_Kunze=  48.9989 |W|/I=  22.7461 RHS=4pi^2/supT^2=  50.0529 supT=0.88811 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.88811 | Kunze HOLDS (need T<0.8976, margin +1.1%) | virial HOLDS (need T<1.3174, margin +48.3%)
+polytrope k=0.02 LHS_Kunze=  48.3838 |W|/I=  22.3648 RHS=4pi^2/supT^2=  48.8987 supT=0.89853 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.89853 | Kunze HOLDS (need T<0.9033, margin +0.5%) | virial HOLDS (need T<1.3286, margin +47.9%)
+polytrope k=0.03 LHS_Kunze=  47.7817 |W|/I=  21.9924 RHS=4pi^2/supT^2=  47.7750 supT=0.90903 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.90903 | Kunze fails (need T<0.9090, margin -0.0%) | virial HOLDS (need T<1.3398, margin +47.4%)
+polytrope k=0.05 LHS_Kunze=  46.6152 |W|/I=  21.2732 RHS=4pi^2/supT^2=  45.6157 supT=0.93030 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.93030 | Kunze fails (need T<0.9203, margin -1.1%) | virial HOLDS (need T<1.3623, margin +46.4%)
+polytrope k=0.1  LHS_Kunze=  43.9013 |W|/I=  19.6131 RHS=4pi^2/supT^2=  40.6885 supT=0.98502 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.98502 | Kunze fails (need T<0.9483, margin -3.7%) | virial HOLDS (need T<1.4188, margin +44.0%)
+polytrope k=0.25 LHS_Kunze=  37.1789 |W|/I=  15.5897 RHS=4pi^2/supT^2=  29.1477 supT=1.16380 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=1.16380 | Kunze fails (need T<1.0305, margin -11.5%) | virial HOLDS (need T<1.5913, margin +36.7%)
+polytrope k=0.5  LHS_Kunze=  29.2330 |W|/I=  11.0375 RHS=4pi^2/supT^2=  17.0639 supT=1.52104 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=1.52104 | Kunze fails (need T<1.1621, margin -23.6%) | virial HOLDS (need T<1.8912, margin +24.3%)
+polytrope k=0.75 LHS_Kunze=  23.7843 |W|/I=   8.0856 RHS=4pi^2/supT^2=  10.1024 supT=1.97682 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=1.97682 | Kunze fails (need T<1.2884, margin -34.8%) | virial HOLDS (need T<2.2096, margin +11.8%)
+polytrope k=1    LHS_Kunze=  19.8510 |W|/I=   6.0684 RHS=4pi^2/supT^2=   5.9709 supT=2.57134 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=2.57134 | Kunze fails (need T<1.4102, margin -45.2%) | virial fails (need T<2.5506, margin -0.8%)
+polytrope k=1.1  LHS_Kunze=  18.5736 |W|/I=   5.4382 RHS=4pi^2/supT^2=   4.8237 supT=2.86081 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=2.86081 | Kunze fails (need T<1.4579, margin -49.0%) | virial fails (need T<2.6943, margin -5.8%)
+polytrope k=1.2  LHS_Kunze=  17.4284 |W|/I=   4.8851 RHS=4pi^2/supT^2=   3.8861 supT=3.18731 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=3.18731 | Kunze fails (need T<1.5050, margin -52.8%) | virial fails (need T<2.8428, margin -10.8%)
+polytrope k=1.25 LHS_Kunze=  16.8995 |W|/I=   4.6336 RHS=4pi^2/supT^2=   3.4836 supT=3.36641 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=3.36641 | Kunze fails (need T<1.5284, margin -54.6%) | virial fails (need T<2.9189, margin -13.3%)
+polytrope k=1.3  LHS_Kunze=  16.3969 |W|/I=   4.3971 RHS=4pi^2/supT^2=   3.1197 supT=3.55731 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=3.55731 | Kunze fails (need T<1.5517, margin -56.4%) | virial fails (need T<2.9964, margin -15.8%)
+polytrope k=1.5  LHS_Kunze=  14.6165 |W|/I=   3.5798 RHS=4pi^2/supT^2=   1.9833 supT=4.46156 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=4.46156 | Kunze fails (need T<1.6435, margin -63.2%) | virial fails (need T<3.3209, margin -25.6%)
+polytrope k=2    LHS_Kunze=  11.3434 |W|/I=   2.1719 RHS=4pi^2/supT^2=   0.5639 supT=8.36724 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=8.36724 | Kunze fails (need T<1.8656, margin -77.7%) | virial fails (need T<4.2634, margin -49.0%)
+polytrope k=2.5  LHS_Kunze=   9.1353 |W|/I=   1.3004 RHS=4pi^2/supT^2=   0.1143 supT=18.58079 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=18.58079 | Kunze fails (need T<2.0788, margin -88.8%) | virial fails (need T<5.5099, margin -70.3%)
+polytrope k=3    LHS_Kunze=   7.5623 |W|/I=   0.7088 RHS=4pi^2/supT^2=   0.0097 supT=63.84420 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=63.84420 | Kunze fails (need T<2.2848, margin -96.4%) | virial fails (need T<7.4632, margin -88.3%)
+
+== King models ==
+King kappa=0.25  LHS_Kunze=   0.6672 |W|/I=   0.1978 RHS=4pi^2/supT^2=   0.1876 supT=14.50577 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=14.50577 | Kunze fails (need T<7.6920, margin -47.0%) | virial fails (need T<14.1286, margin -2.6%)
+King kappa=0.5   LHS_Kunze=   4.0717 |W|/I=   1.1672 RHS=4pi^2/supT^2=   1.0651 supT=6.08826 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=6.08826 | Kunze fails (need T<3.1138, margin -48.9%) | virial fails (need T<5.8158, margin -4.5%)
+King kappa=1     LHS_Kunze=  27.0528 |W|/I=   7.1919 RHS=4pi^2/supT^2=   6.0245 supT=2.55987 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=2.55987 | Kunze fails (need T<1.2080, margin -52.8%) | virial fails (need T<2.3429, margin -8.5%)
+King kappa=1.5   LHS_Kunze=  88.7037 |W|/I=  21.5890 RHS=4pi^2/supT^2=  16.4110 supT=1.55100 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=1.55100 | Kunze fails (need T<0.6671, margin -57.0%) | virial fails (need T<1.3523, margin -12.8%)
+King kappa=2     LHS_Kunze= 219.6459 |W|/I=  48.2066 RHS=4pi^2/supT^2=  32.8240 supT=1.09669 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=1.09669 | Kunze fails (need T<0.4240, margin -61.3%) | virial fails (need T<0.9050, margin -17.5%)
+King kappa=2.5   LHS_Kunze= 469.4578 |W|/I=  91.2778 RHS=4pi^2/supT^2=  54.8731 supT=0.84820 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.84820 | Kunze fails (need T<0.2900, margin -65.8%) | virial fails (need T<0.6577, margin -22.5%)
+King kappa=3     LHS_Kunze= 919.3149 |W|/I= 155.0672 RHS=4pi^2/supT^2=  81.0100 supT=0.69809 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.69809 | Kunze fails (need T<0.2072, margin -70.3%) | virial fails (need T<0.5046, margin -27.7%)
+King kappa=4     LHS_Kunze=3039.1877 |W|/I= 356.1592 RHS=4pi^2/supT^2= 133.4084 supT=0.54399 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.54399 | Kunze fails (need T<0.1140, margin -79.0%) | virial fails (need T<0.3329, margin -38.8%)
+King kappa=5     LHS_Kunze=9054.4503 |W|/I= 635.1167 RHS=4pi^2/supT^2= 159.1443 supT=0.49806 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.49806 | Kunze fails (need T<0.0660, margin -86.7%) | virial fails (need T<0.2493, margin -49.9%)
+King kappa=7     LHS_Kunze=71217.5839 |W|/I= 806.8099 RHS=4pi^2/supT^2=  86.1201 supT=0.67706 at (e/kappa=0.0000, L/Lmax=0.0000) T(E0,0)=0.67706 | Kunze fails (need T<0.0235, margin -96.5%) | virial fails (need T<0.2212, margin -67.3%)

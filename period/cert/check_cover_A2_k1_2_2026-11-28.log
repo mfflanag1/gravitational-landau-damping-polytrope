@@ -1,0 +1,1 @@
+{"jsonl_sha256": "c2833eec46401296c471a5226bedf62f68d234dd7f5945ea3f0e8ce259051325", "checker_sha": "d05db12ace24cac3", "boxes": 10123, "ok": 9749, "outside": 374, "j_max": 9057, "a_top": 9062, "surf": 15533, "s_max_below": 0.07345765389402563, "t_atop": 0.0735387822261225, "t_surf": 0.21606230386625064, "missing_cells": 0, "overlapping_cells": 0, "coverage_ok": true}
