@@ -9,8 +9,15 @@ artifacts (> BINARY_EXTS / large JSONLs) into SHA-256-pinned tarballs in
 Usage:
   python3 scripts/stage_from_source.py \
       --source /Users/maxf/projects/astrophysics-open-problems/theory-stretch/landau-damping
+
+NOTE (4 December 2026). Since pull requests #1 and #2 this repository is AHEAD of the working
+tree for paper_full/, README.md, KNOWN_ISSUES.md, damping/rage/RAGE.md, cert5/READ_LOG.md and
+scripts/. Running this script copies the working-tree versions over them and rewrites
+scripts/artifact_manifest.json. Copy those files back into the working tree first, and check
+`git diff` afterwards.
 """
 import argparse
+import fnmatch
 import hashlib
 import json
 import os
@@ -55,6 +62,139 @@ EXTRA_GIT_FILES = [
     "damping/probe/out_grade_poly_c.jsonl",
 ]
 
+# Programs and records of Sections 6, 8 and 9 of the paper (Theorems 1.4, 1.6 and 1.7), cited
+# there by path, with the local modules they import. cert5/READ_LOG.md is published too but is
+# not staged from here: the published copy has one absolute local path shortened.
+EARLIER_CERT_FILES = [
+    "cert/cover_n200000_2026-11-26.jsonl",
+    "cert/points_n200000_2026-11-26.jsonl",
+    "cert/run_cert.py",
+    "cert2/cert2.py",
+    "cert2/runs_point.jsonl",
+    "cert3/algebra.py",
+    "cert3/certify3.py",
+    "cert3/cover_kings.jsonl",
+    "cert3/cover_poly.jsonl",
+    "cert3/king_ext/assemble_cover.py",
+    "cert3/king_ext/launch_cover.py",
+    "cert3/king_ext/merge_ext.py",
+    "cert3/king_ext/records/cover_ext.jsonl",
+    "cert3/king_ext/records/points_k1_probe.jsonl",
+    "cert3/king_ext/run_cover_ext.py",
+    "cert3/merge_cover3.py",
+    "cert3/points3_2026-11-27.jsonl",
+    "cert3/replay3.py",
+    "cert3/run_cover3.py",
+    "cert3/run_split3.py",
+    "cert4/cert4.py",
+    "cert4/results_n20000.jsonl",
+    "cert5/README.md",
+    "cert5/core.py",
+    "cert5/cover.py",
+    "cert5/logs/check_k1_1_postMF1.log",
+    "cert5/logs/check_k1_2_postMF1.log",
+    "cert5/logs/check_k3_2_SA64.log",
+    "cert5/logs/check_k3_4_postMF1.log",
+    "cert5/logs/check_k5_4_postMF1.log",
+    "cert5/logs/check_k7_4_SA72.log",
+    "cert5/records/cover_k1_1_summary.json",
+    "cert5/records/cover_k1_2_summary.json",
+    "cert5/records/cover_k3_2_SA64_summary.json",
+    "cert5/records/cover_k3_4_summary.json",
+    "cert5/records/cover_k5_4_summary.json",
+    "cert5/records/cover_k7_4_SA72_summary.json",
+    "cert5/steady.py",
+    "period/cert/box_bracket.py",
+    "period/cert/box_norm.py",
+    "period/cert/check_cover_A2.py",
+    "period/cert/check_cover_A2_k1_2026-11-28.log",
+    "period/cert/check_cover_A2_k1_2_2026-11-28.log",
+    "period/cert/check_cover_A2_k3_4_2026-11-28.log",
+    "period/cert/check_cover_A2_k5_4_2026-11-28.log",
+    "period/cert/corner.py",
+    "period/cert/corner_2026-11-28.jsonl",
+    "period/cert/corner_ext_2026-11-28.jsonl",
+    "period/cert/cover_A2.py",
+    "period/cert/cover_A2_k1_2026-11-28.log",
+    "period/cert/cover_A2_k1_2_2026-11-28.log",
+    "period/cert/cover_A2_k3_4_2026-11-28.log",
+    "period/cert/cover_A2_k5_4_2026-11-28.log",
+    "period/cert/edge_sup.py",
+    "period/cert/edge_sup_k2_fail_2026-11-27.json",
+    "period/cert/far.py",
+    "probe/probe_output_2026-11-26.txt",
+    "probe/probe_period.py",
+    "cert5/records/cover_k1_1_A.jsonl",
+    "cert5/records/cover_k1_1_B.jsonl",
+    "cert5/records/cover_k1_2_A.jsonl",
+    "cert5/records/cover_k1_2_B.jsonl",
+    "cert5/records/cover_k3_2_SA64_A.jsonl",
+    "cert5/records/cover_k3_2_SA64_B.jsonl",
+    "cert5/records/cover_k3_4_A.jsonl",
+    "cert5/records/cover_k3_4_B.jsonl",
+    "cert5/records/cover_k5_4_A.jsonl",
+    "cert5/records/cover_k5_4_B.jsonl",
+    "cert5/records/cover_k7_4_SA72_A.jsonl",
+    "cert5/records/cover_k7_4_SA72_B.jsonl",
+    "period/cert/cover_A2_k1_2026-11-28.jsonl",
+    "period/cert/cover_A2_k1_2_2026-11-28.jsonl",
+    "period/cert/cover_A2_k3_4_2026-11-28.jsonl",
+    "period/cert/cover_A2_k5_4_2026-11-28.jsonl",
+    # trial polynomials named (with their hashes) by the cert3 and cert4 records
+    "cert3/king_ext/trials/kings_0.75_d3222_w0.001.json",
+    "cert3/king_ext/trials/kings_0.775_d3222_w0.001.json",
+    "cert3/king_ext/trials/kings_0.825_d3222_w0.001.json",
+    "cert3/king_ext/trials/kings_0.85_d3222_w0.001.json",
+    "cert3/king_ext/trials/kings_0.875_d3222_w0.001.json",
+    "cert3/king_ext/trials/kings_0.8_d3222_w0.001.json",
+    "cert3/king_ext/trials/kings_0.925_d3222_w0.0007.json",
+    "cert3/king_ext/trials/kings_0.95_d3222_w0.0005.json",
+    "cert3/king_ext/trials/kings_0.975_d3222_w0.0005.json",
+    "cert3/king_ext/trials/kings_0.9_d3222_w0.001.json",
+    "cert3/king_ext/trials/kings_1_d3222_w0.0001.json",
+    "cert3/king_ext/trials/kings_1_d3222_w0.0002.json",
+    "cert3/king_ext/trials/kings_1_d3222_w0.0003.json",
+    "cert3/king_ext/trials/kings_1_d3222_w0.0005.json",
+    "cert3/trials/kings_0.02.json",
+    "cert3/trials/kings_0.05.json",
+    "cert3/trials/kings_0.1.json",
+    "cert3/trials/kings_0.15.json",
+    "cert3/trials/kings_0.2.json",
+    "cert3/trials/kings_0.25.json",
+    "cert3/trials/kings_0.3.json",
+    "cert3/trials/kings_0.35.json",
+    "cert3/trials/kings_0.4.json",
+    "cert3/trials/kings_0.45.json",
+    "cert3/trials/kings_0.5.json",
+    "cert3/trials/kings_0.55.json",
+    "cert3/trials/kings_0.6.json",
+    "cert3/trials/kings_0.65.json",
+    "cert3/trials/kings_0.7.json",
+    "cert3/trials/kings_0.75.json",
+    "cert3/trials/kings_0.8.json",
+    "cert3/trials/poly_0.9.json",
+    "cert3/trials/poly_0.91.json",
+    "cert3/trials/poly_0.92.json",
+    "cert3/trials/poly_0.93.json",
+    "cert3/trials/poly_0.94.json",
+    "cert3/trials/poly_0.95.json",
+    "cert3/trials/poly_0.96.json",
+    "cert3/trials/poly_0.97.json",
+    "cert3/trials/poly_0.98.json",
+    "cert3/trials/poly_0.99.json",
+    "cert3/trials/poly_1.01.json",
+    "cert3/trials/poly_1.02.json",
+    "cert3/trials/poly_1.03.json",
+    "cert3/trials/poly_1.04.json",
+    "cert3/trials/poly_1.05.json",
+    "cert3/trials/poly_1.06.json",
+    "cert3/trials/poly_1.07.json",
+    "cert3/trials/poly_1.08.json",
+    "cert3/trials/poly_1.09.json",
+    "cert3/trials/poly_1.1.json",
+    "cert3/trials/poly_1.json",
+]
+
 V6_TOTAL_JSONS = [
     "damping/embedded_cert/v6/totals/total_v6_T.json",
     "damping/embedded_cert/v6/totals/total_v6_Tp_nr256.json",
@@ -67,6 +207,9 @@ V6_TOTAL_JSONS = [
 ]
 
 BINARY_EXTS = (".npz", ".npy", ".tgz")
+# Cover records go to the period-covers tarball whatever their size (mirrors .gitignore)
+TARBALL_GLOBS = ("period/cert/cover_*.jsonl", "cert5/records/cover_*.jsonl")
+RELEASE_TAG = "v1.0.0-rc2"
 GIT_SIZE_LIMIT_BYTES = 25 * 1024 * 1024  # keep every Git-tracked file < 25 MB
 
 
@@ -118,7 +261,7 @@ def main():
             if rel not in seen:
                 seen.add(rel)
                 all_rels.append(rel)
-    for rel in EXTRA_GIT_FILES:
+    for rel in EXTRA_GIT_FILES + EARLIER_CERT_FILES:
         if os.path.isfile(os.path.join(src_root, rel)) and rel not in seen:
             seen.add(rel)
             all_rels.append(rel)
@@ -156,7 +299,8 @@ def main():
         if not os.path.isfile(src):
             raise FileNotFoundError(f"Missing manifested source file: {src}")
         sz = os.path.getsize(src)
-        is_bin = rel.endswith(BINARY_EXTS) or sz >= GIT_SIZE_LIMIT_BYTES
+        is_bin = (rel.endswith(BINARY_EXTS) or sz >= GIT_SIZE_LIMIT_BYTES
+                  or any(fnmatch.fnmatch(rel, g) for g in TARBALL_GLOBS))
         if is_bin:
             tb = classify_tarball(rel)
             tar_groups.setdefault(tb, []).append(rel)
@@ -170,7 +314,7 @@ def main():
 
     dist_dir = os.path.join(REPO_ROOT, "release_dist")
     os.makedirs(dist_dir, exist_ok=True)
-    artifact_manifest = {"version": "1.0.0-rc1", "tarballs": []}
+    artifact_manifest = {"version": RELEASE_TAG.lstrip("v"), "tarballs": []}
 
     for tb_name in sorted(tar_groups):
         tb_path = os.path.join(dist_dir, tb_name)
@@ -185,7 +329,7 @@ def main():
             "sha256": tb_sha,
             "size_bytes": tb_sz,
             "file_count": len(members),
-            "url": f"https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0-rc1/{tb_name}",
+            "url": f"https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/{RELEASE_TAG}/{tb_name}",
         })
         print(f"Packed {tb_name}: {len(members)} files, {tb_sz / (1 << 20):.1f} MiB, sha256={tb_sha[:12]}...")
 

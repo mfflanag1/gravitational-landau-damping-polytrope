@@ -1,0 +1,21 @@
+PASS source hashes = summary start hashes
+PASS summary start hashes = end hashes
+PASS steady-state file hash
+PASS summary says certified
+PASS side recomputed
+PASS F'(t_jx) < 0 certified  (=> s* < t_jx)
+PASS Xtop >= t_jx, multiple of side
+PASS Xtop < S_A <= t_K
+PASS Btop recomputed and > R2_hi
+PASS Btop > t_K
+PASS region A statuses {'cert': 2422, 'excl': 250} contain no FAIL
+PASS region A summary counts match records
+PASS region A: all boxes inside an initial box
+PASS region A: 406 initial boxes exactly tiled by 2672 leaves
+PASS region A: replayed 2672 boxes (all exclusions + 100% of certified), failures 0
+PASS region B statuses {'excl': 159, 'cert': 137} contain no FAIL
+PASS region B summary counts match records
+PASS region B: all boxes inside an initial box
+PASS region B: 182 initial boxes exactly tiled by 296 leaves
+PASS region B: replayed 296 boxes (all exclusions + 100% of certified), failures 0
+CHECK PASSED

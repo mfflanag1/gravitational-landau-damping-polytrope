@@ -2,8 +2,8 @@
 
 Computer-assisted proof of **unconditional radial linear gravitational Landau damping (RAGE time-averaged field decay)** for the purely self-gravitating isotropic $k = 3/2$ Lane--Emden polytrope (for every central depth $\kappa > 0$) **without an external central point mass**.
 
-- **Manuscript:** [`paper_full/main.pdf`](paper_full/main.pdf) (107 pages; LaTeX source in [`paper_full/main.tex`](paper_full/main.tex))
-- **Binary Artifact Archive (GitHub Release):** [`v1.0.0-rc1`](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/tag/v1.0.0-rc1) *(Zenodo DOI pending final review)*
+- **Manuscript:** [`paper_full/main.pdf`](paper_full/main.pdf) (108 pages; LaTeX source in [`paper_full/main.tex`](paper_full/main.tex))
+- **Binary Artifact Archive (GitHub Release):** [`v1.0.0-rc2`](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/tag/v1.0.0-rc2) *(Zenodo DOI pending final review)*
 
 ---
 
@@ -62,6 +62,8 @@ All reviews so far were carried out by AI agents, not by human referees (details
 - A Claude re-audit on 3 December 2026 recomputed all 980 scalar cells, both orbit-box caches, the tail certificate and Lemma M bit for bit, and replayed all 42 stored matrices in exact arithmetic; it found no defect that makes a recorded bound unsound. It did not recompute the 36 Phase 2 cells, and all reruns were on the builder's machine.
 - A Codex re-audit of the repaired freezes was in progress when this version was prepared. The paper text and master verifier changed after the Claude re-audit and have not been re-reviewed.
 
+Defects that are known and not fixed (inaccurate comments and incomplete guards in frozen files, gaps in the archived provenance, what the verifier does not check) are listed in [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md).
+
 ---
 
 ## Rebuilding the Manuscript from Certificates
@@ -75,14 +77,15 @@ cd paper_full && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflat
 
 ## Repository Layout
 
-- `paper_full/` — Unified 107-page manuscript (`main.tex`, `main.pdf`, `refs.bib`), automated extractors, master verifier `verify_all_0_inf.py`, and frozen manifest (`32/32` OK).
+- `paper_full/` — Unified 108-page manuscript (`main.tex`, `main.pdf`, `refs.bib`), automated extractors, master verifier `verify_all_0_inf.py`, and frozen manifest (`32/32` OK).
 - `damping/cert/` — Frozen Step 1 (`v4` + `src_v3`) enclosure engine and gap certificates ($]0, \Sigma]$).
 - `damping/embedded_cert/v6/` — Frozen Step 2 near-threshold certifier ($]\Sigma, 1.2\Sigma]$).
 - `damping/embedded_cert/mid/` — Gate 3 (`]1.2\Sigma, 1.25\Sigma]`), Phase 2 v2 (`phase2_v2/`), and `$4\Sigma$` bridge v2 (`phase2_t4_v2/`).
 - `damping/tail/cells_v3/` — Repaired scalar trace-cell engine (`lemmaB.py`, `lemmaZ0.py`, mixed-box `up(O_M + O_X)`, `O2 >= 0` & NaN guards) and 980 strictly-disjoint cells on $[6.8\Sigma, 800\Sigma]$.
 - `damping/tail/v3/` — Unclamped, NaN-guarded uniform tail certifier ($[800\Sigma, \infty[$) and frozen `src_v3`-pinned Lemma M (`supm_cert.py`).
 - `damping/rage/` — Self-contained Step 3 RAGE proof (`RAGE.md`).
-- `period/` & `cert5/` — Dual certificates of radial period monotonicity $T'(E) < 0$.
+- `period/` & `cert5/` — Dual certificates of radial period monotonicity $T'(E) < 0$ (programs, check logs and summaries in Git; cover records in the `artifacts-period-covers` tarball).
+- `cert/`, `cert2/`, `cert3/`, `cert4/`, `probe/` — Programs and records of the oscillating-mode theorems (Sections 6 and 8 of the paper). The master verifier does not cover these or `period/`, `cert5/`; see `KNOWN_ISSUES.md`.
 - `scripts/` — Artifact staging (`stage_from_source.py`) and SHA-256-verified artifact downloader (`fetch_artifacts.py`).
 
 ---
