@@ -1,0 +1,1383 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks,bookmarks=false,pdfauthor={Maxwell Flanagan},pdfkeywords={Vlasov-Poisson system, Landau damping, limiting absorption principle},pdftitle={Pointwise gravitational Landau damping for the isotropic three-halves polytrope}]{hyperref}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\numberwithin{equation}{section}
+\newcommand{\releaseinput}{ release \cite[Theorems~1.3 and~1.4]{Release}
+and the form bounds of Proposition~\ref{input:release}}
+
+\title{Pointwise gravitational Landau damping for the\\ isotropic three-halves polytrope}
+\author{Maxwell Flanagan}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assuming the computer-assisted period and Birman--Schwinger bounds
+of the author's unrefereed release v1.0.0, we prove a trace-class
+limiting absorption principle for the radial linearisation about the
+self-gravitating isotropic \(k=3/2\) polytrope. The odd Antonov
+operator has purely absolutely continuous spectrum. After subtraction
+of the stationary component, the force in \(L^2\) and the potential
+in \(H^1\) decay pointwise in time for every radial energy datum.
+On a dense space \(\mathcal X\) defined by free orbital Fourier
+coefficients, both norms decay as \(\langle t\rangle^{-1/2}\).
+This exponent is optimal for uniform estimates in the \(\mathcal X\)-norm.
+Coarea in the squared outer turning radius treats every harmonic
+entrance and exit.
+\end{abstract}
+\noindent\textit{Keywords.} Vlasov--Poisson system, gravitational Landau damping,
+absolutely continuous spectrum, limiting absorption principle.
+
+\noindent\textit{2020 Mathematics Subject Classification.} 35Q83, 35P25, 85A05.
+
+\section{The problem and the two estimates}
+
+Fix a compactly supported isotropic equilibrium
+\(f_0=(E_0-E)_+^{3/2}\), \(E=|v|^2/2+U_0(r)\),
+\(r=|\mathbf x|\), \(\Delta U_0=4\pi\int f_0\,d^3v\),
+\(U_0(\infty)=0\), with central value
+\(\kappa=E_0-U_0(0)>0\). The sole potential is self-consistent.
+Write \(R\) for the outer support radius, \(\Omega=\{E<E_0\}\),
+\(p=|\varphi'(E)|=\tfrac32(E_0-E)^{1/2}\) on \(\Omega\).
+Our complex Hilbert space \(\mathcal H\) consists of simultaneous-rotation
+invariant functions in \(L^2(\Omega,p^{-1}d^3\mathbf x\,d^3v)\).
+Inner products are conjugate-linear in their first argument.
+Subscripts \(+\) and \(-\) refer to parity under \(v\mapsto-v\).
+Write \(D=v\cdot\nabla_{\mathbf x}-\nabla U_0\cdot\nabla_v\) for the
+transport generator, \(w=\mathbf x\cdot v/r\), \(L=|\mathbf x\times v|^2\).
+For a perturbation \(h\), set \(\rho_h=\int h\,d^3v\) (extend by zero
+outside the support), and let \(U_h=-|\cdot|^{-1}*\rho_h\).
+The physical solution solves
+\begin{equation}\label{eq:first}
+ \partial_t f_+=-Df_-,\qquad
+ \partial_t f_-=-Df_+-p w U'_{f_+}.
+\end{equation}
+All solution and projection formulas below include energy-space initial
+values by continuity.
+
+For an orbit with two distinct turning points \(r_\pm\) let
+\(a=r_-^2,\ b=r_+^2\). Its radial period is \(T\), its outgoing angle
+\(\vartheta\) is elapsed time from pericentre divided by \(T\), and
+\(x=(2\pi/T)^2\). Define \(T_0=T(E_0,0)\),
+\(T_{\min}=\inf T\), \(\Sigma=(2\pi/T_0)^2\) and
+\(\Lambda_*=(2\pi/T_{\min})^2\).
+Our hypotheses are the conclusions of the author's unrefereed computer-assisted release for this equilibrium
+\cite[Theorems 1.3 and 1.4, and the form bounds in Sections 10--16]{Release}.
+The period has its unique maximum at \((E_0,0)\) on the closed orbit domain,
+\(T_E>0,\ T_L<0\) in the interior, with a one-sided \(C^1\) extension
+and the same strict signs at that corner. The spectrum of the odd
+Antonov operator \(A\) is \([\Sigma,\infty)\) and its point spectrum
+is empty. We use the \emph{quantitative input} of the proof of this last
+result: the positive subtracted forms on real radial fields satisfy
+\(\tilde q_\lambda^+(u)\le c(\lambda)\|u\|^2,\ c(\lambda)<1\), for
+\(\lambda\ge\Sigma\), including the bound \(0.8509\) at \(\Sigma\).
+Proposition~\ref{input:release} states the imported form estimate
+and locates its proof in each regime. No new numerical assumption enters.
+At \(k=3/2\) the release dilation scales squared frequencies by
+\(\kappa^3\), leaving \(\lambda/\Sigma\) unchanged. We allow constants
+to depend on the fixed \(\kappa\).
+
+\begin{theorema}[Pure absolute continuity and pointwise damping]
+Assume the conclusions of the unrefereed computer-assisted\releaseinput.
+The restriction of the odd Antonov operator to its absolutely continuous
+subspace is the whole operator, with spectrum \([\Sigma,\infty)\).
+For every \(f_{\rm in}\in\mathcal H\), put \(f_s=\Pi_{\rm stat}f_{\rm in}\),
+where \(\Pi_{\rm stat}\) is the stationary projection along \(\ker(D)^\perp\)
+constructed in \eqref{eq:stationary}. For the solution of \eqref{eq:first},
+\[
+ \lim_{t\to\pm\infty}\|\nabla U_{f(t)}-\nabla U_{f_s}\|_{L^2(\mathbb R^3)}
+ =\lim_{t\to\pm\infty}\|U_{f(t)}-U_{f_s}\|_{H^1(\mathbb R^3)}=0.
+\]
+\end{theorema}
+
+Here is the data space for the rate. At fixed \(a\), physical outer
+squared turning radii run through \(a<b<\beta(a)\),
+\(0<a<s_*\), as derived below. For odd \(v\) write \(v_n=p h_n(a,b)\),
+where \(v_n\) is its coefficient on \(\sqrt2\sin(2\pi n\vartheta)\)
+in the unit-period angle. Define
+\begin{equation}\label{eq:Ynorm}
+ m_n(v)=\mathop{\rm ess\,sup}_{0<a<s_*}
+ \|h_n(a,\cdot)\|_{C^{0,1/2}([a,\beta(a)])},
+ \qquad Y(v)=\sum_{n\ge1}(1+n)^2m_n(v).
+\end{equation}
+For \(I_a=(a,\beta(a))\) the slice norm of the measurable coefficient is
+the essential supremum of \(|h_n|\) on \(I_a\) plus the essential supremum of
+\(\lvert h_n(a,b)-h_n(a,b')\rvert/\lvert b-b'\rvert^{1/2}\)
+over distinct pairs in \(I_a^2\), with one- and two-dimensional Lebesgue
+measure respectively. These are measurable functions of \(a\) by testing
+rational superlevel sets with Fubini. The proof of
+Lemma~\ref{rate:mixed} identifies a finite slice norm with the norm of
+its unique continuous representative. For
+\(f_d\in\ker(D)^\perp\), let \(F=(f_d)_-\) and let \(g\) be the
+unique odd solution of \(-Dg=(f_d)_+\). Thus \(f_d=\Phi(g,F)=-Dg+F\).
+Set
+\begin{equation}\label{eq:Xnorm}
+ \|f_d\|_{\mathcal X}=\|f_d\|_{\mathcal H}+Y(g)+Y(F),\qquad
+ \mathcal X=\{f_d\in\ker(D)^\perp:\|f_d\|_{\mathcal X}<\infty\}.
+\end{equation}
+In particular \(h_n\) can have nonzero trace at the vacuum boundary.
+
+\begin{theoremb}[Algebraic rate and its optimality on \(\mathcal X\)]
+Assume the conclusions of the unrefereed computer-assisted\releaseinput.
+The space \(\mathcal X\) is dense in \(\ker(D)^\perp\).
+For \(f_d=f_{\rm in}-f_s\in\mathcal X\) and all real \(t\),
+\[
+ \|\nabla(U_{f(t)}-U_{f_s})\|_2+\|U_{f(t)}-U_{f_s}\|_{H^1}
+ \le C_\kappa (1+t^2)^{-1/4}\|f_d\|_{\mathcal X}.
+\]
+No larger power than \(1/2\) of \(\langle t\rangle=(1+t^2)^{1/2}\)
+in the denominator gives a uniform estimate on this norm, even for the
+force alone and even if one tests only real data.
+\end{theoremb}
+The constant \(C_\kappa\) is non-effective: the inverse bound in
+Theorem~\ref{lap:fredholm} uses compactness. Sharpness uses a family
+of data depending on the observation time; individual data may decay faster.
+
+\section{Orbital Fourier representation and field normalisation}
+Radial integration in position, followed by polar integration in the
+two tangential velocity directions at fixed radius, gives
+\[
+ d^3v=\pi r^{-2}\,dw\,dL,\qquad
+ d^3\mathbf x\,d^3v=4\pi^2\,dr\,dw\,dL
+\]
+when integrated against radial functions. We use the radial orbital
+coordinates of \cite[Section~5.1]{HRS22} and derive the Fourier
+factors needed here. Turning and radial orbits
+on the boundary carry zero phase volume. Indeed \(L=0\) is null in
+these coordinates, and a circular orbit at fixed \(L>0\) is a single
+\((r,w)\) point. On either sign of \(w\), \(dw\) in absolute value is
+\(dE/|w|\) at fixed \(r,L\). The outgoing angle runs from \(0\) to
+\(1/2\), with \(dr=T w\,d\vartheta\). The returning arc completes a
+unit circle. Thus with \(\mathcal D_0=\{L>0,\ \min_r
+(U_0(r)+L/(2r^2))<E<E_0\}\), the norm becomes
+\begin{equation}\label{eq:phase}
+ \|h\|_{\mathcal H}^2=4\pi^2\int_{\mathcal D_0}\frac{T}{p}
+ \int_0^1 |h(\vartheta,E,L)|^2\,d\vartheta\,dE\,dL .
+\end{equation}
+Transport translates the angle at speed \(T^{-1}\). The strong generator
+in these coordinates is \(T^{-1}\partial_\vartheta\), with its periodic
+weak derivative in \(\mathcal H\). Indeed the full complex exponential
+basis diagonalises the translation with eigenmultipliers
+\(e^{2\pi i m t/T}\) for its positive time shift. Fourier truncation and
+dominated convergence give the derivative on the square-summability
+domain of \(2\pi m/T\); Fatou applied to difference quotients gives the
+converse. By \cite[Definition~4.1, Lemma~5.2 and Corollary~5.4]{HRS22}
+this generator and its square agree, including their domains, with
+the complexifications of the weak transport operator of the release
+and its square.
+Angle reflection \(\vartheta\mapsto1-\vartheta\) implements velocity
+reversal. Hence on \(\mathcal H_{\rm odd}=\mathcal H_-\),
+\(A_0=-D^2\) is multiplication by \(n^2x\) in the sine basis of
+\eqref{eq:Ynorm}. Its domain is square summability after multiplication
+by \(n^2x\) in \eqref{eq:phase}. The kernel of \(D\) consists of angle
+constants, and \(P_0=P_{\ker D}\) is angular averaging.
+
+Put \(F_1=L^2((0,R),r^2dr)\), \(W=L^2((0,R),dr)\) and
+\(\mathcal U:F_1\to W,\ \mathcal Uu=ru\). Define
+\[
+ (Gh)(r)=4\pi\int w h\,d^3v,\qquad C=\mathcal U G.
+\]
+Integration by parts in the radial velocity variable gives
+\(\int p w^2\,d^3v=\int f_0\,d^3v=\rho_0(r)\):
+\(\partial_w f_0=-pw\) and \(w f_0\) vanishes on the velocity
+boundary. Cauchy--Schwarz then gives
+\(\|Gh\|_{F_1}^2\le4\pi\|\rho_0\|_\infty\|h\|_{\mathcal H}^2\).
+Using the radial factor \(4\pi r^2dr\) in the phase inner product
+yields \(G^*u=pwu(r)\) and \(C^*=G^*\mathcal U^{-1}\).
+The odd Antonov operator is
+\[
+ A=A_0-C^*C,\qquad {\rm Dom}(A)={\rm Dom}(A_0).
+\]
+It is self-adjoint by bounded perturbation. The first-order origin of
+this sign is also checked in \eqref{eq:current} below.
+
+Extend \(\psi_n=\sin(2\pi n\vartheta(r))\) by zero outside the outgoing
+radial interval and put \(V_n(r)=\psi_n(r)/r\).
+For \(u\in F_1\) the release denotes by \(S_nu\) the integral
+\(\int_{r_-}^{r_+}\psi_n(r)u(r)\,dr=\langle V_n,\mathcal Uu\rangle_W\).
+This is well defined on each interior orbit. The returning arc reverses
+both the sign of \(w\) and that of the sine. On the outgoing arc
+\(w\,d\vartheta=dr/T\). Consequently
+\[
+ (G^*u)_n=2\sqrt2\,p\,S_nu/T .
+\]
+For \(M_z=C(A_0-z)^{-1}C^*\), \(z\notin\mathbb R\), Parseval in
+\eqref{eq:phase} now gives
+\begin{equation}\label{eq:modalphysical}
+ \langle\mathcal Uu,M_z\mathcal Uu\rangle
+  =32\pi^2\sum_{n\ge1}\int_{\mathcal D_0}
+       \frac{p\,|S_nu|^2}{T(n^2x-z)}\,dE\,dL .
+\end{equation}
+The bound \(|n^2x-z|^{-1}\le|\operatorname{Im}z|^{-1}\) and the squared
+norm of \(G^*u\) justify the interchange. Polarisation determines
+the mixed pairings. In particular \(1/[T(n^2x-z)]\)
+is exactly \(T/(4\pi^2 n^2-zT^2)\), including its sign.
+
+For $\lambda>0$ set $t_n=2\pi n/\sqrt{\lambda}$,
+$\Gamma_n=\{T=t_n\}\cap\mathcal D_0$ and $c_n=T/(4\pi^2n^2-\lambda T^2)$.
+The fixed-$L$ line meeting $\Gamma_n$ has a unique partner $e_n(L)$ by
+$T_E>0$. For an admissible measurable real cutoff $\chi_n$ define
+\[
+ \mathcal S_{n,\chi}v(E,L)=
+ \begin{cases}
+ S_nv(E,L)-\chi_n(E,L)S_nv(e_n(L),L),&\text{on a meeting line},\\
+ S_nv(E,L),&\text{otherwise}.
+ \end{cases}
+\]
+The release requires bounded cutoffs with $\chi_n=1$ at the partner and
+$|1-\chi_n|\le C_\chi|T-t_n|$ there, uniformly in $L$. For $\tilde q_\lambda$
+use \eqref{eq:modalphysical} with $z=\lambda$, weight $p c_n$ and
+$\mathcal S_{n,\chi}v$ in place of $S_nv$. For $\tilde q_\lambda^+$
+use $p\max(c_n,0)$, with zero assigned on $\Gamma_n$.
+
+\begin{proposition}[Imported computer-assisted bound]\label{input:release}
+Under the verified-regime estimates of release v1.0.0, for every
+$\kappa>0$ and $\lambda>0$ the indicated cutoffs give
+$\tilde q_\lambda^+(v)\le c(\lambda)\|v\|_{F_1}^2$ for every real
+$v\in F_1$, with $c(\lambda)<1$. For $0<\lambda\le\Sigma$ there is no
+subtraction and one may take $c(\lambda)=0.8509$.
+\end{proposition}
+\begin{proof}[Location of the imported estimates]
+Put $s=\lambda/\Sigma$. The following are pointers to the inequalities
+for arbitrary fields within the proofs in \cite[Sections~10--16]{Release}.
+At a shared endpoint either applicable certificate suffices.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+$s$ & Release v1.0.0 estimate & Cutoff on meeting lines\\ \hline
+$(0,1]$ & \S10, Reduction (ii), gap bound & none\\
+$(1,6/5]$ & \S11.3, Threshold-type cells (ii)--(iv) & clamped affine in $T/T_0$\\
+$(6/5,5/4]$ & \S12, Gate 3 and Lemma NC v2 & same\\
+$[5/4,79/20]$ & \S13, operator and strip-trace majorant & $\chi_1=1$\\
+$[79/20,4]$ & \S14, Left bridge, cell c1 & $\chi_1=1$\\
+$(4,9/2]$ & \S14, Right bridge (ii), (iv), cells c2--c6 & $\chi_1=1$, clamped $\chi_2$\\
+$[9/2,34/5]$ & \S13, two-mode majorant & $\chi_1=\chi_2=1$\\
+$[34/5,800]$ & \S15, Lemmas S and Q$'$ & budget cutoff\\
+$[800,\infty)$ & \S16, Lemma W$'$ and tail proof & same
+\end{tabular}
+\end{center}
+At $s=4$ the second resonance meets only the vacuum corner, so the left bridge applies there.
+In the last two rows the subtracted-form inequality is in the proof
+of the spectral exclusion. The budget cutoff on the positive part is
+$(1-w/c_n)_+$ with the release's local budget $w$.
+The scaling lemma in \cite[\S10.6, part~(iii)]{Release} carries the
+forms and the cutoffs from $\kappa=1$ to every $\kappa>0$.
+Real sine vectors and real cutoffs give the complex-field extension by
+adding the estimates for the real and imaginary parts.
+\end{proof}
+
+\section{Coarea in the squared outer turning radius}
+\label{geo:section}
+
+All constants in this section may depend on the fixed central value $\kappa$.
+Write $y(r)=E_0-U_0(r)$, let $R$ be its first zero, and set
+$Y_0(s)=y(\sqrt{s})$ and $\varrho(s)=\rho_0(\sqrt{s})$.
+Throughout the proof $L=|\mathbf x\times v|^2$ is squared angular
+momentum. We use $x$ without a subscript for squared orbital frequency.
+
+\begin{lemma}[Regularity of the radial weight]\label{geo:steady}
+The function $y$ belongs to $C^4[0,R]$. With
+$m(r)=4\pi\int_0^r\rho_0(t)t^2\,dt$, put
+\[
+ q(s)=\pi\varrho(s)+\frac{m(\sqrt{s})}{4s^{3/2}},\qquad
+ q(0)=\frac{4\pi}{3}\rho_0(0).
+\]
+Then $q\in C^2[0,R^2]$, $\min q>0$ and $\min(-q')>0$ on this interval.
+\end{lemma}
+
+\begin{proof}
+Radial integration in velocity, with $z=|v|^2/(2y)$ when $y>0$,
+gives $\rho_0(r)=c_0 y(r)_+^3$, where
+$c_0=4\pi\sqrt2\int_0^1z^{1/2}(1-z)^{3/2}\,dz>0$.
+The radial Poisson equation gives $y'(r)=-m(r)/r^2$ for $r>0$.
+In particular $y$ decreases strictly on $(0,R]$, and $y(0)=\kappa>0$.
+Putting $t=r u$ in $m(r)$ gives, for $0<s\le R^2$,
+\begin{equation}\label{geo:Y}
+ Y_0'(s)=-2\pi\int_0^1\varrho(su^2)u^2\,du,\qquad
+ q(s)=\pi\left(\varrho(s)+\int_0^1\varrho(su^2)u^2\,du\right).
+\end{equation}
+The bootstrap starts with $Y_0\in C[0,R^2]$ and
+\eqref{geo:Y} on $(0,R^2]$, so the right sides extend continuously to $s=0$. Integrating the
+first equality from a positive lower limit and letting it tend to zero
+gives $Y_0\in C^1[0,R^2]$ with this right derivative at zero.
+On the entire closed interval $\varrho=c_0Y_0^3$. Inductively, if
+$Y_0\in C^j[0,R^2]$ then differentiating the first integral $j$ times
+inserts $u^{2j}\varrho^{(j)}(su^2)$ in place of $\varrho(su^2)$.
+Boundedness and continuity of $\varrho^{(j)}$ justify differentiation
+and its one-sided limits. Thus $Y_0\in C^{j+1}[0,R^2]$. In
+particular $y(r)=Y_0(r^2)$ is $C^4$ including its centre and surface.
+Across the surface the ordinary equation
+$y''=-2y'/r-4\pi c_0 y_+^3$ also gives $C^4$ regularity since
+$z\mapsto z_+^3$ is $C^2$ and $R>0$.
+
+The second identity in \eqref{geo:Y} gives $q\in C^2[0,R^2]$ and
+\[
+ q'(s)=\pi\left(\varrho'(s)+\int_0^1\varrho'(su^2)u^4\,du\right).
+\]
+We have $Y_0'<0$ everywhere by the first identity, so
+$\varrho'<0$ on $[0,R^2)$ and $\varrho'(R^2)=0$.
+The integral in $q$ is positive and the integral in $q'$ is strictly
+negative even at $s=R^2$. Taking extrema on the compact interval
+proves the two strict lower bounds.
+\end{proof}
+
+For squared radius $s$ set
+\[
+ F(s)=2sY_0(s),\qquad e=E_0-E,\qquad h_{E,L}(s)=F(s)-2es-L .
+\]
+Along an orbit $r^2 w^2=h_{E,L}(r^2)$. Direct differentiation gives
+$h'=2E-2U_0(r)-rU'_0(r)$ and
+$h''=-(3U_0'(r)+rU_0''(r))/(2r)=-2q(s)$, using radial Poisson
+and $U_0'=m/r^2$. These equalities for $s>0$ extend to $s=0$ by
+Lemma~\ref{geo:steady}. In particular $F$ is strictly concave,
+vanishes at $0,R^2$ and is positive between them. Its unique maximum
+occurs at $s_*\in(0,R^2)$. For $0\le a<s_*$ define $\beta(a)>s_*$
+by $F(\beta(a))=F(a)$. Strict decrease on the descending branch
+gives existence, uniqueness and continuity of $\beta$, with
+$\beta(0)=R^2$ and $\beta(s_*)=s_*$ by continuous extension.
+
+\begin{lemma}[The orbit chart and its Jacobian]\label{geo:chart}
+The map assigning the squared turning radii $(a,b)$ to a noncircular
+orbit with $E<E_0$ and $L>0$ is a diffeomorphism of open domains
+onto
+\[
+ \mathcal O=\{(a,b):0<a<s_*,\quad a<b<\beta(a)\}.
+\]
+For $d=b-a$, the inverse satisfies
+\begin{equation}\label{geo:inverse}
+ e=\frac{F(b)-F(a)}{2d}
+   =\frac12\int_0^1 F'(a+ud)\,du,\qquad L=F(a)-2ae.
+\end{equation}
+Let $\mathbb E_\sigma$ denote expectation under the triangular density
+$k_\sigma(u)=2u/\sigma$ on $0<u<\sigma$ and
+$k_\sigma(u)=2(1-u)/(1-\sigma)$ on $\sigma<u<1$.
+At $\sigma=0,1$ retain the branch of positive length. Define
+\[
+ Q_\sigma=\mathbb E_\sigma q(a+\tau d)\qquad(0\le\sigma\le1).
+\]
+Then
+\begin{align}
+ h_{E,L}(s)&=(s-a)(b-s)Q_{(s-a)/d}, \quad a\le s\le b ,
+ \label{geo:factor}\\
+ J:=\left|\frac{\partial(E,L)}{\partial(a,b)}\right|
+ &=\tfrac12d Q_0Q_1 .\label{geo:J}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The function $h_{E,L}$ is strictly concave, with values $-L<0$
+at zero and $-2eR^2-L<0$ at the surface. An orbit with nonzero
+radial excursion has positive $h_{E,L}$ somewhere, hence precisely two
+simple roots in this interval. Subtracting the two root equations gives
+\eqref{geo:inverse}. Necessarily $F(b)>F(a)$, which puts $(a,b)$ in
+$\mathcal O$. Conversely, for $(a,b)\in\mathcal O$ the formula gives
+$e>0$. Strict concavity and $F(0)=0$ give
+$F(a)/a>(F(b)-F(a))/d$, whence $L>0$. The constructed $h_{E,L}$
+is positive between $a,b$, so the resulting $(E,L)$ is physical.
+
+For the factorisation use the Dirichlet Green function on $[a,b]$,
+$K_{\rm D}(s,t)=(\min(s,t)-a)(b-\max(s,t))/d$.
+The solution with zero endpoint values and second derivative $-2q$ is
+$\int_a^b2K_{\rm D}(s,t)q(t)\,dt$. Splitting at $t=s$ and substituting
+$t=a+du$ gives \eqref{geo:factor}. Thus $h'(a)=dQ_0$ and
+$h'(b)=-dQ_1$, both nonzero. The implicit function theorem gives the
+smoothness needed for changing variables in the interior (all steady
+quantities there are smooth by \eqref{geo:Y}). Differentiating the
+root equations gives
+\[
+ 2a\,dE-dL=-(b-a)Q_0\,da,\qquad 2b\,dE-dL=(b-a)Q_1\,db .
+\]
+Taking determinants gives \eqref{geo:J}.
+\end{proof}
+
+\begin{lemma}[Uniform fixed-$a$ frequency derivative]\label{geo:derivative}
+Set $\sigma(\phi)=(1-\cos\phi)/2$ and $x=(2\pi/T)^2$. Then
+\[
+ T=\int_0^\pi Q_{\sigma(\phi)}^{-1/2}\,d\phi,\qquad
+ -x_b\ge c_\kappa>0,\qquad |x_b|+|x_{bb}|\le C_\kappa .
+\]
+These estimates extend to the closed orbit triangle with curved
+upper boundary $\beta(a)$.
+\end{lemma}
+
+\begin{proof}
+The full radial period is $2\int_{r_-}^{r_+}dr/w$ on the outgoing arc.
+Using $s=r^2$, it becomes $\int_a^b h_{E,L}(s)^{-1/2}ds$.
+Formula \eqref{geo:factor} and $s=a+d\sigma(\phi)$ give the assertion
+for $T$. Regard $Q_\sigma$ as a function on the full closed triangle
+$0\le a\le b\le R^2$ by its expectation formula. With $\sigma$ fixed,
+set $Q_\sigma^{[j]}=\mathbb E_\sigma[\tau^j q^{(j)}(a+\tau d)]$
+for $j=1,2$. These are its first two $b$-derivatives,
+by Lemma~\ref{geo:steady} and differentiation under the integral.
+For $0<\sigma<1$, integration of the two linear pieces gives
+\[
+ \mathbb E_\sigma\tau
+ =\frac{2\sigma^2}{3}
+    +\frac{1/3-\sigma^2+2\sigma^3/3}{1-\sigma}
+ =\frac{1+\sigma}{3}.
+\]
+At the endpoints the integrals of $2u(1-u)$ and $2u^2$ are $1/3$
+and $2/3$. Hence $-Q_\sigma^{[1]}\ge\min(-q')/3$ for all $\sigma$.
+In the next integrals $\sigma=\sigma(\phi)$, and bounded differentiation
+under the $\phi$ integral gives
+\begin{align*}
+ T_b&=-\tfrac12\int_0^\pi Q_\sigma^{-3/2}Q_\sigma^{[1]}\,d\phi,\\
+ T_{bb}&=\int_0^\pi
+ \left(\tfrac34 Q_\sigma^{-5/2}(Q_\sigma^{[1]})^2
+              -\tfrac12 Q_\sigma^{-3/2}Q_\sigma^{[2]}\right)d\phi,\\
+ x_b&=-8\pi^2 T^{-3}T_b,\qquad
+ x_{bb}=24\pi^2 T^{-4}T_b^2-8\pi^2 T^{-3}T_{bb}.
+\end{align*}
+In particular $T_b\ge\pi\min(-q')/(6(\max q)^{3/2})$.
+The bounds $0<\min q\le Q_\sigma\le\max q$ give positive upper
+and lower bounds for $T$ and bound all remaining factors above.
+None of these constants uses a lower bound on $a$, $d$ or $e$.
+The formula also gives the continuous joint extension in $(a,b)$
+on this closed triangle. As $Q_\sigma\le q(0)$ with equality at the
+origin, $T_{\min}=\pi/\sqrt{q(0)}$ is its minimum on the closed
+physical domain. In particular $x\in[\Sigma,\Lambda_*]$ there, where
+$\Lambda_*=(2\pi/T_{\min})^2$.
+\end{proof}
+
+For fixed $a$ let $b_x(a)$ be the inverse of $b\mapsto x(a,b)$
+on its closed physical slice. It is uniformly Lipschitz by
+Lemma~\ref{geo:derivative}. The following estimates are in $L^2(0,R;dr)$,
+identified with $F_1=L^2(0,R;r^2dr)$ by $(\mathcal Uu)(r)=ru(r)$.
+Extend the radial sine by zero off the arc and put $V_n=\psi_n/r$.
+For $a\le r^2\le b$ its angle and sine are
+\begin{equation}\label{geo:phase}
+ \alpha_b(r)=2\arcsin\sqrt{(r^2-a)/d},\qquad
+ \vartheta_b(r)=\frac1{2T}\int_0^{\alpha_b(r)}
+ Q_{\sigma(\phi)}^{-1/2}\,d\phi,\qquad
+ \psi_n(r)=\sin(2\pi n\vartheta_b(r)).
+\end{equation}
+The factor $1/2$ converts the full-period integral to outgoing time.
+Thus the outgoing end angles are $0$ and $1/2$.
+
+\begin{lemma}[Sine vectors on two nested arcs]\label{geo:vectors}
+For $0<a<b<b'=b+h\le\beta(a)$ and $n\ge1$,
+\begin{align}
+ \|V_n(a,b)\|_2&\le a^{-1/4},\nonumber\\
+ \|V_n(a,b')-V_n(a,b)\|_2&
+ \le a^{-1/4}\min\{2,Cn(\sqrt{h/d}+h)\}. \label{geo:variation}
+\end{align}
+The vectors depend continuously in $L^2(dr)$ on $(a,b)$ for
+$0<a<b<\beta(a)$.
+\end{lemma}
+
+\begin{proof}
+The squared norm is bounded by
+$\int_{\sqrt a}^R r^{-2}\,dr\le a^{-1/2}$. Write
+$P_{a,b}(\phi)=Q_{\sigma(\phi)}^{-1/2}/(2T)$. From the formulas for
+$Q_\sigma^{[1]}$ and $T_b$, both $P_{a,b}$ and its $b$-derivative are
+bounded uniformly on $[0,\pi]$ and the closed triangle.
+
+On $[\sqrt a,\sqrt b]$ set $z=(r^2-a)/d$ and $z'=(r^2-a)/(d+h)$.
+Then $|z-z'|\le h/(d+h)$. For $0<v<1$ the derivative of
+$2\arcsin\sqrt v$ is $(v(1-v))^{-1/2}$, at most
+$v^{-1/2}+(1-v)^{-1/2}$. Integrating either summand over an interval
+of length $\ell$ gives at most $2\sqrt\ell$. Consequently
+$|\alpha_{b'}-\alpha_b|\le 4\sqrt{h/(d+h)}$ including each endpoint.
+In \eqref{geo:phase}, changing the upper limit costs
+$\|P_{a,b'}\|_\infty|\alpha_{b'}-\alpha_b|$, and changing the
+integrand on the common interval costs at most
+$\pi h\sup|\partial_b P_{a,b}|$. Thus
+$|\vartheta_{b'}-\vartheta_b|\le C(\sqrt{h/d}+h)$.
+
+On $[\sqrt b,\sqrt{b+h}]$ the old sine is zero. Now
+$1-z'\le h/(d+h)$, so
+$\pi-\alpha_{b'}\le4\sqrt{h/(d+h)}$. The integral of
+$P_{a,b'}$ over $[0,\pi]$ is $1/2$, giving
+$|\vartheta_{b'}-1/2|\le C\sqrt{h/(d+h)}$ there.
+Use $\sin(n\pi)=0$ on this part. On both parts use the Lipschitz
+constant $2\pi n$ of the sine as a function of $\vartheta$ and its
+absolute bound $1$. Squaring the resulting difference, integrating
+against $dr/r^2$ from $\sqrt a$ to $\sqrt{b+h}$ and taking the
+square root gives the small-increment bound in \eqref{geo:variation}.
+The triangle inequality and the first estimate give the explicit cap \(2a^{-1/4}\).
+
+For joint continuity in the interior, extend $\alpha_b(r)$ by
+clamping its square-root argument $(r^2-a)/d$ to $[0,1]$ before taking
+its square root. This extends the sine by zero. The integrals defining
+$P_{a,b}$ vary continuously in $(a,b)$ uniformly in $\phi$, since the
+hat laws are probabilities and $q$ is uniformly continuous.
+Near any interior $(a,b)$ the support stays in $r\ge\sqrt{a/2}$.
+Dominated convergence in $dr$ gives the asserted vector continuity.
+\end{proof}
+
+Put $p=|\varphi'(E)|=\tfrac32\sqrt e$, and for radial vectors $V$ write
+$V V^*$ for the positive rank-one operator $u\mapsto V\langle V,u\rangle$
+in the convention linear in the second entry. The identity
+$\|VW^*\|_1=\|V\|_2\|W\|_2$ follows from its only possible nonzero
+singular value. On the $a$-slice set
+\[
+ c(a,b)=\frac{Jp}{T|x_b|},\qquad
+ \mathcal V_n(a,b)=V_n(a,b)V_n(a,b)^*.
+\]
+\begin{lemma}[Coarea density and its endpoint values]\label{geo:density}
+Define the following integral in the trace class on $L^2(dr)$:
+\begin{equation}\label{geo:D}
+ D_n(x)=32\pi^2\int_0^{s_*}
+        (c\,\mathcal V_n)(a,b_x(a))\,da .
+\end{equation}
+A slice integrand is set to zero outside the open $x$-image of that
+slice. The operators $D_n(x)$ are positive, vanish outside
+$[\Sigma,\Lambda_*]$ and at its endpoints, and satisfy
+\begin{equation}\label{geo:holder}
+ \|D_n(x)\|_1\le C,\qquad
+ \|D_n(x')-D_n(x)\|_1\le C\min\{1,n|x'-x|^{1/2}\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Factor $c=d p\,Q_0Q_1/(2T|x_b|)$. The last factor is uniformly
+bounded and Lipschitz in $b$ by Lemma~\ref{geo:derivative}. Formula
+\eqref{geo:inverse} gives $|\partial_b e|\le\|F''\|_\infty/4$,
+so $|p(a,b')-p(a,b)|\le C\sqrt h$. Since $d,h\le R^2$ we obtain
+$0\le c(a,b)\le C d$ and $|c(a,b')-c(a,b)|\le C\sqrt h$.
+The scalar extends to zero at $b=a$ by $d=0$ and at $b=\beta(a)$
+by $e=0$. Write $V=V_n(a,b)$, $V'=V_n(a,b')$, $c'=c(a,b')$ for
+$b'=b+h>b$. The exact operator difference is
+\[
+ c'V'V'^*-cVV^*
+ =(c'-c)V'V'^*+c\big((V'-V)V'^*+V(V'-V)^*\big).
+\]
+Using Lemma~\ref{geo:vectors} gives for its trace norm
+\[
+ C a^{-1/2}\{\sqrt h+dn(\sqrt{h/d}+h)\}
+ \le C a^{-1/2}n\sqrt h.
+\]
+Here the $d$ in the difference of two moving vectors is evaluated at
+the smaller outer radius. The undifferenced norm is at most $C a^{-1/2}$.
+The corresponding $x$-slice estimates follow from
+$h\le c_\kappa^{-1}|x'-x|$. The limits at each endpoint of a fixed slice
+are zero because $c$ vanishes there and $\|V\|_2\le a^{-1/4}$ for that
+slice. If one argument lies outside the slice, insert the intervening
+endpoint in the estimate. If both lie outside, the difference is zero.
+
+The maps $a\mapsto x(a,a)$ and $a\mapsto x(a,\beta(a))$ are continuous.
+The joint chart $(a,b)\mapsto(a,x)$ has nonzero Jacobian $x_b$.
+In the interior the inverse chart and the rank-one vectors are continuous,
+so the zero-extended integrands are measurable in $(a,x)$, with values
+in the separable trace class. The integrable bound $C a^{-1/2}$ gives
+Bochner integrability, and its integral gives both bounds in
+\eqref{geo:holder}, with the minimum supplied by the uniform norm
+bound. On an open slice $x_b<0$ gives
+$x(a,\beta(a))<x(a,b)<x(a,a)$. The left endpoint is at least
+$\Sigma$ by \cite[Theorem~1.4]{Release} and the right endpoint is at
+most $\Lambda_*$ by Lemma~\ref{geo:derivative}. This proves both endpoint zeros.
+\end{proof}
+
+
+\paragraph{The analytic operator identity.}
+In \eqref{eq:modalphysical} change \((E,L)\) to \((a,b)\) by
+\eqref{geo:J}, and at fixed \(a\) change \(b\) to the strictly decreasing
+variable \(x\) by Lemma~\ref{geo:derivative}. The Jacobian in this
+second substitution is \(1/|x_b|\), since reversing the bounds restores
+positive orientation. For a nonreal \(z\) this gives in \(\mathfrak S_1(W)\)
+\begin{equation}\label{eq:modalM}
+ M_z=\sum_{n=1}^\infty \frac1{n^2}
+ \int_\mathbb R\frac{D_n(x)}{x-z/n^2}\,dx .
+\end{equation}
+For each term the integrable trace-norm majorant for the slice
+from Lemma~\ref{geo:density} gives Bochner Fubini. For large \(n\),
+\(|n^2x-z|\ge n^2\Sigma/2\) on the support; hence \eqref{geo:holder}
+gives an absolutely convergent series in trace norm. Pairing with
+\(u\in W\) reproduces \eqref{eq:modalphysical} with physical field
+\(\mathcal U^{-1}u\); polarisation yields the operator identity.
+The same proof works for real \(z<\Sigma\).
+
+\section{The boundary resolvent and the full absolutely continuous subspace}
+\label{lap:section}
+
+We use the conjugated field space $W=L^2((0,R),dr)$. In this section
+$C=\mathcal U G$ includes the unitary multiplication by $r$ from $F_1$ to $W$.
+Write $\mathfrak S_1(W)$ for the trace class and $[f]_\gamma$ for the
+global H\"older seminorm of exponent $\gamma$. All densities are extended by
+zero to the real line as in \eqref{eq:modalM}.
+
+\begin{lemma}[Boundary Cauchy transform in norm]\label{lap:cauchy}
+Let $B$ be a complex Banach space and $f\colon\mathbb R\to B$ be compactly
+supported with $H_f =[f]_\gamma<\infty$, $0<\gamma<1$. Set
+\[
+ \mathcal T f(z)=\int_{\mathbb R}\frac{f(s)}{s-z}\,ds,\qquad
+ \mathcal P f(y)=\operatorname{pv}\!\int_{\mathbb R}\frac{f(s)}{s-y}\,ds,\qquad
+ \mathcal T^\pm f(y)=\mathcal P f(y)\pm i\pi f(y).
+\]
+The integrals are Bochner integrals, with the principal value taken in norm.
+For $\eta>0$ and either sign,
+\begin{align}
+ \sup_y\|\mathcal T f(y\pm i\eta)-\mathcal T^\pm f(y)\|
+ &\le 2\bigl(\gamma^{-1}+(1-\gamma)^{-1}\bigr)H_f \eta^\gamma ,
+ \label{lap:vertical}\\
+ [\mathcal T^\pm f]_\gamma
+ &\le \left(\pi+\frac{2^{1+\gamma}+1+3^\gamma}{\gamma}
+       +\log 3+\frac{2^{1+\gamma}}{1-\gamma}\right)H_f  .
+ \label{lap:holder}
+\end{align}
+If $\|f\|_\infty\le m_f$ and the support has length at most $\ell$, then for
+every $z$ in either closed half-plane, using the respective boundary value,
+\begin{equation}\label{lap:logsup}
+ \|\mathcal T f(z)\|\le (\pi+\ell)m_f+
+        2\int_0^1\min(2m_f,H_f s^\gamma)\,\frac{ds}{s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Subtract $f(y)$ in the symmetric integral $|s-y|\le1$ defining the
+principal value. The remaining integrand there is bounded in norm by
+$H_f |s-y|^{\gamma-1}$. For the vertical difference take $t=s-y$ and use
+the symmetric integral identity
+\[
+ \int_{\mathbb R}\left(\frac1{t\mp i\eta}
+                 -\operatorname{pv}\frac1t\right)dt=\pm i\pi.
+\]
+After subtracting the constant $f(y)$, the norm of the difference is at most
+\[
+  2H_f \int_0^\infty t^{\gamma-1}\frac{\eta}{\sqrt{t^2+\eta^2}}\,dt
+  \le 2H_f \left(\frac{\eta^\gamma}{\gamma}
+             +\frac{\eta^\gamma}{1-\gamma}\right),
+\]
+where we split at $t=\eta$. This gives \eqref{lap:vertical}.
+
+For the horizontal estimate take $y'=y+h$, $h>0$, and
+$I=(y-2h,y+2h)$. In the difference of the two principal values we may
+subtract the constant $f(y)$ on the whole line, since the difference of
+the two kernels has zero principal-value integral, as is seen on expanding
+a common symmetric truncation to infinity. On $I$ the pole at $y$ costs
+at most $2(2h)^\gamma H_f /\gamma$. At $y'$ subtract $f(y')$ instead.
+The additional constant contributes at most $H_f h^\gamma\log 3$, and
+the remaining integral costs at most $(1+3^\gamma)H_f h^\gamma/\gamma$.
+Off $I$ the kernel difference is at most $2h|s-y|^{-2}$, giving
+$2^{1+\gamma}H_f h^\gamma/(1-\gamma)$ after integration. The jump term
+adds $\pi H_f h^\gamma$. For \eqref{lap:logsup} split at $|s-y|=1$,
+where $y=\operatorname{Re}z$. Subtract $f(y)$ on the inner interval.
+The integral of the unsubtracted constant kernel there has modulus at most
+$\pi$, the other inner term gives the displayed integral, and the outer
+denominator has modulus at least one. This proves all statements, including
+joint continuity up to each closed half-plane by
+\eqref{lap:vertical}--\eqref{lap:holder}.
+\end{proof}
+
+\begin{proposition}[Trace-class limits at every energy]\label{lap:modal}
+The free sandwich $M_z=C(m_f-z)^{-1}C^*$ has continuous
+$\mathfrak S_1(W)$-valued extensions to each closed half-plane. Their
+restrictions to the real line satisfy
+\begin{align}
+ M^\pm(\lambda)&=\sum_{n\ge1}n^{-2}\mathcal T^\pm D_n(\lambda/n^2),
+ & [M^\pm]_{1/2}&\le C,\label{lap:mtrace}\\
+ M^+(\lambda)-M^-(\lambda)&=2\pi i\sum_{n\ge1}n^{-2}D_n(\lambda/n^2).
+ \label{lap:mjump}
+\end{align}
+Uniformly on both closed half-planes for $|z|\ge 2$, with the corresponding
+value on each boundary,
+\begin{equation}\label{lap:high}
+ \|M_z\|_{\mathfrak S_1}\le C\frac{\log(2+\sqrt{|z|})}{\sqrt{|z|}} .
+\end{equation}
+Here and below constants may depend on the fixed equilibrium.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lap:cauchy} with $B=\mathfrak S_1(W)$, $\gamma=1/2$,
+$m_f\le C$ and $H_f\le Cn$, using the density bounds
+from \eqref{geo:holder} and the support in $[\Sigma,\Lambda_*]$. Splitting
+\eqref{lap:logsup} at $n^{-2}$ gives $\|\mathcal T D_n\|_\infty\le C\log(2+n)$.
+After multiplication by $n^{-2}$ these bounds are summable. Under
+$\lambda\mapsto\lambda/n^2$ the factor $n$ in the seminorm cancels.
+Likewise the vertical error is bounded by
+$C\sum_n n^{-2}n(\eta/n^2)^{1/2}\le C'\sqrt\eta$.
+Uniform convergence, \eqref{eq:modalM} and the lemma yield
+\eqref{lap:mtrace}--\eqref{lap:mjump}. In the jump only indices such that
+$n^2\Sigma\le\lambda\le n^2\Lambda_*$ can contribute.
+
+Put $N=\sqrt{|z|}$. When $n\le N/\sqrt{2\Lambda_*}$,
+$|n^2x-z|\ge |z|/2$ on the support. There are $O(N)$ such terms,
+each of trace norm $O(N^{-2})$. For $n\ge N\sqrt{2/\Sigma}$ the same
+denominator has modulus at least $n^2\Sigma/2$ and the tail sums to
+$O(N^{-1})$. In the remaining range $n\asymp N$ use the estimate
+$Cn^{-2}\log(2+n)$ for each term. Summation gives \eqref{lap:high}.
+The argument applies without any isolation hypothesis on band endpoints.
+\end{proof}
+
+\begin{theorem}[Fredholm inverse and the resonance criterion]\label{lap:fredholm}
+The inverse of $I-M_z$ exists at every nonreal $z$ and at every boundary
+value $M^\pm(\lambda)$, $\lambda\in\mathbb R$. It is bounded uniformly
+on each closed half-plane and its real boundary values are globally
+$C^{0,1/2}$ in operator norm.
+\end{theorem}
+\begin{proof}
+Write $\mathcal R_0(z)=(A_0-z)^{-1}$ and
+$\mathcal R(z)=(A-z)^{-1}$. Self-adjointness and
+$A=A_0-C^*C$ give both second resolvent identities at nonreal $z$.
+Multiplying by $C,C^*$ shows, in both multiplication orders, that
+\begin{equation}\label{lap:nonreal}
+ (I-M_z)^{-1}=I+C\mathcal R(z)C^*,\qquad
+ C\mathcal R(z)C^*=(I-M_z)^{-1}M_z .
+\end{equation}
+For real $\lambda<\Sigma$ the modal integrals have strictly positive
+denominators, and $0\le M_\lambda\le M_\Sigma$ by positivity and
+monotonicity of the integrands. At $\Sigma$ the two boundary values agree.
+The first-mode density vanishes at its left endpoint, its quotient by
+$x-\Sigma$ is integrable by its H\"older estimate, and all other modes are
+regular. This identifies $M_\Sigma$ with the threshold form of \cite[Section~10]{Release}.
+The certified norm bound $0.8509$ at $k=3/2$ transfers to each
+$\kappa>0$ by the dilation of the Mathur form in the release.
+Thus the inverse exists at and below the first threshold.
+
+\smallskip\noindent\textit{1. Vanishing on the resonant curves.} Fix $\lambda>\Sigma$ and either sign. If $u=M^\pm(\lambda)u$ in $W$,
+put $v(r)=u(r)/r\in F_1$ and
+$d_{n,u}(x)=\langle u,D_n(x)u\rangle\ge0$, with the quadratic form
+written in the convention conjugate-linear in the first argument.
+Each $d_{n,u}$ is real, compactly supported and $1/2$-H\"older.
+Taking imaginary parts of \eqref{lap:mtrace} gives
+\[
+       0=\sum_{n\ge1} n^{-2}d_{n,u}(\lambda/n^2).
+\]
+Every summand vanishes. Fix $x_*=\lambda/n^2$. The set of $a$ with
+$x(a,\beta(a))<x_*<x(a,a)$ is open, by continuity of the endpoint
+functions. There the integrand of $d_{n,u}(x_*)$ is a strictly positive
+continuous scalar times $|S_nv(a,b_{x_*}(a))|^2$.
+Continuity follows from the inverse chart and Lemma~\ref{geo:vectors}.
+Its zero integral forces it to vanish almost everywhere, hence everywhere
+on this open set. Its graph parametrises every interior point of $\Gamma_n$.
+
+\smallskip\noindent\textit{2. Absolute convergence.} For a mode with $\lambda/n^2$ in its closed support interval,
+$d_{n,u}(\lambda/n^2)=0$ now gives an integrable majorant
+$[d_{n,u}]_{1/2}|x-\lambda/n^2|^{-1/2}$ at the pole. For an endpoint
+mode the same zero follows directly from continuity and zero extension.
+There are only finitely many modes with $n^2\Sigma\le2\max(1,\lambda)$.
+The remaining modal integrals, including their absolute values, sum
+by the $O(n^{-2})$ denominator bound. Coarea and Tonelli applied
+to the absolute values therefore identify the signed scalar integral
+in \eqref{lap:mtrace} with the integral in $(E,L)$ of the original
+Mathur form, without a principal value. More explicitly it is
+\[
+  32\pi^2\sum_{n\ge1}\int_{\mathcal D_0}
+     |\varphi'(E)|\,\frac{T}{4\pi^2 n^2-\lambda T^2}
+                      |S_n v(E,L)|^2\,dE\,dL .
+\]
+This normalization uses $1/(T(n^2x-\lambda))
+=T/(4\pi^2n^2-\lambda T^2)$ and
+$S_n v=\int_0^R V_n(r)u(r)\,dr$.
+
+\smallskip\noindent\textit{3. Application of the imported bound.}
+The first step gives $\mathcal S_{n,\chi}v=S_nv$ on every meeting
+line for the actual cutoff of Proposition~\ref{input:release}.
+This identity holds by definition on every other line.
+The level sets have zero two-dimensional measure by fixed-$a$ coarea.
+The signed integral is therefore the signed subtracted form, giving
+\[
+ \|u\|_W^2=\operatorname{Re}\langle u,M^\pm(\lambda)u\rangle
+       =\widetilde q_\lambda(v)
+       \le \widetilde q_\lambda^+(v)
+       \le c(\lambda)\|v\|_{F_1}^2,\qquad c(\lambda)<1 .
+\]
+Since $\|v\|_{F_1}=\|u\|_W$, the strict inequality forces $u=0$.
+
+At $n^2\Sigma$ the mode entering at $(E_0,0)$ contributes zero jump;
+at $n^2\Lambda_*$ the mode leaving at $(a,b)=(0,0)$ also contributes
+zero jump. Neither point calls for a boundary value of the individual
+functional $S_n v$ on a degenerate orbit. The real integral for that
+mode is controlled by the preceding endpoint estimate. Interior modes
+at the same energy retain their trace condition. These arguments
+apply separately to coincident endpoints, including every higher
+entrance and exit.
+
+Each $M^\pm(\lambda)$ is compact by Proposition~\ref{lap:modal}.
+The Fredholm alternative gives surjectivity from injectivity.
+The inverse is continuous on each closed half-plane by continuity
+of inversion on the invertible operators. On a sufficiently large
+semicircle and its exterior, \eqref{lap:high} makes $\|M_z\|<1/2$.
+On the remaining compact half-disc continuity bounds the inverse.
+The inverse difference identity and \eqref{lap:mtrace} then give the
+claimed boundary seminorm. This proves existence of a uniform bound
+without assigning it a numerical value.
+\end{proof}
+
+\begin{theorem}[Full spectral type]\label{lap:pureac}
+The odd spherical Antonov operator satisfies
+$\sigma(A)=\sigma_{\rm ac}(A)=[\Sigma,\infty)$ and has zero singular
+continuous and pure point subspaces.
+\end{theorem}
+\begin{proof}
+Let $E_A$ denote the spectral projections of $A$. For $u\in W$ the finite
+positive measure $\mu_u(S)=\|E_A(S)C^*u\|^2$ has Cauchy transform
+$\langle u,C\mathcal R(z)C^*u\rangle$. By \eqref{lap:nonreal} and
+Theorem~\ref{lap:fredholm} this transform has continuous, locally
+bounded boundary values in the upper half-plane, through every threshold.
+For each $\chi\in C_c(\mathbb R)$, Stieltjes inversion gives
+\[
+ \int \chi\,d\mu_u=\lim_{\eta\downarrow0}\frac1\pi\int\chi(s)
+      \operatorname{Im}\langle u,C\mathcal R(s+i\eta)C^*u\rangle\,ds.
+\]
+Indeed the imaginary part is the Poisson integral of $\pi\mu_u$, and
+the Poisson averages of $\chi$ converge uniformly to $\chi$.
+The local uniform limit inside the last integral identifies a continuous
+density for $\mu_u$. Thus $C^*W\subset\mathcal H_{\rm ac}(A)$.
+
+Let $\mathcal C$ be the closed span of all $E_A(S)C^*u$ for Borel
+$S$ and $u\in W$. It is a reducing subspace and lies in
+$\mathcal H_{\rm ac}(A)$. Write $P$ for the orthogonal projection onto
+$\mathcal C^\perp$. Since $\mathcal C$ contains $C^*W$, one has
+$CP=0$ and $PC^*=0$. Consequently $P$ commutes with $C^*C$, preserves
+$\operatorname{Dom}A=\operatorname{Dom}A_0$, and commutes with $A_0=A+C^*C$
+on that domain. It reduces $A_0$, and the restrictions of $A$ and
+$A_0$ to $\mathcal C^\perp$ agree on their common domain.
+
+The sine transform diagonalises $A_0$ by the multipliers $n^2x(a,b)$.
+For any Lebesgue-null $Z\subset\mathbb R$, the set of $b$ in each open
+fixed-$a$ orbit interval where $n^2 x(a,b)\in Z$ has one-dimensional
+measure zero by the change of variables and $|x_b|\ge c_\kappa$.
+Fubini, absolute continuity of the action measure
+$4\pi^2TJ\,da\,db/|\varphi'|$ on the open domain, and the countable
+mode sum give $E_{A_0}(Z)=0$. Thus $A_0$ is purely absolutely
+continuous, as is its restriction to $\mathcal C^\perp$.
+This accounts for the whole odd Hilbert space.
+
+Finally \cite[Theorem~1.3]{Release} gives $\sigma(A)=[\Sigma,\infty)$.
+ Combining this support with the preceding subspace result gives
+the assertion.
+\end{proof}
+
+\section{From the odd operator to the physical solution}\label{sec:physical}
+
+\subsection{The radial current identity}
+Set \(n_0(r)=\int p\,d^3v\). Both \(n_0\) and \(\rho_0\) are bounded:
+the velocities and \(p,f_0\) are bounded on \(\Omega\).
+Cauchy--Schwarz gives
+\(\|\rho_h\|_{L^2(B_R)}\le\|n_0\|_\infty^{1/2}\|h\|_{\mathcal H}\).
+For any radial density supported in \(\overline B_R\), put
+\(m_h(r)=4\pi\int_0^r s^2\rho_h(s)\,ds\). The radial Poisson solution
+has \(U'_h=m_h/r^2\), with \(U_h(r)=-\int_r^\infty U'_h(s)\,ds\).
+Indeed integration of the radial Poisson equation fixes the constant
+at zero by regularity at the origin, and the displayed solution is the
+decaying Newton potential. Cauchy--Schwarz gives \(|m_h(r)|\le
+(4\pi/3)^{1/2}r^{3/2}\|\rho_h\|_2\) for \(r\le R\). Thus
+\(U'_h|_{(0,R)}\) is bounded in \(F_1\) by a constant times
+\(\|h\|_{\mathcal H}\) and \(U_h\) has a finite limit at zero.
+The forcing \(\mathcal Vh=G^*(U'_h|_{(0,R)})=pwU'_h\) is bounded
+on \(\mathcal H\). It depends only on \(h_+\).
+
+For \(g\in{\rm Dom}(D)\cap\mathcal H_-\), integration by parts along
+the periodic angle against any smooth radial spatial test \(\xi\)
+gives
+\[
+ \int_{\mathbb R^3}\rho_{Dg}\xi\,d^3\mathbf x
+ =-\int_{\Omega}g\,w\xi'(r)\,d^3\mathbf x\,d^3v .
+\]
+This follows also by testing skew-adjointness against \(p\bar\xi\):
+\(p\) is constant along each orbit, and both \(p\xi\) and
+\(pw\xi'\) have finite \(\mathcal H\) norm, so \(p\xi\in{\rm Dom}(D)\)
+by the derivative characterisation. In particular, choosing \(\xi\)
+equal to one on \(\overline B_R\) gives zero total mass.
+For tests supported in \(0<r<R\), the identity is the distributional
+equation \((r^2 Gg)'=4\pi r^2\rho_{Dg}\).
+Hence \(r^2Gg-m_{Dg}\) is constant. Both \(Gg\) and \(m_{Dg}/r^2\)
+belong to \(F_1\), whereas a nonzero multiple of \(r^{-2}\) does not.
+We obtain
+\begin{equation}\label{eq:current}
+ U'_{Dg}=Gg\quad(0<r<R),\qquad U_{Dg}=0\quad(r\ge R),
+ \qquad \mathcal V Dg=G^*Gg=C^*Cg .
+\end{equation}
+In particular, differentiating the odd equation of \eqref{eq:first} on
+strong wave data gives $\ddot f_-=(D^2+\mathcal V D) f_-=-Af_-$,
+which agrees with the operator sign in \eqref{eq:modalphysical}.
+Also \(\|\nabla U_{Dg}\|_2=\sqrt{4\pi}\|Cg\|_W\).
+For \(r<R\), the formula \(U(r)=-\int_r^R U'(s)\,ds\) yields
+\(|U(r)|^2\le(1/r-1/R)\int_0^R s^2|U'(s)|^2ds\).
+Integrating against \(4\pi r^2dr\) gives
+\begin{equation}\label{eq:H1}
+ \|U_{Dg}\|_{H^1(\mathbb R^3)}
+ \le(1+R^2/6)^{1/2}\|\nabla U_{Dg}\|_2.
+\end{equation}
+The radial function is continuous at \(R\) with zero trace, so its
+extension has no surface derivative there. At the origin it is bounded,
+so integration by parts on shrinking spheres gives no point term either.
+
+\subsection{Decomposition and the compact observation}
+Put \(H=\sqrt A\). The form domain of \(A\) is
+\({\rm Dom}(D)\cap\mathcal H_-\). The form of \(A_0\) there is
+\(\|Dg\|^2\) by Fourier expansion, and the bounded form perturbation
+subtracts \(\|Cg\|^2\). The shifted form norms are equivalent on
+the common operator core, so their completions agree.
+In particular
+\[
+ \|Hg\|^2=\|Dg\|^2-\|Cg\|^2,\qquad
+ \Sigma\|g\|^2\le\|Hg\|^2,\qquad
+ \|Dg\|^2\le (1+\|C\|^2/\Sigma)\|Hg\|^2.
+\]
+The norm of \(Hg\) and the transport graph norm are equivalent.
+In the angle expansion \(D\) maps odd sine coefficients to even cosine
+coefficients by multiplication by \(2\pi n/T\); the normalised cosine
+basis is \(\sqrt2\cos(2\pi n\vartheta)\), \(n\ge1\), plus the constant.
+Since \(n^2x\ge\Sigma\), this identifies the odd transport domain
+bijectively with the even space of zero orbit mean. With one additional
+transport derivative the same argument identifies \({\rm Dom}(A_0)\)
+with \({\rm Dom}(D)\cap\mathcal H_+\cap\ker(D)^\perp\).
+Thus \(\Phi(g,F)=-Dg+F\) is a bounded isomorphism from the wave space
+\({\rm Dom}(H)\times\mathcal H_-\), in norm
+\((\|Hg\|^2+\|F\|^2)^{1/2}\), onto \(\ker(D)^\perp\).
+
+For \(c=P_0 f_{\rm in}\) define
+\begin{equation}\label{eq:stationary}
+ g_s=-A^{-1}\mathcal Vc,\qquad
+ \mathcal S_{\rm stat} c=c-Dg_s,\qquad \Pi_{\rm stat}=\mathcal S_{\rm stat} P_0.
+\end{equation}
+The spectral gap gives \(g_s\in{\rm Dom}(A)\), bounded in graph norm
+by \(C_\kappa\|c\|\).
+Then \(P_0\mathcal S_{\rm stat} c=c\), and \((D+\mathcal V)\mathcal S_{\rm stat} c=A g_s+\mathcal Vc=0\)
+by \eqref{eq:current}. Conversely, any stationary element in
+\({\rm Dom}(D)\) has odd part zero, by its even equation \(Dh_-=0\)
+and oddness. Subtracting its orbit mean leaves \(-Dg\) with
+\(g\in{\rm Dom}(A)\); the odd equation implies \(Ag=-\mathcal Vc\).
+This proves that \(\Pi_{\rm stat}\) projects boundedly onto the full
+stationary space along \(\ker(D)^\perp\).
+
+For a wave seed \((g,F)\), the displacement and velocity evolve as
+\begin{align*}
+ g(t)&=\cos(tH)g+H^{-1}\sin(tH)F,\\
+ F(t)&=-H\sin(tH)g+\cos(tH)F .
+\end{align*}
+The spectral theorem gives a strongly continuous energy-unitary group
+with generator \((g,F)\mapsto(F,-Ag)\) on
+\({\rm Dom}(A)\times{\rm Dom}(H)\): in the variables
+\((Hg\pm iF)/\sqrt2\) its components are the groups generated by
+\(\mp iH\). On this generator domain differentiation gives
+\(\frac{d}{dt}(-Dg(t))=-DF(t)\) and
+\(\dot F(t)=-Ag(t)=D^2g(t)+\mathcal V Dg(t)\).
+These are exactly \eqref{eq:first}. The bounded forcing \(-\mathcal V\)
+perturbs the free group generator \(-D\) on \({\rm Dom}(D)\), so the
+first-order problem has a unique strongly continuous group. The dense
+generator-domain identity extends to all data, giving
+\(f(t)=\Pi_{\rm stat}f_{\rm in}+\Phi(g(t),F(t))\) when
+\((g,F)=\Phi^{-1}(I-\Pi_{\rm stat})f_{\rm in}\).
+The velocity \(F(t)\) is odd and has zero density. Hence the entire
+dynamical potential is \(-U_{Dg(t)}\), including for energy data.
+
+To finish Theorem A, \(M_{-1}=C(A_0+1)^{-1}C^*\) is positive trace
+class by \eqref{eq:modalM}. For a bounded operator \(B\),
+\({\rm tr}(BB^*)=\sum_j\|B^*e_j\|^2\) in an orthonormal basis of the
+range space. With \(B=C(A_0+1)^{-1/2}\), this proves \(B\) is
+Hilbert--Schmidt. The form inequalities above imply that
+\((A_0+1)^{1/2}H^{-1}\) is bounded. Consequently \(CH^{-1}\)
+is compact. Since \(A\) is purely absolutely continuous, so is \(H\):
+the change of variables \(\lambda=\omega^2\) transforms each spectral
+density into \(2\omega\) times its composition with \(\omega^2\) on
+\([\sqrt\Sigma,\infty)\). All scalar mixed spectral measures have
+finite total variation, by Cauchy--Schwarz on spectral partitions.
+Thus the Riemann--Lebesgue lemma gives
+\(e^{\pm itH}h\rightharpoonup0\) as \(|t|\to\infty\) for each \(h\).
+In particular \(Hg(t)=\cos(tH)Hg+\sin(tH)F\rightharpoonup0\).
+A compact operator maps a bounded weakly null sequence to a norm-null
+sequence (every convergent image subsequence has zero weak limit).
+Applying this to \(CH^{-1}\) along every sequence \(|t|\to\infty\)
+gives \(Cg(t)\to0\) in \(W\). Equations \eqref{eq:current} and
+\eqref{eq:H1} give both conclusions of Theorem A.
+
+\section{Mixed spectral densities and the field decay rate}\label{rate:section}
+
+We use the norms in \eqref{eq:Ynorm} and \eqref{eq:Xnorm}. Write $Y(v)$ for the odd seed norm, $W=L^2((0,R),dr)$, and $\|\cdot\|_{1/2,I}$ for the sum of the supremum norm and the $1/2$-H\"older seminorm on $I$. For operator-valued functions below, the operator norm suffices. All estimates are for a fixed central potential.
+
+\begin{lemma}[Density of the data class]\label{rate:dense}
+Finite odd sine sums $v_n=ph_n$ with $h_n\in C_c^\infty(\{0<a<s_*,\ a<b<\beta(a)\})$ belong to $Y$. Their span is dense in the odd energy space both in the phase-space norm and in the transport graph norm. Consequently $\mathcal X$ is dense in the dynamical subspace $\ker(D)^\perp$ in its phase-space norm.
+\end{lemma}
+\begin{proof}
+The squared norm of a sine expansion is $4\pi^2\sum_n\int |h_n|^2 TpJ\,da\,db$. The squared graph norm for $D$ adds the factor $1+n^2x$. Inside the open turning-point region the density $TpJ$ is continuous and strictly positive. For each fixed mode the graph factor is bounded.
+
+Truncate the sum, cut off away from the boundary by an exhaustion, and approximate each resulting coefficient in weighted $L^2$ by compactly supported smooth functions. Each such function extends smoothly by zero, with a uniform slice H\"older bound. 
+Conversely, $Y(v)<\infty$ implies that $v$ lies in the transport graph domain since $\int TpJ\,da\,db<\infty$, $x$ is bounded, and $\sum_n(1+n)^2m_n(v)<\infty$. The wave map $\Phi(g,F)=-Dg+F$ takes convergence in the graph norm for $g$ and phase-space norm for $F$ to convergence in $\ker(D)^\perp$. Every datum in this subspace has such a wave preimage.
+\end{proof}
+
+\begin{lemma}[Mixed free coarea formula]\label{rate:mixed}
+For $v\in Y$, set $Q_v(z)=C(A_0-z)^{-1}v$. Its free modal density in $W$ is
+\begin{align}
+ B_{n,v}(x)&=8\sqrt{2}\,\pi^2\int_0^{s_*}\frac{Jv_n}{|x_b|}\,V_n\,da,
+ & Q_v(z)&=\sum_{n\ge1}\frac1{n^2}\int_{\mathbb R}\frac{B_{n,v}(x)}{x-z/n^2}\,dx .
+ \label{rate:coarea}
+\end{align}
+In the integrand $b$ is evaluated at $(a,x)$, with zero extension across the endpoints of the slice. Each density is supported in $[\Sigma,\Lambda_*]$ and satisfies
+\begin{equation}
+ \|B_{n,v}\|_\infty\le C_\kappa m_n(v),\qquad
+ [B_{n,v}]_{1/2,\mathbb R}\le C_\kappa n\,m_n(v).
+ \label{rate:mixedbounds}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pair with $u\in W$. The $n$th coefficient of $C^*u$ is $2\sqrt{2}\,p\langle V_n,u\rangle_W/T$ in our linear-second convention. Applying the free resolvent multiplier in the phase measure $4\pi^2(T/p)\,dE\,dL$ gives \eqref{rate:coarea}. The identity first holds for a finite modal sum. The truncations converge in the phase-space norm and, by the bounds below, in the series defining $Q_v(z)$.
+
+\paragraph{Choosing a representative.}
+Choose a Borel version of $h_n$ on the open orbit domain. This is
+possible since there the phase measure has a strictly positive Lebesgue
+density. On a slice with finite essential norm let $K$ be the essential
+pair seminorm of Section~1. For any two Lebesgue points average the
+pair inequality over their intersected neighbourhoods and shrink both
+radii to zero. This gives the pointwise $K$-H\"older inequality between
+the two Lebesgue values. Their dense set extends uniquely to the
+closed slice, and the essential norm equals its continuous norm.
+
+For each mode put the representative equal to zero on slices of
+infinite norm. On the other slices take the limit of averages over
+$I_a\cap(b-1/j,b+1/j)$, $j\to\infty$, including at either endpoint.
+The continuous extension just proved ensures that this limit exists
+at every such $b$. Each average is Borel in $(a,b)$ by parameter
+integration. The exceptional set of $a$ is Borel by the
+superlevel-set test in Section~1 and null for all modes simultaneously
+when $Y(v)<\infty$. Thus the limit is jointly Borel, restricts
+to the correct coefficient almost everywhere, and its composition with
+$a\mapsto(a,b_x(a))$ is measurable even on the resonance curves.
+
+\paragraph{Uniform slice estimate.}
+Uniformly in $a$ the scalar $Jph_n/|x_b|$ is bounded by $C_\kappa(b-a)m_n(v)$ and has $1/2$-H\"older
+seminorm at most $C_\kappa m_n(v)$. This follows from $J=(b-a)Q_0Q_1/2$, the Lipschitz bounds for
+$Q_0,Q_1,1/|x_b|$ and $e=E_0-E$, and $p=3\sqrt e/2$. In a difference at $b$ and $b+h$, $h>0$, put
+the scalar at $b$ on the vector difference. The moving sine bound already proved gives
+\[
+ \|V_n(b+h)-V_n(b)\|_W
+ \le C_\kappa n a^{-1/4}\bigl((h/(b-a))^{1/2}+h\bigr).
+\]
+Its product with $b-a$ is bounded by $C_\kappa n a^{-1/4}\sqrt{h}$ since $b-a,h\le R^2$. For the
+other term use $\|V_n\|_W\le a^{-1/4}$. The product vanishes at the diagonal by $J=0$ and at the
+top-energy boundary by $p=0$. Since $|x_b|\ge c_\kappa$, zero extension retains the slice bound in
+$x$. The majorant $a^{-1/4}$ is integrable. This proves \eqref{rate:mixedbounds}.
+\end{proof}
+
+For real $\lambda$ denote the boundary limits by superscripts $\pm$ and put $[S]=S^+-S^-$. On
+compact intervals the free Cauchy bounds applied to \eqref{rate:mixedbounds} give $Q_v^\pm\in
+C^{0,1/2}(W)$ with norm $O_\kappa(Y(v))$. More explicitly, the supremum norm of the scaled $n$th
+Cauchy transform is at most $C_\kappa n^{-2}\log(2+n)m_n(v)$ and its $1/2$-H\"older seminorm is at
+most $C_\kappa n^{-2}m_n(v)$. Indeed, the unscaled transform admits the same split at distance
+$n^{-2}$ from the pole as for the operator density. For the seminorm the change $x=\lambda/n^2$
+gains $n^{-1}$. These summable bounds also justify the boundary limit of the full sum.
+
+\begin{lemma}[Dyadic estimates in squared frequency]\label{rate:dyadic}
+Set $\eta=\min\{1/2,(16\Lambda_*)^{-1/2}\}$,
+$B=\max\{1,5/\sqrt{\Sigma}\}$, and
+$N_0=2^{\lceil\log_2(\max\{2,\eta^{-1}\})\rceil}$.
+For $N\ge N_0$ and $I_N=[N^2,4N^2]$,
+\begin{equation}\label{rate:dyadicbounds}
+ \begin{aligned}
+ \|[M]\|_{1/2,I_N}&\le C_\kappa N^{-1},\\
+ \|[Q_v]\|_{1/2,I_N}&\le C_\kappa N^{-4}Y(v),\qquad
+ \|Q_v^\pm\|_{1/2,I_N}\le C_\kappa N^{-2}Y(v).
+ \end{aligned}
+\end{equation}
+The estimates hold on $[N^2/4,9N^2]$ with adjusted constants.
+\end{lemma}
+\begin{proof}
+We work on the enlarged interval. Our choices give
+$\eta^2\Lambda_*<1/8$ and $B^2\Sigma>18$.
+Outside $\eta N\le n\le BN$ the free resolvent denominator $|n^2x-\lambda|$ is at least a constant
+times $\max(N^2,n^2)$ on the support of every density. These modes make zero contribution to the
+jumps.
+
+In the middle range the operator jump per mode is $2\pi i n^{-2}D_n(\lambda/n^2)$, with full
+$1/2$-H\"older norm $O_\kappa(n^{-2})$. There are $O_\kappa(N)$ such modes. For the mixed jump use
+\eqref{rate:mixedbounds} to obtain $O_\kappa(n^{-2}m_n(v))$ per mode. Its sum is
+$O_\kappa(N^{-4}Y(v))$ by \eqref{eq:Ynorm}. For $Q_v^\pm$ the middle range costs at most an
+additional factor $\log(2+N)$ in the supremum norm.
+
+In the outer ranges each unsplit mixed Cauchy integral and its $\lambda$-derivative are bounded by
+$C_\kappa m_n(v)/\max(N^2,n^2)$ and $C_\kappa m_n(v)/\max(N^2,n^2)^2$, respectively, by integrating
+\eqref{rate:mixedbounds} on the fixed support. Sum these bounds, using the derivative for increments
+of length at most one and twice the supremum for larger increments. This proves
+\eqref{rate:dyadicbounds}.
+\end{proof}
+
+\begin{proposition}[Observed Stone density]\label{rate:stone}
+For $v\in Y$, $CE_A(d\lambda)v=j_v(\lambda)\,d\lambda$ with a $W$-valued density. It is locally
+$1/2$-H\"older on the whole real line and vanishes below $\Sigma$. For $N\ge N_0$,
+\begin{equation}
+ \|j_v\|_{1/2,[N^2/4,9N^2]}\le C_\kappa N^{-3}Y(v).
+ \label{rate:stonebound}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $K^\pm=(I-M^\pm)^{-1}$. The proved uniform inverse bound and the identity
+$K(\lambda)-K(\mu)=K(\lambda)(M(\lambda)-M(\mu))K(\mu)$ give a uniform $1/2$-H\"older bound on
+either boundary on $[\Sigma,\infty)$. In a neighbourhood of $\Sigma$ the same continuity and inverse
+identity apply on both sides of $\Sigma$.
+
+For nonreal $z$ the resolvent identity gives $C(A-z)^{-1}v=(I-M_z)^{-1}Q_v(z)$. Local norm
+convergence to the boundary, paired with each test vector in $W$, yields by Stone's formula
+\begin{equation}
+ 2\pi i\,j_v
+ =K^+Q_v^+-K^-Q_v^-
+ =K^+[Q_v]+K^+[M]K^-Q_v^- .
+ \label{rate:stonejump}
+\end{equation}
+More explicitly, integrate the upper-minus-lower resolvent pairing
+against a continuous compactly supported test function $\chi$ and
+divide by $2\pi i$. The spectral theorem writes this as the integral
+of the Poisson average of $\chi$ against the finite complex measure
+$\langle u,CE_A(\cdot)v\rangle$. This tends to its integral of $\chi$.
+The uniform boundary limits on the support of $\chi$ give
+$\int\chi\langle u,j_v\rangle\,d\lambda$ on the other side.
+There are no endpoint atoms by absolute continuity of $A$.
+
+The mixed and operator jumps vanish below $\Sigma$ and at $\Sigma$ by zero extension. Multiplication
+of bounded $1/2$-H\"older functions preserves that class. The product involving $[M]$ has norm
+$O_\kappa(N^{-3}Y(v))$ by \eqref{rate:dyadicbounds}, and the term involving $[Q_v]$ is
+$O_\kappa(N^{-4}Y(v))$. This proves \eqref{rate:stonebound}. The density is Bochner integrable
+globally since each dyadic interval has length $O(N^2)$ and its supremum is $O_\kappa(N^{-3}Y(v))$.
+Thus the weak Stone identities also give the asserted vector identity on Borel sets.
+\end{proof}
+
+\begin{theorem}[Quantitative decay]\label{rate:theorem}
+With $f_d=f_{\rm in}-\Pi_{\rm stat}f_{\rm in}\in\mathcal X$,
+\[
+ \|\nabla U_{f(t)}-\nabla U_{\Pi_{\rm stat}f_{\rm in}}\|_{L^2(\mathbb R^3)}
+ \le C_\kappa (1+t^2)^{-1/4}\|f_d\|_{\mathcal X},\qquad t\in\mathbb R.
+\]
+\end{theorem}
+\begin{proof}
+Set $H=\sqrt A$. Changing variables $\lambda=\omega^2$ in the observed spectral measure gives amplitudes
+\[
+ P_v^{\cos}(\omega)=2\omega j_v(\omega^2),\qquad
+ P_v^{\sin}(\omega)=2j_v(\omega^2)\qquad (\omega>0)
+\]
+and set both to zero for $\omega\le0$. Then
+$C\cos(tH)v=\int\cos(t\omega)P_v^{\cos}(\omega)\,d\omega$ and
+$CH^{-1}\sin(tH)v=\int\sin(t\omega)P_v^{\sin}(\omega)\,d\omega$. On $N\le\omega\le2N$, $N\ge N_0$,
+both functions have $L^1$ norm at most $C_\kappa N^{-1}Y(v)$. For $|h|\le1$ on these blocks,
+$(\omega+h)^2,\omega^2\in[N^2/4,9N^2]$ and their separation is at most $5N|h|$. By
+\eqref{rate:stonebound},
+\[
+ \int_N^{2N}\|P_v^{\cos}(\omega+h)-P_v^{\cos}(\omega)\|_W\,d\omega
+ \le C_\kappa Y(v)\bigl(N^{-2}|h|+N^{-1/2}|h|^{1/2}\bigr).
+\]
+The same estimate for $P_v^{\sin}$ follows from its displayed formula without the prefactor $\omega$.
+ On the remaining compact frequency interval, enlarged by one at both ends, both functions are
+$1/2$-H\"older with norm at most $C_\kappa Y(v)$, including the boundary of the positive half-line
+since $\sqrt\Sigma>0$. Summing over dyadic $N$ gives $\|B(\cdot+h)-B\|_{L^1(\mathbb R;W)}\le
+C_\kappa |h|^{1/2}Y(v)$ for $B=P_v^{\cos},P_v^{\sin}$.
+
+If $|t|\ge\pi$, translate by $h=\pi/|t|$ in the absolutely convergent Fourier integral. Its norm is
+bounded by half the translation difference, for either exponential sign. This gives the asserted
+decay for $Cg(t)$ by the two wave propagators. For bounded time use the $L^1$ bounds on both
+amplitudes. These
+are Bochner integrals: $j_v$ is continuous and strongly measurable, and
+the bounds give absolute integrability. The identities with bounded
+spectral multipliers follow by integration of the vector measure
+identity, first for simple functions and then by bounded convergence.
+On its support $P_v^{\sin}=P_v^{\cos}/\omega$ with $\omega\ge\sqrt\Sigma$; there is
+a whole open interval about zero on which both extensions vanish. 
+
+Finally the dynamical field norm is $\sqrt{4\pi}\|Cg(t)\|_W$ and $Y(g)+Y(F)\le\|f_d\|_{\mathcal X}$. Equation \eqref{eq:H1} gives
+the $H^1$ potential estimate with the same time exponent.
+\end{proof}
+
+\begin{proposition}[Optimal exponent for the data norm]\label{rate:sharp}
+A bound as in Theorem~\ref{rate:theorem} uniform over $\mathcal X$ cannot have exponent $\alpha>1/2$.
+\end{proposition}
+\begin{proof}
+The radial relative trace-class result is already contained in
+Moreno, Rioseco and Van Den Bosch \cite[Assumption~1, Remark~1,
+Theorem~1.1 and Proposition~3.1]{MRV23} (numbering of arXiv v4).
+Their hypotheses apply: $E_0=-m(R)/R<0$, the accessible energy support
+is $[U_0(0),E_0]$, and $-\varphi'=p>0$ inside, with
+$p\le(3/2)\sqrt{\kappa}$ on a bounded phase domain. The case with zero external
+potential is explicit in Corollary~2.2. We give the short
+factorisation in our field normalization for use in the sharpness test.
+
+Write $H_0=\sqrt{A_0}$. The positive operator $M_{-1}=C(A_0+1)^{-1}C^*$ is trace class by the free
+coarea bounds ($\sum n^{-2}<\infty$). Thus $(A_0+1)^{-1/2}C^*$, and hence $(A_0+1)^{-1}C^*$, is
+Hilbert--Schmidt. The inverse of $I-M_{-1}$ is bounded: it is Fredholm, and any nonzero fixed vector
+$u$ would yield the nonzero vector $(A_0+1)^{-1}C^*u$ in $\ker(A+1)$. The resolvent identity now
+gives
+\[
+ (A+1)^{-1}-(A_0+1)^{-1}
+ =(A_0+1)^{-1}C^*(I-M_{-1})^{-1}C(A_0+1)^{-1}
+\]
+in the trace class. Apply Kato's invariance theorem \cite[Theorem~2]{Kato65} to $H,H_0$ using a
+constant sequence of univalent functions. Take $s\mapsto-1/(1+s^2)$ on $[\sqrt\Sigma,\infty)$ and
+extend to the left by its tangent line at $\sqrt\Sigma$. Its derivative is positive, continuous and
+locally of bounded variation. Its values on the two operators differ by a trace-class operator. Thus
+the function is globally univalent and of Kato's class (M).
+The free operator $H_0$ is purely absolutely continuous, by the
+free coarea chart and the change $\lambda=\omega^2$, so its
+absolutely continuous projection is the identity. Kato's theorem
+gives $W_+=\operatorname{s-lim}_{t\to\infty}e^{itH}e^{-itH_0}$
+and completeness, meaning $\operatorname{ran}W_+=\mathcal H_{\rm ac}(H)$.
+Since $H$ is purely absolutely continuous, $W_+$ is onto.
+
+One has $C\ne0$: for a nonzero radial field $u$ compactly supported
+in $0<r<R$, $\|G^*u\|^2=4\pi\int_0^R\rho_0(r)|u(r)|^2r^2\,dr>0$.
+Thus density in Lemma~\ref{rate:dense} gives an interior smooth finite-mode packet $v$ with
+$CW_+v\ne0$. At observation time $t>0$ choose initial displacement $g_t=e^{-itH_0}v$ and initial
+velocity zero. Its $n$th normalised coefficient is $e^{-it n\sqrt{x(a,b)}}h_n(a,b)$. The free
+frequency is uniformly Lipschitz in $b$ because $x\ge\Sigma>0$ and $x_b$ is bounded. For the
+finitely many modes used here the phase increment is bounded by $\min(2,C_vt|b'-b|)$, and hence by
+$C_v\sqrt{t}|b'-b|^{1/2}$. The free evolution preserves the graph norm for $D$, so
+\[
+ \|\Phi(g_t,0)\|_{\mathcal X}\le C_v(1+\sqrt t).
+\]
+The outgoing part $e^{itH}g_t$ converges in norm to $W_+v$, and the incoming part
+$e^{-itH}g_t=e^{-2itH}(W_+v+o(1))$ tends weakly to zero by absolute continuity and the
+Riemann--Lebesgue lemma. Therefore $C\cos(tH)g_t$ tends weakly to $CW_+v/2\ne0$. A uniform exponent
+$\alpha>1/2$ would force its norm to tend to zero. The evolution and $\Phi$ commute with complex
+conjugation. The real
+and imaginary parts of any datum each have $\mathcal X$ norm at most its
+complex norm, since the orbit basis, $p$ and $D$ are real. The triangle
+inequality would therefore extend any real-data estimate to the complex
+one with at most twice its constant, giving the same contradiction.
+\end{proof}
+
+Lemma~\ref{rate:dense}, Theorem~\ref{rate:theorem}, \eqref{eq:H1} and
+Proposition~\ref{rate:sharp} together prove Theorem B.
+
+\section{The vacuum threshold and the scope of the rate}
+
+\subsection{The first band entrance}\label{geo:cornersub}
+\begin{proposition}[Rank-one threshold asymptotic]\label{geo:corner}
+Set $X(e,L)=(2\pi/T(E_0-e,L))^2$, and let
+$A_1=X_e(0,0)>0$, $B_1=X_L(0,0)>0$. Denote by $V_{1,*}$ the first
+sine vector on the orbit $(a,b)=(0,R^2)$. Then in trace norm
+\[
+ \delta^{-3/2}D_1(\Sigma+\delta)\longrightarrow
+ \frac{32\pi^2}{T_0 B_1 A_1^{3/2}}\,V_{1,*}V_{1,*}^*
+ \qquad(\delta\downarrow0).
+\]
+\end{proposition}
+\begin{proof}
+The strict maximum of $T$ on the closed physical domain from
+Theorem~1.4 of \cite{Release} localises all fibres
+$X=\Sigma+\delta$ to any fixed neighbourhood of $(e,L)=(0,0)$ for
+sufficiently small positive $\delta$. Indeed the orbit chart has
+compact closure, its continuous frequency attains its unique minimum
+at $(a,b)=(0,R^2)$, and the complement of each open neighbourhood
+therefore has strictly larger minimum. The root equations at that
+corner have simple roots, since $F'(0)=2\kappa$ and
+$F'(R^2)=-m(R)/R<0$. The implicit function theorem for the two roots
+(extending $F$ smoothly from the closed interval for this purpose)
+shows that all small $e,L>0$ form a physical quadrant and that
+$(a,b)\to(0,R^2)$ there. In detail, the perturbed concave function is
+negative at $s=0,R^2$ and remains strictly positive at $s=s_*$.
+The two roots are then in $(0,R^2)$. The differentiated period
+formula of Lemma~\ref{geo:derivative} (with $a,b$ interchanged for
+the other derivative) and the nonzero Jacobian $R^2Q_0Q_1/2$ in
+\eqref{geo:J} give the one-sided $C^1$ property in $(e,L)$.
+The strict derivative signs of \cite[Theorem~1.4]{Release} give
+$A_1=8\pi^2T_E(E_0,0)/T_0^3>0$ and
+$B_1=-8\pi^2T_L(E_0,0)/T_0^3>0$.
+
+Choose the quadrant small enough that $X_e\ge A_1/2$ and
+$X_L\ge B_1/2$. The level on $e=0$ has the unique solution
+$L=\ell(\delta)$, where
+$\ell(\delta)/\delta\to 1/B_1$ by the mean value theorem.
+For $0\le L\le\ell(\delta)$ monotonicity in $e$ gives a unique
+$e=e(\delta,L)\ge0$ solving $X=\Sigma+\delta$: at $e=0$ the level
+is at most $\Sigma+\delta$ and by $e=2\delta/A_1$ it has reached it.
+For $L>\ell(\delta)$ in the chosen quadrant no such $e$ exists.
+
+Uniformly near this corner $d$ stays bounded below. On the arc the
+estimate $2\arcsin\sqrt v\le\pi\sqrt v$ for $0\le v\le1$ and
+\eqref{geo:phase} give $|\psi_1(r)|\le C\sqrt{(r^2-a)/d}\le Cr$.
+Hence $V_1$ is bounded on $(0,R)$ by a single constant on these orbits.
+At every $0<r<R$ the phase converges to the corner phase by the
+integral formula. Dominated convergence gives $V_1\to V_{1,*}$ in
+$L^2(dr)$, and the rank-one operators converge in trace norm. The
+corner outgoing angle is strictly between $0$ and $1/2$ for $0<r<R$,
+so $V_{1,*}\ne0$.
+
+In the pushforward \eqref{geo:D}, first change
+$J\,da\,db$ to $de\,dL$, then change $e$ to $X$ at fixed $L$.
+This yields
+\[
+ D_1(\Sigma+\delta)
+ =48\pi^2\int_0^{\ell(\delta)}
+ \left.\frac{\sqrt e\, V_1 V_1^*}{T X_e}\right|_{e=e(\delta,L)}dL .
+\]
+Indeed both densities integrate to the same operator against continuous
+scalar test functions supported in the small frequency interval, by
+the two changes of variables. They are therefore equal almost
+everywhere. The left side is continuous by Lemma~\ref{geo:density}.
+The right side is continuous by the implicit chart, continuity of
+$\ell$ and dominated convergence, using the uniform vector bound
+just proved. This gives equality at every small positive $\delta$.
+
+In this last integral put $L=\delta t$. From
+$X=\Sigma+A_1 e+B_1 L+o(e+L)$ and the bounds
+$0\le e\le2\delta/A_1$, $0\le L\le2\delta/B_1$, it follows that
+$e(\delta,\delta t)/\delta\to (1-B_1t)/A_1$ for each
+$0<t<1/B_1$. Extend the integrand by zero for
+$t>\ell(\delta)/\delta$. After division by $\delta^{3/2}$
+its trace norm is bounded by a constant times the indicator of
+$[0,2/B_1]$. Dominated convergence and
+$\int_0^{1/B_1}\sqrt{1-B_1t}\,dt=2/(3B_1)$ give the displayed
+coefficient.
+\end{proof}
+
+For $\lambda$ close to $\Sigma$ only the first mode contributes to
+the imaginary part of the boundary operator, equal there to
+$\pm\pi D_1(\lambda)$ in the $L^2(dr)$ representation. Its zero
+extension from the left would have value and first derivative zero
+at $\Sigma$ under two-sided $C^{1,\gamma}$ regularity. Taylor's
+formula with a $\gamma$-Hölder derivative would then bound the
+imaginary part by $C\delta^{1+\gamma}$. Proposition~\ref{geo:corner}
+contradicts this for $\gamma>1/2$, also in operator norm since the
+limit is nonzero rank one.
+
+
+\subsection{What the exponent measures}
+The \(1/2\) in Theorem B is a statement about the data norm
+\eqref{eq:Xnorm} and the spatial \(L^2\) field. The lower-bound test uses
+time-dependent test data supported away from vacuum.
+It gives no lower rate for any single fixed datum. At the first spectral edge the
+operator density instead has order \(3/2\) by
+Proposition~\ref{geo:corner}. The exact global regularity of
+\(M^\pm\) between the guaranteed \(C^{0,1/2}\) estimate and the
+corner obstruction, and the fastest force decay for smoother physical
+data, remain open here. A rate in a stronger norm would require new
+bounds on the differentiated mixed spectral density through turning
+radii, vacuum and harmonic endpoints.
+
+The radial relative trace-class theorem of \cite[Theorem~1.1]{MRV23}
+identifies the absolutely continuous parts. The time-averaged field
+decay in \cite[Theorems~1.1 and~1.5]{Release} is the predecessor
+of Theorem~A. Here the boundary inverse rules out singular continuous
+spectrum and yields pointwise decay for all energy data. The mixed
+density also yields a rate for the specified stronger norm.
+
+In the point-mass shell theorem of Had\v zi\'c and Schrecker
+\cite[Theorem~1.1]{HS25} the equilibrium has the form
+\(\eta(E_0-E)_+^\mu(L-L_0)_+^\nu\), with \(M,L_0>0\), small \(\eta\),
+their single-gap restriction, \(\mu>2\) and \(\nu>1\).
+There \(1\le j\le N+1\), where \(N=\max\{n\in\mathbb N:n<\mu+\nu+3/2\}\).
+For orbit-mean-zero normalised data in \(C^j(\overline\Omega)\), the bound
+has data norm \(C^K(\overline\Omega)\) and force norm
+\(C^{K-1-b}([R_{\min},R_{\max}])\), for \(0\le b\le K-1\) and
+\(K=\min(\mu-1,\nu,j)\).
+The present sphere reaches \(r=0\), has no angular momentum cutoff,
+and has \(\mu=3/2\). The two rate estimates concern different data
+and spatial norms. Weder's stationary scattering results for the
+plane-symmetric problem locate its possible embedded singular spectrum
+on a closed null set and give damping on its absolutely continuous
+subspace with the data assumptions of his Theorem~6.2
+\cite[Theorems 3.5, 3.7 and 6.2]{Wed26}. Pure absolute continuity
+in the present radial model follows from the resonance trace and
+the release's Criterion~B form bounds (Proposition~\ref{input:release}),
+as used in Theorem~\ref{lap:fredholm}.
+
+\section*{Use of AI tools}
+OpenAI Codex assisted in drafting and revising this manuscript.
+A separate Claude session audited an earlier draft against the stated
+release inputs. That audit did not rerun the release certificates.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

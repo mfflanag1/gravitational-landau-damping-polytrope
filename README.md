@@ -2,8 +2,9 @@
 
 Computer-assisted proof of **unconditional radial linear gravitational Landau damping (RAGE time-averaged field decay)** for the purely self-gravitating isotropic $k = 3/2$ Lane--Emden polytrope (for every central depth $\kappa > 0$) **without an external central point mass**.
 
-- **Read the Preprint (1-click PDF):** [`main.pdf` (`v1.0.0` Release Asset)](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0/main.pdf) *(108 pages; also tracked at [`paper_full/main.pdf`](paper_full/main.pdf), LaTeX source in [`paper_full/main.tex`](paper_full/main.tex))*
-- **Release & Binary Artifact Archive:** [`v1.0.0`](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/tag/v1.0.0) *(4 SHA-256-verified tarballs + `main.pdf`)*
+- **Read Paper 1 — Spectral Exclusion & RAGE Damping (`v1.0.0`, 108 pp.):** [`main.pdf` (`v1.1.0` Release Asset)](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.1.0/main.pdf) *(source in [`paper_full/`](paper_full/))*
+- **Read Paper 2 — Pure AC Spectrum, Pointwise Decay & $\langle t\rangle^{-1/2}$ Rate (`v1.1.0`, 19 pp.):** [`rung3_pointwise_decay.pdf` (`v1.1.0` Release Asset)](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.1.0/rung3_pointwise_decay.pdf) *(purely analytic, zero new compute; source in [`paper_rung3/`](paper_rung3/))*
+- **Releases & Binary Certificate Archive:** [`v1.1.0`](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/tag/v1.1.0) *(PDFs)* · [`v1.0.0`](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/tag/v1.0.0) *(4 SHA-256-verified certificate tarballs)*
 
 ---
 
@@ -60,7 +61,8 @@ All reviews so far were carried out by AI agents, not by human referees (details
 
 - Two cross-model audits on 2 December 2026 (OpenAI Codex and Claude) found that the freeze of that date did **not** establish the eigenvalue exclusion: the scalar trace engine combined two bounds by a maximum where a sum is required, and one cell then failed. The `phase2_v2`, `phase2_t4_v2`, `cells_v3` and `tail/v3` freezes are the repair.
 - A Claude re-audit on 3 December 2026 recomputed all 980 scalar cells, both orbit-box caches, the tail certificate and Lemma M bit for bit, and replayed all 42 stored matrices in exact arithmetic; it found no defect that makes a recorded bound unsound. It did not recompute the 36 Phase 2 cells, and all reruns were on the builder's machine.
-- A Codex re-audit of the repaired freezes was in progress when this version was prepared. The paper text and master verifier changed after the Claude re-audit and have not been re-reviewed.
+- A Codex re-audit of the repaired freezes was in progress when `v1.0.0` was prepared.
+- For Paper 2 (`paper_rung3/`, 19 pp., purely analytic upgrade to purely absolutely continuous spectrum, pointwise field/potential decay, and $\langle t\rangle^{-1/2}$ quantitative decay on a dense radial data space, conditional on the `v1.0.0` Criterion B bounds), an independent hostile Claude audit on 4 December 2026 found zero Must-Fix items (no false step, wrong sign, or wrong constant) and confirmed five independent float64 numerical spot-checks; all 7 Should-Fix and 14 Minor presentation items were addressed in `v1.1.0`.
 
 Defects that are known and not fixed (inaccurate comments and incomplete guards in frozen files, gaps in the archived provenance, what the verifier does not check) are listed in [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md).
 
@@ -78,6 +80,7 @@ cd paper_full && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflat
 ## Repository Layout
 
 - `paper_full/` — Unified 108-page manuscript (`main.tex`, `main.pdf`, `refs.bib`), automated extractors, master verifier `verify_all_0_inf.py`, and frozen manifest (`32/32` OK).
+- `paper_rung3/` — Standalone 19-page purely analytic companion manuscript (`main.tex`, `main.pdf`, `refs.bib`): fixed-$a$ coarea trace-class limiting absorption principle, pure AC spectrum $[\Sigma,\infty[$, pointwise $L^2$/$H^1$ decay for all energy data, and sharp $\langle t\rangle^{-1/2}$ quantitative decay on a dense orbital space $\mathcal X$ (conditional on `v1.0.0`).
 - `damping/cert/` — Frozen Step 1 (`v4` + `src_v3`) enclosure engine and gap certificates ($]0, \Sigma]$).
 - `damping/embedded_cert/v6/` — Frozen Step 2 near-threshold certifier ($]\Sigma, 1.2\Sigma]$).
 - `damping/embedded_cert/mid/` — Gate 3 (`]1.2\Sigma, 1.25\Sigma]`), Phase 2 v2 (`phase2_v2/`), and `$4\Sigma$` bridge v2 (`phase2_t4_v2/`).
