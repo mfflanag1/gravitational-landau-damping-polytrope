@@ -1,12 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this software or certificate archive, please cite it as below."
 title: "Linear Gravitational Landau Damping for the Isotropic k = 3/2 Polytrope (Code and Certificates)"
-version: "1.0.0-rc1"
-date-released: "2026-12-03"
+version: "1.0.0"
+date-released: "2026-12-04"
 license: "MIT AND CC-BY-4.0"
 repository-code: "https://github.com/mfflanag1/gravitational-landau-damping-polytrope"
 authors:
-  - alias: "mfflanag1"
+  - family-names: "Flanagan"
+    given-names: "Maxwell"
+    alias: "mfflanag1"
 keywords:
   - Vlasov-Poisson
   - gravitational Landau damping

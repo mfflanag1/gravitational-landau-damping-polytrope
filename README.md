@@ -2,8 +2,8 @@
 
 Computer-assisted proof of **unconditional radial linear gravitational Landau damping (RAGE time-averaged field decay)** for the purely self-gravitating isotropic $k = 3/2$ Lane--Emden polytrope (for every central depth $\kappa > 0$) **without an external central point mass**.
 
-- **Manuscript:** [`paper_full/main.pdf`](paper_full/main.pdf) (108 pages; LaTeX source in [`paper_full/main.tex`](paper_full/main.tex))
-- **Binary Artifact Archive (GitHub Release):** [`v1.0.0-rc2`](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/tag/v1.0.0-rc2) *(Zenodo DOI pending final review)*
+- **Read the Preprint (1-click PDF):** [`main.pdf` (`v1.0.0` Release Asset)](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0/main.pdf) *(108 pages; also tracked at [`paper_full/main.pdf`](paper_full/main.pdf), LaTeX source in [`paper_full/main.tex`](paper_full/main.tex))*
+- **Release & Binary Artifact Archive:** [`v1.0.0`](https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/tag/v1.0.0) *(4 SHA-256-verified tarballs + `main.pdf`)*
 
 ---
 

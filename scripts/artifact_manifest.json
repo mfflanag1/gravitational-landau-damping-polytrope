@@ -1,33 +1,33 @@
 {
-  "version": "1.0.0-rc2",
+  "version": "1.0.0",
   "tarballs": [
     {
       "filename": "artifacts-cells-v3-caches.tar.gz",
       "sha256": "613698d9e80317ec33871f3b6465e6e99c6d1f0f95ee7a471952cf51e9452a77",
       "size_bytes": 262971021,
       "file_count": 2,
-      "url": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0-rc2/artifacts-cells-v3-caches.tar.gz"
+      "url": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0/artifacts-cells-v3-caches.tar.gz"
     },
     {
       "filename": "artifacts-colab-raw.tar.gz",
       "sha256": "ba0d90c6f1880dcba533bde2bf8b679c8178dc2c93ff1d6809d7904b72708a8d",
       "size_bytes": 92780150,
       "file_count": 7,
-      "url": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0-rc2/artifacts-colab-raw.tar.gz"
+      "url": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0/artifacts-colab-raw.tar.gz"
     },
     {
       "filename": "artifacts-midrange-and-cert-binaries.tar.gz",
       "sha256": "4b599019e7a0ce1d7e27c9d81ac04fd975dc4406f0f4103d000647ce5b57fb0d",
       "size_bytes": 132778226,
       "file_count": 59,
-      "url": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0-rc2/artifacts-midrange-and-cert-binaries.tar.gz"
+      "url": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0/artifacts-midrange-and-cert-binaries.tar.gz"
     },
     {
       "filename": "artifacts-period-covers.tar.gz",
       "sha256": "a4e3a9070695f29758f56344302015659a2390d164647030d955089851508c71",
       "size_bytes": 11523716,
       "file_count": 17,
-      "url": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0-rc2/artifacts-period-covers.tar.gz"
+      "url": "https://github.com/mfflanag1/gravitational-landau-damping-polytrope/releases/download/v1.0.0/artifacts-period-covers.tar.gz"
     }
   ]
 }
