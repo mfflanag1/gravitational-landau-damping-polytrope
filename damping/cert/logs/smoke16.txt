@@ -1,0 +1,9 @@
+T0 in [4.4611870, 4.4617731] (own lower 4.4611870, record 4.4606415)  3s
+corner: A=0.00091021 (node 899), B0'=1.078637 (node 30982), c1=1.8802, c2'=18.7173
+init 3.4867100715637207
+damping/cert/kernel.py:544: RuntimeWarning: overflow encountered in divide
+  v_peak = np.where(ra0 > 0, up(0.25 / ra0), np.inf)
+cols 0-15: 85 boxes, 85 sub-boxes, theta 0s, weights 1s, total 98s (elapsed 102s)
+{'bound_combined': 8.632739858182743, 'bound_ab_plus_HSct': 8.638506104600417, 'bound_ab_plus_opct': 8.633912151064758, 'lam_ab': 8.48593066611961, 'HS_ct': 0.15257543848080338, 'op_ct': 0.14798148494514543, 'float_eig_combined': 8.632739858182712, 'float_eig_ab': 8.485930666119584, 'bound': 8.632739858182743, 'float_eig_part_a': 6.453790147125982, 'float_eig_part_b': 2.6230949890534787, 'float_eig_part_c': 0.14750022339545693, 'float_eig_part_t': 0.0005545981678067684}
+{'boxes': 85, 'subboxes': 85, 'b_rows': 1805, 'corner_rows': 13, 'refined': 673, 'g1_fail_unresolved': 0, 'T_refined': 4041, 'corner_choice': [1, 4, 8], 'T_pairs': [3696, 3554, 487], 'T_sec': [6.099004030227661, 45.851831912994385, 46.1541531085968], 'refine_level_boxes': [85, 55, 64, 124, 268, 720, 1460]}
+total 101.93031120300293

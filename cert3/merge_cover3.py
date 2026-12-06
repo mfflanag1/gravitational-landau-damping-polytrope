@@ -21,6 +21,11 @@ for a, b in zip(rows, rows[1:]):
 for r in rows:
     if r.get("failed") or r["certified"] is not True or r["model"] != kind:
         problems.append(f"uncertified record [{r['param_lo']}, {r['param_hi']}]")
+if problems:
+    # Fail closed: never overwrite OUT (in the documented commands, the archived cover) with a failed merge.
+    print(json.dumps(dict(kind=kind, lo=str(LO), hi=str(HI), intervals=len(rows), ok=False, problems=problems[:5],
+                          note="OUT not written")))
+    sys.exit(1)
 with open(out, "w") as fh:
     for r in rows:
         fh.write(json.dumps(r) + "\n")

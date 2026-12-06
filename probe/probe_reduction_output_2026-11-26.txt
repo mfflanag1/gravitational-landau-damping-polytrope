@@ -1,0 +1,24 @@
+
+== k=0.0: R=0.29945; q non-increasing on grid: True; q(0)=49.6275 (4pi rho0/3=49.6275) q(R^2)=2.0710 (M/(4R^3)=2.0710)
+  max rel. diff Ttilde vs direct period over 16 orbits: 3.60e-11
+  along E=E0: T(L=0)=0.87777, max=0.87777, non-increasing in L: True
+  crude bound Ttilde(s_c(E0), R^2) = 1.27044;  virial threshold 2pi sqrt(I/|W|) = 1.30626;  crude bound suffices: True
+
+== k=0.5: R=0.46481; q non-increasing on grid: True; q(0)=29.2330 (4pi rho0/3=29.2330) q(R^2)=0.6409 (M/(4R^3)=0.6409)
+  max rel. diff Ttilde vs direct period over 16 orbits: 1.34e-11
+  along E=E0: T(L=0)=1.52104, max=1.52104, non-increasing in L: True
+  crude bound Ttilde(s_c(E0), R^2) = 2.39109;  virial threshold 2pi sqrt(I/|W|) = 1.89123;  crude bound suffices: False
+
+== k=0.85: R=0.61604; q non-increasing on grid: True; q(0)=22.0657 (4pi rho0/3=22.0657) q(R^2)=0.2954 (M/(4R^3)=0.2954)
+  max rel. diff Ttilde vs direct period over 16 orbits: 1.45e-10
+  along E=E0: T(L=0)=2.19512, max=2.19512, non-increasing in L: True
+  crude bound Ttilde(s_c(E0), R^2) = 3.60879;  virial threshold 2pi sqrt(I/|W|) = 2.34308;  crude bound suffices: False
+
+== margin of refined criterion near the upper end (kappa=1; sup T taken as T(E0,0), per reduction probe) ==
+k=0.8   sup T=2.08303  virial threshold=2.27590  margin=+9.26%
+k=0.85  sup T=2.19512  virial threshold=2.34308  margin=+6.74%
+k=0.9   sup T=2.31355  virial threshold=2.41123  margin=+4.22%
+k=0.93  sup T=2.38784  virial threshold=2.45260  margin=+2.71%
+k=0.95  sup T=2.43878  virial threshold=2.48039  margin=+1.71%
+k=0.97  sup T=2.49089  virial threshold=2.50835  margin=+0.70%
+k=0.98  sup T=2.51740  virial threshold=2.52239  margin=+0.20%

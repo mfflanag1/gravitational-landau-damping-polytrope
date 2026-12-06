@@ -1,0 +1,6 @@
+damping/cert/qeval.py:142: RuntimeWarning: overflow encountered in divide
+  tl = np.where(sig == 0, 0.0, up(left / da[0]))
+T0 in [4.4610802, 4.4618799] (own lower 4.4610802, record 4.4606415)  0s
+corner: A=0.00091021 (node 899), B0'=1.078637 (node 30982), c1=1.8802, c2'=18.7173
+damping/cert/qeval.py:143: RuntimeWarning: overflow encountered in divide
+  tr = np.where(sig == 1, 0.0, up(right / eb[0]))

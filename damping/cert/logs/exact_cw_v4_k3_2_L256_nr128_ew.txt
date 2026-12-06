@@ -1,0 +1,7 @@
+D outward: True
+float lambda_max(DUD) = 0.966072802217083
+exact CW bound        = 0.966072802217083
+float lambda_max part a = 0.714333
+float lambda_max part b = 0.325320
+float lambda_max part c = 0.020114
+float lambda_max part t = 0.000140

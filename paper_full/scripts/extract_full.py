@@ -260,8 +260,10 @@ def main():
     z0_tex = []
     for r in cv["l1024_rows"]:
         z0_tex.append(
-            r"$x=9$ crossing & $[%s,\,%s]$ & $%d^2/%d$ & %s & -- & %s & %s \\"
+            r"%s & $[%s,\,%s]$ & $%d^2/%d$ & %s & -- & %s & %s \\"
             % (
+                # Only the cell containing x = 9 is a crossing; the others are its L1024 neighbours.
+                r"$x=9$ crossing" if Fr(r["x_lo"]) <= 9 <= Fr(r["x_hi"]) else r"$1024^2$ near $x=9$",
                 frac_tex(r["x_lo"]),
                 frac_tex(r["x_hi"]),
                 r["n_lat"],

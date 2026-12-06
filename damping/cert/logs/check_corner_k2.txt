@@ -1,0 +1,3 @@
+T0 in [8.3664332, 8.3679737] (own lower 8.3664332, record 8.3660438)  1s
+corner: A=0.00209757 (node 870), B0'=2.651203 (node 30948), c1=1.6069, c2'=21.9046
+{"k": "2", "nlat": 64, "corner_boxes": 8, "max_float_over_rigorous_total": 0.9024768247365983, "min_ratio_T0minusT_over_corner_majorant": 1.0485723074035858, "choice": [8, 0, 0]}

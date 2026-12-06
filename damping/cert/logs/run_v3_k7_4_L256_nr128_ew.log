@@ -1,0 +1,200 @@
+T0 in [6.0255753, 6.0265027] (own lower 6.0255753, record 6.0250163)  1s
+corner: A=0.00135347 (node 883), B0'=1.662665 (node 30966), c1=2.0363, c2'=20.2690
+cols 0-1: 511 boxes, 511 sub-boxes, theta 0s, weights 0s, total 4s (elapsed 5s)
+part progress: columns up to 1 done, 511 boxes
+cols 2-3: 507 boxes, 507 sub-boxes, theta 0s, weights 0s, total 6s (elapsed 11s)
+part progress: columns up to 3 done, 1018 boxes
+cols 4-5: 503 boxes, 503 sub-boxes, theta 1s, weights 1s, total 14s (elapsed 24s)
+part progress: columns up to 5 done, 1521 boxes
+cols 6-7: 499 boxes, 499 sub-boxes, theta 0s, weights 0s, total 45s (elapsed 69s)
+part progress: columns up to 7 done, 2020 boxes
+cols 8-9: 493 boxes, 493 sub-boxes, theta 0s, weights 0s, total 42s (elapsed 112s)
+part progress: columns up to 9 done, 2513 boxes
+cols 10-11: 489 boxes, 489 sub-boxes, theta 0s, weights 0s, total 37s (elapsed 148s)
+part progress: columns up to 11 done, 3002 boxes
+cols 12-13: 483 boxes, 483 sub-boxes, theta 0s, weights 0s, total 33s (elapsed 181s)
+part progress: columns up to 13 done, 3485 boxes
+cols 14-15: 477 boxes, 477 sub-boxes, theta 0s, weights 0s, total 29s (elapsed 210s)
+part progress: columns up to 15 done, 3962 boxes
+cols 16-17: 471 boxes, 471 sub-boxes, theta 0s, weights 0s, total 13s (elapsed 224s)
+part progress: columns up to 17 done, 4433 boxes
+cols 18-19: 465 boxes, 465 sub-boxes, theta 0s, weights 0s, total 6s (elapsed 230s)
+part progress: columns up to 19 done, 4898 boxes
+cols 20-21: 459 boxes, 459 sub-boxes, theta 0s, weights 0s, total 6s (elapsed 235s)
+part progress: columns up to 21 done, 5357 boxes
+cols 22-23: 452 boxes, 452 sub-boxes, theta 0s, weights 0s, total 5s (elapsed 240s)
+part progress: columns up to 23 done, 5809 boxes
+cols 24-25: 446 boxes, 446 sub-boxes, theta 0s, weights 0s, total 5s (elapsed 246s)
+part progress: columns up to 25 done, 6255 boxes
+cols 26-27: 439 boxes, 439 sub-boxes, theta 0s, weights 0s, total 5s (elapsed 251s)
+part progress: columns up to 27 done, 6694 boxes
+cols 28-29: 432 boxes, 432 sub-boxes, theta 0s, weights 0s, total 5s (elapsed 256s)
+part progress: columns up to 29 done, 7126 boxes
+cols 30-31: 424 boxes, 424 sub-boxes, theta 0s, weights 0s, total 5s (elapsed 261s)
+part progress: columns up to 31 done, 7550 boxes
+cols 32-33: 418 boxes, 418 sub-boxes, theta 0s, weights 0s, total 5s (elapsed 266s)
+part progress: columns up to 33 done, 7968 boxes
+cols 34-35: 410 boxes, 410 sub-boxes, theta 0s, weights 0s, total 5s (elapsed 271s)
+part progress: columns up to 35 done, 8378 boxes
+cols 36-37: 402 boxes, 402 sub-boxes, theta 0s, weights 0s, total 5s (elapsed 276s)
+part progress: columns up to 37 done, 8780 boxes
+cols 38-39: 394 boxes, 394 sub-boxes, theta 0s, weights 0s, total 4s (elapsed 280s)
+part progress: columns up to 39 done, 9174 boxes
+cols 40-41: 386 boxes, 386 sub-boxes, theta 0s, weights 0s, total 2s (elapsed 282s)
+part progress: columns up to 41 done, 9560 boxes
+cols 42-43: 378 boxes, 378 sub-boxes, theta 0s, weights 0s, total 1s (elapsed 282s)
+part progress: columns up to 43 done, 9938 boxes
+cols 44-45: 370 boxes, 370 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 283s)
+part progress: columns up to 45 done, 10308 boxes
+cols 46-47: 362 boxes, 362 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 283s)
+part progress: columns up to 47 done, 10670 boxes
+cols 48-49: 354 boxes, 354 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 284s)
+part progress: columns up to 49 done, 11024 boxes
+cols 50-51: 346 boxes, 346 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 284s)
+part progress: columns up to 51 done, 11370 boxes
+cols 52-53: 338 boxes, 338 sub-boxes, theta 0s, weights 0s, total 1s (elapsed 285s)
+part progress: columns up to 53 done, 11708 boxes
+cols 54-55: 330 boxes, 330 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 285s)
+part progress: columns up to 55 done, 12038 boxes
+cols 56-57: 320 boxes, 320 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 286s)
+part progress: columns up to 57 done, 12358 boxes
+cols 58-59: 312 boxes, 312 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 286s)
+part progress: columns up to 59 done, 12670 boxes
+cols 60-61: 304 boxes, 304 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 286s)
+part progress: columns up to 61 done, 12974 boxes
+cols 62-63: 296 boxes, 296 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 287s)
+part progress: columns up to 63 done, 13270 boxes
+cols 64-65: 286 boxes, 286 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 287s)
+part progress: columns up to 65 done, 13556 boxes
+cols 66-67: 278 boxes, 278 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 288s)
+part progress: columns up to 67 done, 13834 boxes
+cols 68-69: 270 boxes, 270 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 288s)
+part progress: columns up to 69 done, 14104 boxes
+cols 70-71: 262 boxes, 262 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 288s)
+part progress: columns up to 71 done, 14366 boxes
+cols 72-73: 252 boxes, 252 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 289s)
+part progress: columns up to 73 done, 14618 boxes
+cols 74-75: 244 boxes, 244 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 289s)
+part progress: columns up to 75 done, 14862 boxes
+cols 76-77: 236 boxes, 236 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 289s)
+part progress: columns up to 77 done, 15098 boxes
+cols 78-79: 227 boxes, 227 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 289s)
+part progress: columns up to 79 done, 15325 boxes
+cols 80-81: 218 boxes, 218 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 290s)
+part progress: columns up to 81 done, 15543 boxes
+cols 82-83: 210 boxes, 210 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 290s)
+part progress: columns up to 83 done, 15753 boxes
+cols 84-85: 202 boxes, 202 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 290s)
+part progress: columns up to 85 done, 15955 boxes
+cols 86-87: 193 boxes, 193 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 290s)
+part progress: columns up to 87 done, 16148 boxes
+cols 88-89: 184 boxes, 184 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 291s)
+part progress: columns up to 89 done, 16332 boxes
+cols 90-91: 176 boxes, 176 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 291s)
+part progress: columns up to 91 done, 16508 boxes
+cols 92-93: 168 boxes, 168 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 291s)
+part progress: columns up to 93 done, 16676 boxes
+cols 94-95: 159 boxes, 159 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 291s)
+part progress: columns up to 95 done, 16835 boxes
+cols 96-97: 150 boxes, 150 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 291s)
+part progress: columns up to 97 done, 16985 boxes
+cols 98-99: 142 boxes, 142 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 292s)
+part progress: columns up to 99 done, 17127 boxes
+cols 100-101: 134 boxes, 134 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 292s)
+part progress: columns up to 101 done, 17261 boxes
+cols 102-103: 126 boxes, 126 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 292s)
+part progress: columns up to 103 done, 17387 boxes
+cols 104-105: 118 boxes, 118 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 292s)
+part progress: columns up to 105 done, 17505 boxes
+cols 106-107: 108 boxes, 108 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 292s)
+part progress: columns up to 107 done, 17613 boxes
+cols 108-109: 100 boxes, 100 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 292s)
+part progress: columns up to 109 done, 17713 boxes
+cols 110-111: 92 boxes, 92 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 292s)
+part progress: columns up to 111 done, 17805 boxes
+cols 112-113: 84 boxes, 84 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 113 done, 17889 boxes
+cols 114-115: 76 boxes, 76 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 115 done, 17965 boxes
+cols 116-117: 68 boxes, 68 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 117 done, 18033 boxes
+cols 118-119: 60 boxes, 60 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 119 done, 18093 boxes
+cols 120-121: 52 boxes, 52 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 121 done, 18145 boxes
+cols 122-123: 44 boxes, 44 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 123 done, 18189 boxes
+cols 124-125: 34 boxes, 34 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 125 done, 18223 boxes
+cols 126-127: 26 boxes, 26 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 127 done, 18249 boxes
+cols 128-129: 18 boxes, 18 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 129 done, 18267 boxes
+cols 130-131: 10 boxes, 10 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 131 done, 18277 boxes
+cols 132-133: 2 boxes, 2 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 293s)
+part progress: columns up to 133 done, 18279 boxes
+part progress: columns up to 135 done, 18279 boxes
+part progress: columns up to 137 done, 18279 boxes
+part progress: columns up to 139 done, 18279 boxes
+part progress: columns up to 141 done, 18279 boxes
+part progress: columns up to 143 done, 18279 boxes
+part progress: columns up to 145 done, 18279 boxes
+part progress: columns up to 147 done, 18279 boxes
+part progress: columns up to 149 done, 18279 boxes
+part progress: columns up to 151 done, 18279 boxes
+part progress: columns up to 153 done, 18279 boxes
+part progress: columns up to 155 done, 18279 boxes
+part progress: columns up to 157 done, 18279 boxes
+part progress: columns up to 159 done, 18279 boxes
+part progress: columns up to 161 done, 18279 boxes
+part progress: columns up to 163 done, 18279 boxes
+part progress: columns up to 165 done, 18279 boxes
+part progress: columns up to 167 done, 18279 boxes
+part progress: columns up to 169 done, 18279 boxes
+part progress: columns up to 171 done, 18279 boxes
+part progress: columns up to 173 done, 18279 boxes
+part progress: columns up to 175 done, 18279 boxes
+part progress: columns up to 177 done, 18279 boxes
+part progress: columns up to 179 done, 18279 boxes
+part progress: columns up to 181 done, 18279 boxes
+part progress: columns up to 183 done, 18279 boxes
+part progress: columns up to 185 done, 18279 boxes
+part progress: columns up to 187 done, 18279 boxes
+part progress: columns up to 189 done, 18279 boxes
+part progress: columns up to 191 done, 18279 boxes
+part progress: columns up to 193 done, 18279 boxes
+part progress: columns up to 195 done, 18279 boxes
+part progress: columns up to 197 done, 18279 boxes
+part progress: columns up to 199 done, 18279 boxes
+part progress: columns up to 201 done, 18279 boxes
+part progress: columns up to 203 done, 18279 boxes
+part progress: columns up to 205 done, 18279 boxes
+part progress: columns up to 207 done, 18279 boxes
+part progress: columns up to 209 done, 18279 boxes
+part progress: columns up to 211 done, 18279 boxes
+part progress: columns up to 213 done, 18279 boxes
+part progress: columns up to 215 done, 18279 boxes
+part progress: columns up to 217 done, 18279 boxes
+part progress: columns up to 219 done, 18279 boxes
+part progress: columns up to 221 done, 18279 boxes
+part progress: columns up to 223 done, 18279 boxes
+part progress: columns up to 225 done, 18279 boxes
+part progress: columns up to 227 done, 18279 boxes
+part progress: columns up to 229 done, 18279 boxes
+part progress: columns up to 231 done, 18279 boxes
+part progress: columns up to 233 done, 18279 boxes
+part progress: columns up to 235 done, 18279 boxes
+part progress: columns up to 237 done, 18279 boxes
+part progress: columns up to 239 done, 18279 boxes
+part progress: columns up to 241 done, 18279 boxes
+part progress: columns up to 243 done, 18279 boxes
+part progress: columns up to 245 done, 18279 boxes
+part progress: columns up to 247 done, 18279 boxes
+part progress: columns up to 249 done, 18279 boxes
+part progress: columns up to 251 done, 18279 boxes
+part progress: columns up to 253 done, 18279 boxes
+part progress: columns up to 255 done, 18279 boxes
+T0 in [6.0255753, 6.0265027] (own lower 6.0255753, record 6.0250163)  0s
+corner: A=0.00135347 (node 883), B0'=1.662665 (node 30966), c1=2.0363, c2'=20.2690
+{"bound": 0.8700190768272367, "combined": 0.8700190768272367, "ab_plus_HS": 0.8709320647308371, "lam_ab": 0.8557962400364953, "HS_ct": 0.015135824694341632, "certified": true, "seconds": 293.5}

@@ -1,0 +1,6 @@
+steady state solved (2.4s)
+q bounds (8.9s)
+bounding functions and prefix sums (10.7s)
+tables done (11.4s)
+{"k": "7/4", "npairs": 60, "float_T0": 6.025967265850582, "T_M256": {"violations": 0, "max_rel_width": 0.0035841604206554903, "T0_bounds": [6.015101426288611, 6.036699216755801], "seconds": 0.0}, "T_M2048": {"violations": 0, "max_rel_width": 0.0005391849692699534, "T0_bounds": [6.024275089979211, 6.027524164413], "seconds": 0.3}, "T_M16384": {"violations": 0, "max_rel_width": 0.00017485117212755674, "T0_bounds": [6.025421794294743, 6.026377282889003], "seconds": 2.2}, "Q": {"violations": 0, "max_rel_width": 0.0005886879824948956}, "profiles": {"violations_that": 0, "violations_tbar": 0, "max_rel_width": 0.0018458763425260227}}
+exit 0

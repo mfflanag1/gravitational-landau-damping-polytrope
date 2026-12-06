@@ -1,0 +1,32 @@
+T0 in [4.4611870, 4.4617731] (own lower 4.4611870, record 4.4606415)  2s
+corner: A=0.00091021 (node 899), B0'=1.078637 (node 30982), c1=1.8802, c2'=18.7173
+damping/cert/kernel.py:560: RuntimeWarning: overflow encountered in divide
+  v_peak = np.where(ra0 > 0, up(0.25 / ra0), np.inf)
+cols 0-3: 250 boxes, 250 sub-boxes, theta 1s, weights 1s, total 197s (elapsed 199s)
+part progress: columns up to 3 done, 250 boxes
+cols 4-7: 230 boxes, 230 sub-boxes, theta 1s, weights 1s, total 56s (elapsed 255s)
+part progress: columns up to 7 done, 480 boxes
+cols 8-11: 203 boxes, 203 sub-boxes, theta 1s, weights 0s, total 20s (elapsed 275s)
+part progress: columns up to 11 done, 683 boxes
+cols 12-15: 172 boxes, 172 sub-boxes, theta 1s, weights 0s, total 1s (elapsed 276s)
+part progress: columns up to 15 done, 855 boxes
+cols 16-19: 138 boxes, 138 sub-boxes, theta 0s, weights 0s, total 1s (elapsed 276s)
+part progress: columns up to 19 done, 993 boxes
+cols 20-23: 104 boxes, 104 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 277s)
+part progress: columns up to 23 done, 1097 boxes
+cols 24-27: 72 boxes, 72 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 277s)
+part progress: columns up to 27 done, 1169 boxes
+cols 28-31: 36 boxes, 36 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 277s)
+part progress: columns up to 31 done, 1205 boxes
+cols 32-35: 6 boxes, 6 sub-boxes, theta 0s, weights 0s, total 0s (elapsed 277s)
+part progress: columns up to 35 done, 1211 boxes
+part progress: columns up to 39 done, 1211 boxes
+part progress: columns up to 43 done, 1211 boxes
+part progress: columns up to 47 done, 1211 boxes
+part progress: columns up to 51 done, 1211 boxes
+part progress: columns up to 55 done, 1211 boxes
+part progress: columns up to 59 done, 1211 boxes
+part progress: columns up to 63 done, 1211 boxes
+T0 in [4.4611870, 4.4617731] (own lower 4.4611870, record 4.4606415)  2s
+corner: A=0.00091021 (node 899), B0'=1.078637 (node 30982), c1=1.8802, c2'=18.7173
+{"bound": 1.5922851521528532, "combined": 1.5922851521528532, "ab_plus_HS": 1.5934229649795737, "lam_ab": 1.5589004145184975, "HS_ct": 0.0345225504610759, "certified": false, "seconds": 279.2}

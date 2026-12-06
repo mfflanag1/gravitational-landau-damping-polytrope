@@ -1,0 +1,10 @@
+k=2   edge_sup_points_ext_2026-11-28.jsonl sha256 c25060f4: 1 line(s) with (k, n=128000, certified): [3]; duplicate (k, n, certified) anywhere in file: none
+k=3/2 edge_sup_points_2026-11-27.jsonl sha256 a99fa388: 1 line(s) with (k, n=32000, certified): [7]; duplicate (k, n, certified) anywhere in file: none
+k=7/4 edge_sup_points_ext_2026-11-28.jsonl sha256 c25060f4: 1 line(s) with (k, n=64000, certified): [1]; duplicate (k, n, certified) anywhere in file: none
+v4_k2_L1024_nr256_ew.json        corner constants = unique line (outward 2 ulps), record sha pinned: True
+v4_k2_L256_nr128_ew.json         corner constants = unique line (outward 2 ulps), record sha pinned: True
+v4_k3_2_L1024_nr512_ew.json      corner constants = unique line (outward 2 ulps), record sha pinned: True
+v4_k3_2_L256_nr128_ew.json       corner constants = unique line (outward 2 ulps), record sha pinned: True
+v4_k7_4_L1024_nr256_ew.json      corner constants = unique line (outward 2 ulps), record sha pinned: True
+v4_k7_4_L512_nr256_ew.json       corner constants = unique line (outward 2 ulps), record sha pinned: True
+ALL PASS

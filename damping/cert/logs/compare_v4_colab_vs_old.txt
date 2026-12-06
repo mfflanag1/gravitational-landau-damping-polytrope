@@ -1,0 +1,85 @@
+runs/colab_v4/runs_v4/v4_k3_2_L1024_nr512_ew.json  vs  runs/v3_k3_2_L1024_nr512_ew.json
+  params equal: True   Arb content 7d7f04a2 / 7d7f04a2   certified True / True
+  bound                new 0.8508960785693342  old 0.8508960798484834  rel -1.50e-09
+  bound_combined       new 0.8508960785693342  old 0.8508960798484834  rel -1.50e-09
+  bound_ab_plus_HSct   new 0.8513330835199641  old 0.8513330848004191  rel -1.50e-09
+  bound_ab_plus_opct   new 0.8509123000876562  old 0.8509123013670774  rel -1.50e-09
+  lam_ab               new 0.8334149946706541  old 0.8334149959274412  rel -1.51e-09
+  HS_ct                new 0.0179180888493099  old 0.0179180888729778  rel -1.32e-09
+  op_ct                new 0.0174973054170020  old 0.0174973054396362  rel -1.29e-09
+  T0_lo                new 4.4611870284532387  old 4.4611870258304345  rel +5.88e-10
+  T0_hi                new 4.4617730510480804  old 4.4617730510480813  rel -1.99e-16
+  corner equal: True   corner_choice [19, 131, 31] / [19, 131, 31]   boxes 298331 / 298331
+  Ua: max rel diff 2.60e-12 (signed max -2.84e-14, min -2.60e-12), zero pattern equal True
+  Ub: max rel diff 1.11e-07 (signed max -9.05e-10, min -1.11e-07), zero pattern equal True
+  Uc: max rel diff 1.51e-09 (signed max -7.41e-10, min -1.51e-09), zero pattern equal True
+  Ut: max rel diff 5.63e-14 (signed max -2.08e-14, min -5.63e-14), zero pattern equal True
+  D, E, rc_lo, rc_hi bit-identical: True
+runs/colab_v4/runs_v4/v4_k7_4_L1024_nr256_ew.json  vs  runs/colab/colab_k7_4_L1024_nr256_ew.json
+  params equal: True   Arb content 00fce10a / 00fce10a   certified True / True
+  bound                new 0.7630036642683782  old 0.7630036645833806  rel -4.13e-10
+  bound_combined       new 0.7630036642683782  old 0.7630036645833806  rel -4.13e-10
+  bound_ab_plus_HSct   new 0.7637173084562914  old 0.7637173087704608  rel -4.11e-10
+  bound_ab_plus_opct   new 0.7633626534992145  old 0.7633626538129451  rel -4.11e-10
+  lam_ab               new 0.7505517009776179  old 0.7505517012782799  rel -4.01e-10
+  HS_ct                new 0.0131656074786733  old 0.0131656074921809  rel -1.03e-09
+  op_ct                new 0.0128109525215965  old 0.0128109525346651  rel -1.02e-09
+  T0_lo                new 6.0255753078558794  old 6.0255753050019862  rel +4.74e-10
+  T0_hi                new 6.0265027475995785  old 6.0265027475995785  rel +0.00e+00
+  corner equal: True   corner_choice [140, 0, 14] / [140, 0, 14]   boxes 290186 / 290186
+  Ua: max rel diff 1.62e-12 (signed max -1.22e-14, min -1.62e-12), zero pattern equal True
+  Ub: max rel diff 8.53e-08 (signed max -1.92e-09, min -8.53e-08), zero pattern equal True
+  Uc: max rel diff 1.22e-09 (signed max -9.58e-10, min -1.22e-09), zero pattern equal True
+  Ut: max rel diff 1.64e-14 (signed max -3.26e-15, min -1.64e-14), zero pattern equal True
+  D, E, rc_lo, rc_hi bit-identical: True
+runs/colab_v4/runs_v4/v4_k2_L1024_nr256_ew.json  vs  runs/v3_k2_L1024_nr256_ew.json
+  params equal: True   Arb content 326c2ce6 / 326c2ce6   certified True / True
+  bound                new 0.7147613748249585  old 0.7147613749982008  rel -2.42e-10
+  bound_combined       new 0.7147613748249585  old 0.7147613749982008  rel -2.42e-10
+  bound_ab_plus_HSct   new 0.7158487873376453  old 0.7158487875114908  rel -2.43e-10
+  bound_ab_plus_opct   new 0.7155664526444614  old 0.7155664528178135  rel -2.42e-10
+  lam_ab               new 0.7068213521718882  old 0.7068213523311087  rel -2.25e-10
+  HS_ct                new 0.0090274351657570  old 0.0090274351803820  rel -1.62e-09
+  op_ct                new 0.0087451004725731  old 0.0087451004867047  rel -1.62e-09
+  T0_lo                new 8.3664331597339245  old 8.3664331533482557  rel +7.63e-10
+  T0_hi                new 8.3679737027089001  old 8.3679737027089001  rel +0.00e+00
+  corner equal: True   corner_choice [110, 0, 7] / [110, 0, 7]   boxes 282962 / 282962
+  Ua: max rel diff 2.75e-12 (signed max -6.03e-14, min -2.75e-12), zero pattern equal True
+  Ub: max rel diff 1.16e-07 (signed max -1.43e-09, min -1.16e-07), zero pattern equal True
+  Uc: max rel diff 3.15e-09 (signed max -1.55e-09, min -3.15e-09), zero pattern equal True
+  Ut: max rel diff 1.23e-13 (signed max -4.90e-14, min -1.23e-13), zero pattern equal True
+  D, E, rc_lo, rc_hi bit-identical: True
+runs/colab_v4/runs_v4/v4_k7_4_L512_nr256_ew.json  vs  runs/v3_k7_4_L512_nr256_ew.json
+  params equal: True   Arb content 00fce10a / 00fce10a   certified True / True
+  bound                new 0.7859005862785363  old 0.7859005866078225  rel -4.19e-10
+  bound_combined       new 0.7859005862785363  old 0.7859005866078225  rel -4.19e-10
+  bound_ab_plus_HSct   new 0.7866498718315345  old 0.7866498721599587  rel -4.17e-10
+  bound_ab_plus_opct   new 0.7862824652071959  old 0.7862824655351484  rel -4.17e-10
+  lam_ab               new 0.7730522987877977  old 0.7730522991021742  rel -4.07e-10
+  HS_ct                new 0.0135975730437367  old 0.0135975730577845  rel -1.03e-09
+  op_ct                new 0.0132301664193981  old 0.0132301664329740  rel -1.03e-09
+  T0_lo                new 6.0255753078558794  old 6.0255753050019862  rel +4.74e-10
+  T0_hi                new 6.0265027475995785  old 6.0265027475995785  rel +0.00e+00
+  corner equal: True   corner_choice [119, 0, 8] / [119, 0, 8]   boxes 72743 / 72743
+  Ua: max rel diff 1.46e-12 (signed max +1.78e-13, min -1.46e-12), zero pattern equal True
+  Ub: max rel diff 8.70e-08 (signed max -1.93e-09, min -8.70e-08), zero pattern equal True
+  Uc: max rel diff 2.83e-08 (signed max -6.44e-10, min -2.83e-08), zero pattern equal True
+  Ut: max rel diff 1.96e-13 (signed max +1.96e-13, min +1.20e-13), zero pattern equal True
+  D, E, rc_lo, rc_hi bit-identical: True
+runs/colab_v4/runs_v4/v4_k7_4_L512_nr256_ew.json  vs  runs/colab/colab_k7_4_L512_nr256_ew.json
+  params equal: True   Arb content 00fce10a / 00fce10a   certified True / True
+  bound                new 0.7859005862785363  old 0.7859005866079486  rel -4.19e-10
+  bound_combined       new 0.7859005862785363  old 0.7859005866079486  rel -4.19e-10
+  bound_ab_plus_HSct   new 0.7866498718315345  old 0.7866498721600851  rel -4.18e-10
+  bound_ab_plus_opct   new 0.7862824652071959  old 0.7862824655352747  rel -4.17e-10
+  lam_ab               new 0.7730522987877977  old 0.7730522991022984  rel -4.07e-10
+  HS_ct                new 0.0135975730437367  old 0.0135975730577866  rel -1.03e-09
+  op_ct                new 0.0132301664193981  old 0.0132301664329761  rel -1.03e-09
+  T0_lo                new 6.0255753078558794  old 6.0255753050019862  rel +4.74e-10
+  T0_hi                new 6.0265027475995785  old 6.0265027475995785  rel +0.00e+00
+  corner equal: True   corner_choice [119, 0, 8] / [119, 0, 8]   boxes 72743 / 72743
+  Ua: max rel diff 1.61e-12 (signed max -1.18e-14, min -1.61e-12), zero pattern equal True
+  Ub: max rel diff 8.70e-08 (signed max -1.93e-09, min -8.70e-08), zero pattern equal True
+  Uc: max rel diff 2.83e-08 (signed max -6.44e-10, min -2.83e-08), zero pattern equal True
+  Ut: max rel diff 1.63e-14 (signed max -3.94e-15, min -1.63e-14), zero pattern equal True
+  D, E, rc_lo, rc_hi bit-identical: True
