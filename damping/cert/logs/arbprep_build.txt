@@ -1,0 +1,10 @@
+steady state solved (5.3s)
+q bounds (19.1s)
+bounding functions and prefix sums (23.5s)
+tables done (28.7s)
+3/2 arbprep_3_2_1daf0e5398fd6902.npz 28.7 {'record': 'edge_sup_points_2026-11-27.jsonl', 'rec_n': 32000, 'rec_r_end': '1.0727', 'Ua': 16.590334163998634, 'Lb': 2.7387191280798997, 'ell': 6.744212236545742, 'A': 0.000910210043847656, 'T0_lower': 4.460641452868595, 'rec_sha': 'a99fa3885394f9739b5b9d9cc538adfa823d5f84eff3bf0ef67075504779b075', 'c1': 1.8801688920597115, 'c2': 2.7387191280798997}
+steady state solved (5.9s)
+q bounds (20.8s)
+bounding functions and prefix sums (25.3s)
+tables done (30.4s)
+2 arbprep_2_fff70e0e2f68d033.npz 30.4 {'record': 'edge_sup_points_ext_2026-11-28.jsonl', 'rec_n': 128000, 'rec_r_end': '1.6836', 'Ua': 19.78652995189633, 'Lb': 2.1714390443430434, 'ell': 9.85218696202425, 'A': 0.0020975650031703507, 'T0_lower': 8.36604377583549, 'rec_sha': 'c25060f406bb16e41d7268a6f79ce205f72d8c25cf684f3e3ac71d8a25e19954', 'c1': 1.6068934896105986, 'c2': 2.1714390443430434}

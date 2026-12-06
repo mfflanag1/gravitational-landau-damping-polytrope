@@ -1,0 +1,15 @@
+steady state solved (0.9s)
+q bounds (3.1s)
+bounding functions and prefix sums (3.7s)
+tables done (4.4s)
+3/2 arbprep_3_2_cc7ca1c912dfd09e.npz 7d7f04a27a5f82c2 1.8801688920597115 edge_sup_points_2026-11-27.jsonl 32000
+steady state solved (0.9s)
+q bounds (3.2s)
+bounding functions and prefix sums (3.9s)
+tables done (4.7s)
+7/4 arbprep_7_4_bc802f445f15eda6.npz 00fce10a6ebfd1a1 2.0363184610648606 edge_sup_points_ext_2026-11-28.jsonl 64000
+steady state solved (0.8s)
+q bounds (2.8s)
+bounding functions and prefix sums (3.5s)
+tables done (4.2s)
+2 arbprep_2_f9cca4d4b8dbaf52.npz 326c2ce6808aac58 1.6068934896105986 edge_sup_points_ext_2026-11-28.jsonl 128000

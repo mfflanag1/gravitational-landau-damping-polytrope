@@ -5,8 +5,8 @@ unsound. Most sit in files that belong to one of the seven frozen certificate ma
 cannot be edited without a new freeze, because the cell records and the tail record embed the hashes of
 the programs that produced them.
 
-The findings come from the re-audit of 3 December 2026 (see "Review Status" in `README.md` and
-Section 18 of `paper_full/main.tex`). Line numbers refer to the files as frozen.
+The findings come from the re-audit of 3 December 2026 and the audit of 6 December 2026 (see "Review
+Status" in `README.md` and Section 18 of `paper_full/main.tex`). Line numbers refer to the files as frozen.
 
 ## 1. Wrong or missing comments in frozen files
 
@@ -16,7 +16,7 @@ Section 18 of `paper_full/main.tex`). Line numbers refer to the files as frozen.
 | `damping/tail/cells_v3/trace_cell.py`, lines 399–400 (`lemmaN`) | Combines the meeting-line and missing-line bounds of a mixed box by a maximum of two box integrals, with no comment. It looks like the error that the `cells_v3` freeze repaired elsewhere. | Both terms are integrals over the whole box of bounds that hold at every orbit, and the meeting-line integrand dominates the other one pointwise. So the maximum equals the integral of the pointwise maximum (Appendix B of the paper, proof of Lemma N). |
 | `damping/tail/cells_v3/test_s10_guards.py` | Two tests do not exercise the guards the header names. The NaN-cast test turns its one test box narrow, which masks the branch it targets; its output is finite, not `+inf` as the header says. The zero-rounding test uses boxes that the earlier code already masked. The header also points to review files that are not in this repository. | The tests are checks, not part of a proof. |
 | `damping/embedded_cert/mid/phase2_t4_v2/thresh4_cert.py`, lines 1122–1123 and 846–847 | The assertion that `N_2` (for mode 1, `N`) is finite on far boxes cannot fire: the far set is defined just above it (lines 1111 and 840) to contain only boxes where it is finite. | The condition holds by construction. |
-| `damping/tail/v3/bw_cert.py`, `bwp_cert.py` and the `lemma` field of the tail record | The record and the `bwp_cert.py` header cite `TAIL2_V3.md` for Lemma W'; that file is a status note without the lemma. Comments in the two programs cite `TAIL2_V2.md`, `TAIL2` and `TAIL.md`, which are not in this repository. | The derivations are in Sections 15 and 16 and Appendix B of the paper. One routine, `int_diag` ("Lemma C'"), has no counterpart in the paper; it is switched off in the certified record (`useC` is false). |
+| `damping/tail/v3/bw_cert.py`, `bwp_cert.py` and the `lemma` field of the tail record | The record and the `bwp_cert.py` header cite `TAIL2_V3.md` for Lemma W'; that file is a status note without the lemma. Comments in the two programs cite `TAIL2_V2.md`, `TAIL2` and `TAIL.md`, which are not in this repository. | The derivations of Lemma W' and of the scalar-cell lemmas are in Sections 15 and 16 and Appendix B of the paper. The box majorants of Lemmas P, CE+, LB and Z were described in Section 16 but proved only in the author's working notes until 6 December 2026; their derivations are now in Appendix C of the paper. One routine, `int_diag` ("Lemma C'"), has no counterpart in the paper; it is switched off in the certified record (`useC` is false). |
 
 ## 2. Guards that are incomplete
 
@@ -61,6 +61,20 @@ pinned.
 - The 971 MB `R1` cache of the bridge and the 512² `R1` caches of Phase 2 are not archived. A Phase 2
   cell cannot be rerun without rebuilding its cache, which takes more than an hour.
 - The tail program records the hashes of its sources at the end of the run, not at import.
+- Seven totals pinned by the v6 manifest (`total_v6_{A2d,A3,A4b,A4x,Tp_A1}_bw0_nr512`,
+  `total_v6_Tp_nr512`, `total_v6_A5_band2_nr256`) were computed from records that are not in this
+  repository (`logs/colab_emb4/`, `logs/colab_emb2/`, the `colab_emb5` A4b record and
+  `records_boxwise_v2_A5_L1024_nr256_ew.json`). None of these totals is cited in the paper; every cited
+  total has its inputs here, with matching hashes.
+- The four cloud gap records of Section 10 (`damping/cert/runs/v4_*`, 512² and 1024²) were computed in
+  eight split parts that were re-combined locally. The part files are not archived. The recombination
+  and exact-rational checks are archived as logs in `damping/cert/logs/`, with the checking programs
+  `damping/cert/validate.py`, `damping/cert/check_corner.py` and `damping/cert/tools/exact_cw.py`
+  (added on 6 December 2026). `exact_cw.py` can be rerun on every stored `.npz`.
+- The `k = 3/2` cover of Proposition 6.6 (`period/cert/colab_n64000/`, 285,854 boxes) comes from a
+  single cloud run. `check_cover_A2.py` checks its exclusions and its coverage but takes the status of
+  each box from the record. The box certificates have not been replayed in full (about 7 CPU-hours); the
+  audit of 6 December replayed 13,192 boxes with no mismatch.
 - Section 11 of the paper quotes one figure (`max T_+ <= 4.0622` over diagonal boxes) from the
   instrumented run of an internal review. That run is not archived here.
 
@@ -77,14 +91,35 @@ hash-pinned records and does not derive them:
 
 A change to any of these in a record is caught only because the record's hash is pinned.
 
+Some provenance strings that the verifier prints are fixed text, not the result of a check:
+- Gate 3 is reported as "exact-Fr CW on stored .npz", but the verifier does no Collatz--Wielandt replay
+  for Gate 3;
+- the gap records are reported as "exact-Fr CW verified", but only the `k = 3/2` bound is read;
+- `damping/rage/RAGE.md` is reported as "reviewed ACCEPT", but the verifier only checks its hash;
+- the `seam_links` loop compares fixed constants; the real check of the joins is
+  `strict_disjoint_tiling`.
+
 ## 5. Certificates outside the master verifier
 
 The certificates of Sections 6, 8 and 9 of the paper (Theorems 1.4, 1.6 and 1.7) are in `cert/`,
 `cert2/`, `cert3/`, `cert4/`, `cert5/`, `period/cert/` and `probe/`. They were added to this repository
 on 4 December 2026 as the paper cites them.
 
-- The master verifier does not cover them, and no manifest pins them. `cert5/README.md` and the records
+- The master verifier does not rerun them. Four of their files are pinned by the tail manifest
+  `damping/tail/v3/FREEZE_TAIL_V3_MANIFEST.sha256`, because the tail certificate imports them:
+  `cert/certify.py`, `cert3/steady.py`, `period/cert/qbounds.py` and
+  `period/cert/edge_sup_points_2026-11-27.jsonl`. (An earlier
+  version of this file said that no manifest pins them.) Otherwise `cert5/README.md` and the records
   themselves carry source hashes.
+- The chunk files from which the covers of `cert3/` were merged, the records replaced by the replay
+  (`cert3/cover_prehash/`), the interval records of `cert2/` (`cert2/runs_kintervals.jsonl`) and two
+  probe outputs used by `paper_full/scripts/extract.py` were added on 6 December 2026. The merge scripts
+  `cert3/merge_cover3.py` and `cert3/king_ext/merge_ext.py` reproduce the three stored covers byte for
+  byte from the chunk files. Before 6 December these scripts wrote their output even when the merge
+  failed; they now refuse to write.
+- In the files added on 6 December 2026 (`cert3/cover_prehash/` and `damping/cert/logs/`), the absolute
+  local directory prefix of the working tree was removed from file paths, so the paths are relative to
+  the repository root. Nothing else in these files was changed.
 - What was checked when they were added: the source hashes embedded in the records of `cert3/`, `cert5/`
   and `period/cert/` equal the hashes of the program files in this repository (33 of 33 comparisons). In a
   clean copy, `period/cert/corner.py` at `k = 3/2` reproduced the archived record, and

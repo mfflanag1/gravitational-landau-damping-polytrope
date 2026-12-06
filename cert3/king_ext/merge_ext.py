@@ -54,6 +54,11 @@ if __name__ == "__main__":
         rows += [json.loads(l) for l in open(f)]
     rows = [r for r in rows if not r.get("failed") and LO <= Fraction(r["param_lo"]) and Fraction(r["param_hi"]) <= HI]
     problems = check(rows, LO, HI, True)
+    if problems:
+        # Fail closed: never overwrite OUT (in the documented command, the archived cover) with a failed merge.
+        print(json.dumps(dict(kind="kings", lo=str(LO), hi=str(HI), intervals=len(rows), ok=False,
+                              problems=problems[:5], note="OUT not written")))
+        sys.exit(1)
     with open(out, "w") as fh:
         for r in rows:
             fh.write(json.dumps(r) + "\n")

@@ -1,0 +1,62 @@
+# probe_mathur.py, floating point, na=nu=80 nphi=200 N=12 J=10 (k < 0.5 omitted: the edge substitution overflows there)
+poly 0.5       supT= 1.52104 | virial +24.34% | displacement class +26.84% | mu(Sigma)= 4.290 (n=1 only  4.176) | eigenvalue: period  1.94512, +27.88% above supT | parseval 1.0000 1.0000
+poly 0.7       supT= 1.87609 | virial +14.30% | displacement class +17.43% | mu(Sigma)= 2.464 (n=1 only  2.354) | eigenvalue: period  2.23708, +19.24% above supT | parseval 1.0000 1.0000
+poly 0.9       supT= 2.31355 | virial  +4.22% | displacement class  +8.10% | mu(Sigma)= 1.625 (n=1 only  1.513) | eigenvalue: period  2.56966, +11.07% above supT | parseval 1.0000 1.0000
+poly 0.97      supT= 2.49089 | virial  +0.70% | displacement class  +4.88% | mu(Sigma)= 1.441 (n=1 only  1.327) | eigenvalue: period  2.69989,  +8.39% above supT | parseval 1.0000 1.0000
+poly 1.0       supT= 2.57133 | virial  -0.81% | displacement class  +3.50% | mu(Sigma)= 1.373 (n=1 only  1.259) | eigenvalue: period  2.75859,  +7.28% above supT | parseval 1.0000 1.0000
+poly 1.05      supT= 2.71180 | virial  -3.32% | displacement class  +1.22% | mu(Sigma)= 1.274 (n=1 only  1.157) | eigenvalue: period  2.86099,  +5.50% above supT | parseval 1.0000 1.0000
+poly 1.1       supT= 2.86080 | virial  -5.82% | displacement class  -1.05% | mu(Sigma)= 1.188 (n=1 only  1.069) | eigenvalue: period  2.97008,  +3.82% above supT | parseval 1.0000 1.0000
+poly 1.15      supT= 3.01904 | virial  -8.32% | displacement class  -3.29% | mu(Sigma)= 1.113 (n=1 only  0.992) | eigenvalue: period  3.08752,  +2.27% above supT | parseval 1.0000 1.0000
+poly 1.2       supT= 3.18728 | virial -10.81% | displacement class  -5.52% | mu(Sigma)= 1.049 (n=1 only  0.925) | eigenvalue: period  3.21599,  +0.90% above supT | parseval 1.0000 1.0000
+poly 1.25      supT= 3.36637 | virial -13.29% | displacement class  -7.73% | mu(Sigma)= 0.992 (n=1 only  0.866) | no eigenvalue in gap | parseval 1.0000 1.0000
+poly 1.3       supT= 3.55724 | virial -15.77% | displacement class  -9.90% | mu(Sigma)= 0.943 (n=1 only  0.814) | no eigenvalue in gap | parseval 1.0000 1.0000
+poly 1.35      supT= 3.76094 | virial -18.23% | displacement class -12.06% | mu(Sigma)= 0.900 (n=1 only  0.767) | no eigenvalue in gap | parseval 1.0000 1.0000
+poly 1.4       supT= 3.97861 | virial -20.69% | displacement class -14.18% | mu(Sigma)= 0.862 (n=1 only  0.727) | no eigenvalue in gap | parseval 1.0000 1.0000
+poly 1.5       supT= 4.46119 | virial -25.56% | displacement class -18.31% | mu(Sigma)= 0.799 (n=1 only  0.658) | no eigenvalue in gap | parseval 1.0000 1.0000
+poly 1.75      supT= 6.02369 | virial -37.50% | displacement class -27.79% | mu(Sigma)= 0.695 (n=1 only  0.542) | no eigenvalue in gap | parseval 0.9999 1.0000
+poly 2.0       supT= 8.35680 | virial -48.98% | displacement class -35.39% | mu(Sigma)= 0.624 (n=1 only  0.472) | no eigenvalue in gap | parseval 0.9997 0.9998
+poly 2.5       supT=18.49249 | virial -70.20% | displacement class -43.36% | mu(Sigma)= 0.444 (n=1 only  0.342) | no eigenvalue in gap | parseval 0.9960 0.9977
+poly 3.0       supT=64.18584 | virial -88.37% | displacement class -47.59% | mu(Sigma)= 0.151 (n=1 only  0.124) | no eigenvalue in gap | parseval 0.9722 0.9805
+king 0.25      supT=14.50573 | virial  -2.60% | displacement class  +1.98% | mu(Sigma)= 1.325 (n=1 only  1.210) | eigenvalue: period 15.40141,  +6.17% above supT | parseval 1.0000 1.0000
+king 0.5       supT= 6.08823 | virial  -4.47% | displacement class  +0.41% | mu(Sigma)= 1.277 (n=1 only  1.162) | eigenvalue: period  6.39769,  +5.08% above supT | parseval 1.0000 1.0000
+king 0.75      supT= 3.66527 | virial  -6.43% | displacement class  -1.21% | mu(Sigma)= 1.230 (n=1 only  1.114) | eigenvalue: period  3.81272,  +4.02% above supT | parseval 1.0000 1.0000
+king 1.0       supT= 2.55984 | virial  -8.47% | displacement class  -2.86% | mu(Sigma)= 1.184 (n=1 only  1.068) | eigenvalue: period  2.63698,  +3.01% above supT | parseval 1.0000 1.0000
+king 1.25      supT= 1.94078 | virial -10.60% | displacement class  -4.56% | mu(Sigma)= 1.138 (n=1 only  1.022) | eigenvalue: period  1.98111,  +2.08% above supT | parseval 1.0000 1.0000
+king 1.5       supT= 1.55094 | virial -12.81% | displacement class  -6.27% | mu(Sigma)= 1.094 (n=1 only  0.977) | eigenvalue: period  1.57026,  +1.25% above supT | parseval 1.0000 1.0000
+king 1.75      supT= 1.28614 | virial -15.10% | displacement class  -8.01% | mu(Sigma)= 1.050 (n=1 only  0.933) | eigenvalue: period  1.29323,  +0.55% above supT | parseval 1.0000 1.0000
+king 2.0       supT= 1.09659 | virial -17.48% | displacement class  -9.74% | mu(Sigma)= 1.008 (n=1 only  0.890) | eigenvalue: period  1.09721,  +0.06% above supT | parseval 0.9999 1.0000
+king 2.5       supT= 0.84803 | virial -22.45% | displacement class -13.17% | mu(Sigma)= 0.928 (n=1 only  0.808) | no eigenvalue in gap | parseval 0.9998 0.9999
+king 3.0       supT= 0.69779 | virial -27.69% | displacement class -16.40% | mu(Sigma)= 0.852 (n=1 only  0.731) | no eigenvalue in gap | parseval 0.9995 0.9996
+king 4.0       supT= 0.54333 | virial -38.72% | displacement class -21.68% | mu(Sigma)= 0.714 (n=1 only  0.592) | no eigenvalue in gap | parseval 0.9966 0.9978
+king 5.0       supT= 0.49718 | virial -49.85% | displacement class -24.74% | mu(Sigma)= 0.579 (n=1 only  0.469) | no eigenvalue in gap | parseval 0.9848 0.9901
+# sensitivity (N=6, J=6): d = relative slack in the period bound; J = number of radial basis functions
+poly 1.0 | d=1e-06: all-n 1.371 n<=3 1.365 n<=2 1.346 n=1 1.258 | d=0.002: all-n 1.330 n<=3 1.324 n<=2 1.306 n=1 1.216 | d=0.005: all-n 1.292 n<=3 1.285 n<=2 1.266 n=1 1.176 | d=0.01: all-n 1.244 n<=3 1.238 n<=2 1.218 n=1 1.127 | d=0.02: all-n 1.177 n<=3 1.170 n<=2 1.150 n=1 1.056
+    J=1: mu(n<=3, d=0.005) = 0.296  coeffs [1.]
+    J=2: mu(n<=3, d=0.005) = 0.912  coeffs [ 1.    -1.402]
+    J=3: mu(n<=3, d=0.005) = 1.184  coeffs [ 1.    -1.803  0.973]
+    J=4: mu(n<=3, d=0.005) = 1.260  coeffs [ 1.    -1.958  1.426 -0.559]
+poly 1.1 | d=1e-06: all-n 1.184 n<=3 1.177 n<=2 1.157 n=1 1.068 | d=0.002: all-n 1.160 n<=3 1.153 n<=2 1.133 n=1 1.043 | d=0.005: all-n 1.135 n<=3 1.128 n<=2 1.107 n=1 1.017 | d=0.01: all-n 1.103 n<=3 1.096 n<=2 1.075 n=1 0.983 | d=0.02: all-n 1.056 n<=3 1.048 n<=2 1.027 n=1 0.933
+    J=1: mu(n<=3, d=0.005) = 0.228  coeffs [1.]
+    J=2: mu(n<=3, d=0.005) = 0.745  coeffs [ 1.    -1.426]
+    J=3: mu(n<=3, d=0.005) = 1.008  coeffs [ 1.    -1.846  1.04 ]
+    J=4: mu(n<=3, d=0.005) = 1.094  coeffs [ 1.    -2.016  1.545 -0.635]
+poly 1.15 | d=1e-06: all-n 1.109 n<=3 1.101 n<=2 1.081 n=1 0.991 | d=0.002: all-n 1.090 n<=3 1.083 n<=2 1.062 n=1 0.971 | d=0.005: all-n 1.070 n<=3 1.062 n<=2 1.041 n=1 0.950 | d=0.01: all-n 1.044 n<=3 1.036 n<=2 1.014 n=1 0.922 | d=0.02: all-n 1.004 n<=3 0.996 n<=2 0.974 n=1 0.880
+    J=1: mu(n<=3, d=0.005) = 0.201  coeffs [1.]
+    J=2: mu(n<=3, d=0.005) = 0.673  coeffs [ 1.    -1.437]
+    J=3: mu(n<=3, d=0.005) = 0.932  coeffs [ 1.    -1.867  1.072]
+    J=4: mu(n<=3, d=0.005) = 1.024  coeffs [ 1.    -2.045  1.604 -0.674]
+king 0.5 | d=1e-06: all-n 1.273 n<=3 1.267 n<=2 1.248 n=1 1.161 | d=0.002: all-n 1.238 n<=3 1.232 n<=2 1.212 n=1 1.124 | d=0.005: all-n 1.205 n<=3 1.198 n<=2 1.178 n=1 1.089 | d=0.01: all-n 1.163 n<=3 1.156 n<=2 1.136 n=1 1.046 | d=0.02: all-n 1.104 n<=3 1.097 n<=2 1.076 n=1 0.984
+    J=1: mu(n<=3, d=0.005) = 0.264  coeffs [1.]
+    J=2: mu(n<=3, d=0.005) = 0.825  coeffs [ 1.    -1.408]
+    J=3: mu(n<=3, d=0.005) = 1.086  coeffs [ 1.    -1.817  0.997]
+    J=4: mu(n<=3, d=0.005) = 1.167  coeffs [ 1.    -1.981  1.477 -0.596]
+king 1.0 | d=1e-06: all-n 1.178 n<=3 1.171 n<=2 1.151 n=1 1.066 | d=0.002: all-n 1.148 n<=3 1.140 n<=2 1.120 n=1 1.034 | d=0.005: all-n 1.119 n<=3 1.111 n<=2 1.091 n=1 1.003 | d=0.01: all-n 1.083 n<=3 1.075 n<=2 1.054 n=1 0.966 | d=0.02: all-n 1.032 n<=3 1.024 n<=2 1.002 n=1 0.911
+    J=1: mu(n<=3, d=0.005) = 0.234  coeffs [1.]
+    J=2: mu(n<=3, d=0.005) = 0.741  coeffs [ 1.    -1.414]
+    J=3: mu(n<=3, d=0.005) = 0.989  coeffs [ 1.    -1.831  1.02 ]
+    J=4: mu(n<=3, d=0.005) = 1.073  coeffs [ 1.    -2.004  1.529 -0.634]
+king 1.5 | d=1e-06: all-n 1.085 n<=3 1.077 n<=2 1.057 n=1 0.974 | d=0.002: all-n 1.059 n<=3 1.051 n<=2 1.031 n=1 0.946 | d=0.005: all-n 1.034 n<=3 1.026 n<=2 1.005 n=1 0.920 | d=0.01: all-n 1.004 n<=3 0.995 n<=2 0.974 n=1 0.887 | d=0.02: all-n 0.960 n<=3 0.951 n<=2 0.929 n=1 0.840
+    J=1: mu(n<=3, d=0.005) = 0.206  coeffs [1.]
+    J=2: mu(n<=3, d=0.005) = 0.660  coeffs [ 1.    -1.419]
+    J=3: mu(n<=3, d=0.005) = 0.894  coeffs [ 1.    -1.845  1.043]
+    J=4: mu(n<=3, d=0.005) = 0.981  coeffs [ 1.    -2.027  1.58  -0.672]

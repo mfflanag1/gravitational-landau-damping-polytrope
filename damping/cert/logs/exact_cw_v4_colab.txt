@@ -1,0 +1,32 @@
+== exact CW k3_2_L1024_nr512
+D outward: True
+float lambda_max(DUD) = 0.850896078569264
+exact CW bound        = 0.850896078569265
+float lambda_max part a = 0.626824
+float lambda_max part b = 0.286892
+float lambda_max part c = 0.017394
+float lambda_max part t = 0.000127
+== exact CW k7_4_L1024_nr256
+D outward: True
+float lambda_max(DUD) = 0.763003664268344
+exact CW bound        = 0.763003664268344
+float lambda_max part a = 0.644001
+float lambda_max part b = 0.167748
+float lambda_max part c = 0.012708
+float lambda_max part t = 0.000133
+== exact CW k2_L1024_nr256
+D outward: True
+float lambda_max(DUD) = 0.714761374824926
+exact CW bound        = 0.714761374824926
+float lambda_max part a = 0.652407
+float lambda_max part b = 0.096092
+float lambda_max part c = 0.008645
+float lambda_max part t = 0.000137
+== exact CW k7_4_L512_nr256
+D outward: True
+float lambda_max(DUD) = 0.785900586278501
+exact CW bound        = 0.785900586278500
+float lambda_max part a = 0.663257
+float lambda_max part b = 0.173498
+float lambda_max part c = 0.013126
+float lambda_max part t = 0.000135

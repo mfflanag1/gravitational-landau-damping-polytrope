@@ -1,0 +1,20 @@
+cli: wsub 0                                    rc=2 ok
+cli: N 1                                       rc=2 ok
+cli: nphi 0                                    rc=2 ok
+cli: MT 0                                      rc=2 ok
+cli: refine_depth -1                           rc=2 ok
+cli: nr 0                                      rc=2 ok
+cli: nlat not a multiple of nr                 rc=2 ok
+cli: colstep 0                                 rc=2 ok
+cli: gap_tol nan                               rc=2 ok
+cli: cols out of range                         rc=2 ok
+cli: k not implemented                         rc=2 ok
+make k = 2 part (16 x 16, nr 8)                rc=0 ok
+combine k = 2 parts under --k 2                rc=0 ok
+   record: k=2 bound=16.006013 arbprep_fingerprint=16d0ed05667da787
+REJECT k = 2 parts under --k 7/4               rc=1 ok
+REJECT k = 2 parts under --nphi 256            rc=1 ok
+REJECT tampered source sha256                  rc=1 ok
+REJECT tampered Arb fingerprint                rc=1 ok
+ALL PASS
+exit 0
