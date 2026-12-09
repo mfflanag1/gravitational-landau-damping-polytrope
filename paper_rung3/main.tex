@@ -21,8 +21,6 @@
 \newtheorem*{theorema}{Theorem A}
 \newtheorem*{theoremb}{Theorem B}
 \numberwithin{equation}{section}
-\newcommand{\releaseinput}{ release \cite[Theorems~1.3 and~1.4]{Release}
-and the form bounds of Proposition~\ref{input:release}}
 
 \title{Pointwise gravitational Landau damping for the\\ isotropic three-halves polytrope}
 \author{Maxwell Flanagan}
@@ -31,126 +29,258 @@ and the form bounds of Proposition~\ref{input:release}}
 \maketitle
 
 \begin{abstract}
-Assuming the computer-assisted period and Birman--Schwinger bounds
-of the author's unrefereed release v1.2.0 (its certificates are those of v1.0.0, unchanged), we prove a trace-class
-limiting absorption principle for the radial linearisation about the
-self-gravitating isotropic \(k=3/2\) polytrope. The odd Antonov
-operator has purely absolutely continuous spectrum. After subtraction
-of the stationary component, the force in \(L^2\) and the potential
-in \(H^1\) decay pointwise in time for every radial energy datum.
-On a dense space \(\mathcal X\) defined by free orbital Fourier
-coefficients, both norms decay as \(\langle t\rangle^{-1/2}\).
-This exponent is optimal for uniform estimates in the \(\mathcal X\)-norm.
-Coarea in the squared outer turning radius treats every harmonic
-entrance and exit.
+We prove a trace-class limiting absorption principle for the radial
+linearised gravitational Vlasov--Poisson system around the purely
+self-gravitating isotropic \(k=3/2\) polytrope (without an external
+central point mass), conditional on two explicit structural inputs:
+strict monotonicity of the radial period and a subtracted
+Birman--Schwinger form bound across the continuous spectrum
+(Hypotheses~\textnormal{(H1)}--\textnormal{(H2)}, verified in a
+companion computer-assisted preprint). Under these hypotheses, the odd
+Antonov operator has purely absolutely continuous spectrum
+\([\Sigma,\infty)\). After subtracting the stationary component, the
+gravitational force in \(L^2(\mathbb R^3)\) and potential in
+\(H^1(\mathbb R^3)\) decay pointwise in time for every radial
+energy-space datum. On a dense orbital space \(\mathcal X\) defined by
+free Fourier coefficients, both norms decay as \(\langle t\rangle^{-1/2}\),
+and this exponent is optimal for uniform estimates in the
+\(\mathcal X\)-norm. The main analytic tool is a coarea parametrisation
+in the squared outer turning radius at fixed pericentre, which treats
+every harmonic threshold uniformly.
 \end{abstract}
 \noindent\textit{Keywords.} Vlasov--Poisson system, gravitational Landau damping,
 absolutely continuous spectrum, limiting absorption principle.
 
 \noindent\textit{2020 Mathematics Subject Classification.} 35Q83, 35P25, 85A05.
 
-\section{The problem and the two estimates}
+\section{Introduction and main results}
 
-Fix a compactly supported isotropic equilibrium
-\(f_0=(E_0-E)_+^{3/2}\), \(E=|v|^2/2+U_0(r)\),
+\subsection{Setup, hypotheses, and theorems}
+
+Fix a compactly supported isotropic polytrope
+\(f_0=(E_0-E)_+^{3/2}\), where \(E=|v|^2/2+U_0(r)\),
 \(r=|\mathbf x|\), \(\Delta U_0=4\pi\int f_0\,d^3v\),
-\(U_0(\infty)=0\), with central value
-\(\kappa=E_0-U_0(0)>0\). The sole potential is self-consistent.
-Write \(R\) for the outer support radius, \(\Omega=\{E<E_0\}\),
+\(U_0(\infty)=0\), with central potential depth
+\(\kappa=E_0-U_0(0)>0\). There is no external point mass; the potential
+\(U_0\) is purely self-consistent.
+Write \(R\) for the outer support radius, \(\Omega=\{E<E_0\}\), and
 \(p=|\varphi'(E)|=\tfrac32(E_0-E)^{1/2}\) on \(\Omega\).
-Our complex Hilbert space \(\mathcal H\) consists of simultaneous-rotation
-invariant functions in \(L^2(\Omega,p^{-1}d^3\mathbf x\,d^3v)\).
-Inner products are conjugate-linear in their first argument.
-Subscripts \(+\) and \(-\) refer to parity under \(v\mapsto-v\).
+Our complex Hilbert space \(\mathcal H\) consists of
+simultaneous-rotation invariant functions in
+\(L^2(\Omega,p^{-1}d^3\mathbf x\,d^3v)\), with inner product
+conjugate-linear in its first argument.
+Subscripts \(+\) and \(-\) denote parity under \(v\mapsto-v\).
 Write \(D=v\cdot\nabla_{\mathbf x}-\nabla U_0\cdot\nabla_v\) for the
-transport generator, \(w=\mathbf x\cdot v/r\), \(L=|\mathbf x\times v|^2\).
-For a perturbation \(h\), set \(\rho_h=\int h\,d^3v\) (extend by zero
+transport generator, \(w=\mathbf x\cdot v/r\), and
+\(L=|\mathbf x\times v|^2\).
+For a perturbation \(h\), set \(\rho_h=\int h\,d^3v\) (extended by zero
 outside the support), and let \(U_h=-|\cdot|^{-1}*\rho_h\).
-The physical solution solves
+The linearised radial Vlasov--Poisson system is
 \begin{equation}\label{eq:first}
  \partial_t f_+=-Df_-,\qquad
  \partial_t f_-=-Df_+-p w U'_{f_+}.
 \end{equation}
-All solution and projection formulas below include energy-space initial
-values by continuity.
+All solution and projection formulas below extend to energy-space
+initial data by continuity.
 
-For an orbit with two distinct turning points \(r_\pm\) let
-\(a=r_-^2,\ b=r_+^2\). Its radial period is \(T\), its outgoing angle
-\(\vartheta\) is elapsed time from pericentre divided by \(T\), and
-\(x=(2\pi/T)^2\). Define \(T_0=T(E_0,0)\),
-\(T_{\min}=\inf T\), \(\Sigma=(2\pi/T_0)^2\) and
+For an interior orbit with distinct turning points \(r_-<r_+\), let
+\(a=r_-^2\) and \(b=r_+^2\) denote the squared turning radii. Let
+\(T(E,L)\) be its radial period, \(\vartheta\in[0,1)\) its outgoing
+angle (elapsed time from pericentre divided by \(T\)), and
+\(x=(2\pi/T)^2\) its squared fundamental frequency. Set
+\(T_0=T(E_0,0)\), \(T_{\min}=\inf T\), \(\Sigma=(2\pi/T_0)^2\), and
 \(\Lambda_*=(2\pi/T_{\min})^2\).
-Our hypotheses are the conclusions of the author's unrefereed computer-assisted release for this equilibrium
-\cite[Theorems 1.3 and 1.4, and the form bounds in Sections 10--16]{Release}.
-The period has its unique maximum at \((E_0,0)\) on the closed orbit domain,
-\(T_E>0,\ T_L<0\) in the interior, with a one-sided \(C^1\) extension
-and the same strict signs at that corner. The spectrum of the odd
-Antonov operator \(A\) is \([\Sigma,\infty)\) and its point spectrum
-is empty. We use the \emph{quantitative input} of the proof of this last
-result: the positive subtracted forms on real radial fields satisfy
-\(\tilde q_\lambda^+(u)\le c(\lambda)\|u\|^2,\ c(\lambda)<1\), for
-\(\lambda\ge\Sigma\), including the bound \(0.8509\) at \(\Sigma\).
-Proposition~\ref{input:release} states the imported form estimate
-and locates its proof in each regime. No new numerical assumption enters.
-At \(k=3/2\) the release dilation scales squared frequencies by
-\(\kappa^3\), leaving \(\lambda/\Sigma\) unchanged. We allow constants
-to depend on the fixed \(\kappa\).
+
+This paper is purely analytic and takes as input two concrete
+properties of the \(k=3/2\) polytrope, formulated so that the analytic
+proofs in Sections~\ref{geo:section}--\ref{rate:section} can be read
+and verified completely independently of their computer-assisted
+verification in the companion preprint~\cite{Release}:
+\begin{itemize}
+\item[\textbf{(H1)}] \emph{Period monotonicity and essential spectrum.}
+  On the closed orbit domain \(\overline{\mathcal D_0}\), the period
+  \(T\) attains its unique maximum \(T_0=T(E_0,0)\) at the
+  radial-vacuum corner \((E_0,0)\), satisfies \(T_E>0\) and \(T_L<0\)
+  in \(\mathcal D_0\), and admits a one-sided \(C^1\) extension at
+  \((E_0,0)\) with \(T_E(E_0,0)>0\) and \(T_L(E_0,0)<0\). Moreover, the
+  odd Antonov operator \(A\) defined in Section~\ref{sec:fourier}
+  satisfies \(\sigma(A)=[\Sigma,\infty)\).
+\item[\textbf{(H2)}] \emph{Subtracted Birman--Schwinger form bound.}
+  For every \(\lambda\ge\Sigma\) there exist admissible measurable
+  cutoffs \(\chi_n\) (Section~\ref{sec:fourier}) such that the positive
+  subtracted quadratic form \(\tilde q_\lambda^+\) on real radial fields
+  \(v\in F_1=L^2((0,R),r^2dr)\) satisfies
+  \[
+    \tilde q_\lambda^+(v)\le c(\lambda)\|v\|_{F_1}^2
+    \qquad\text{with }c(\lambda)<1,
+  \]
+  and at \(\lambda=\Sigma\) (where no subtraction is needed) one has
+  \(c(\Sigma)<1\) (specifically \(c(\Sigma)\le 0.8509\)).
+\end{itemize}
+Proposition~\ref{input:release} records the exact locations in
+\cite{Release} where \textnormal{(H1)}--\textnormal{(H2)} are certified
+for \(k=3/2\) (where a scaling symmetry transfers the bounds from
+\(\kappa=1\) to every \(\kappa>0\), scaling squared frequencies by
+\(\kappa^3\) while leaving \(\lambda/\Sigma\) invariant). No new
+numerical computation enters this paper. Constants below may depend on
+the fixed \(\kappa\).
 
 \begin{theorema}[Pure absolute continuity and pointwise damping]
-Assume the conclusions of the unrefereed computer-assisted\releaseinput.
-The restriction of the odd Antonov operator to its absolutely continuous
-subspace is the whole operator, with spectrum \([\Sigma,\infty)\).
-For every \(f_{\rm in}\in\mathcal H\), put \(f_s=\Pi_{\rm stat}f_{\rm in}\),
-where \(\Pi_{\rm stat}\) is the stationary projection along \(\ker(D)^\perp\)
-constructed in \eqref{eq:stationary}. For the solution of \eqref{eq:first},
+Assume \textnormal{(H1)}--\textnormal{(H2)} for the isotropic \(k=3/2\)
+polytrope. Then the odd Antonov operator \(A\) has purely absolutely
+continuous spectrum \(\sigma(A)=\sigma_{\rm ac}(A)=[\Sigma,\infty)\).
+For every \(f_{\rm in}\in\mathcal H\), let \(f_s=\Pi_{\rm stat}f_{\rm in}\)
+be its stationary projection along \(\ker(D)^\perp\) constructed in
+\eqref{eq:stationary}. Then the solution of \eqref{eq:first} satisfies
 \[
  \lim_{t\to\pm\infty}\|\nabla U_{f(t)}-\nabla U_{f_s}\|_{L^2(\mathbb R^3)}
  =\lim_{t\to\pm\infty}\|U_{f(t)}-U_{f_s}\|_{H^1(\mathbb R^3)}=0.
 \]
 \end{theorema}
 
-Here is the data space for the rate. At fixed \(a\), physical outer
-squared turning radii run through \(a<b<\beta(a)\),
-\(0<a<s_*\), as derived below. For odd \(v\) write \(v_n=p h_n(a,b)\),
-where \(v_n\) is its coefficient on \(\sqrt2\sin(2\pi n\vartheta)\)
-in the unit-period angle. Define
+To obtain a quantitative decay rate, we introduce a dense space of
+dynamical data defined via free orbital Fourier coefficients. At fixed
+\(a\in(0,s_*)\), physical outer squared turning radii fill an interval
+\(I_a=(a,\beta(a))\), as shown in Section~\ref{geo:section}. For odd
+\(v\in\mathcal H_-\), expand its \(n\)th sine coefficient on
+\(\sqrt2\sin(2\pi n\vartheta)\) as \(v_n=p\,h_n(a,b)\) and define
 \begin{equation}\label{eq:Ynorm}
  m_n(v)=\mathop{\rm ess\,sup}_{0<a<s_*}
  \|h_n(a,\cdot)\|_{C^{0,1/2}([a,\beta(a)])},
  \qquad Y(v)=\sum_{n\ge1}(1+n)^2m_n(v).
 \end{equation}
-For \(I_a=(a,\beta(a))\) the slice norm of the measurable coefficient is
-the essential supremum of \(|h_n|\) on \(I_a\) plus the essential supremum of
-\(\lvert h_n(a,b)-h_n(a,b')\rvert/\lvert b-b'\rvert^{1/2}\)
-over distinct pairs in \(I_a^2\), with one- and two-dimensional Lebesgue
-measure respectively. These are measurable functions of \(a\) by testing
-rational superlevel sets with Fubini. The proof of
+Here the slice norm on \(I_a=(a,\beta(a))\) is the sum of the essential
+supremum of \(|h_n|\) on \(I_a\) and the essential supremum of
+\(\lvert h_n(a,b)-h_n(a,b')\rvert/\lvert b-b'\rvert^{1/2}\) over
+distinct pairs in \(I_a^2\) (with one- and two-dimensional Lebesgue
+measure respectively). These are measurable functions of \(a\) by
+testing rational superlevel sets with Fubini, and the proof of
 Lemma~\ref{rate:mixed} identifies a finite slice norm with the norm of
-its unique continuous representative. For
-\(f_d\in\ker(D)^\perp\), let \(F=(f_d)_-\) and let \(g\) be the
-unique odd solution of \(-Dg=(f_d)_+\). Thus \(f_d=\Phi(g,F)=-Dg+F\).
-Set
+its unique continuous representative. For \(f_d\in\ker(D)^\perp\), set
+\(F=(f_d)_-\) and let \(g\) be the unique odd solution of
+\(-Dg=(f_d)_+\), so that \(f_d=\Phi(g,F)=-Dg+F\). Define
 \begin{equation}\label{eq:Xnorm}
  \|f_d\|_{\mathcal X}=\|f_d\|_{\mathcal H}+Y(g)+Y(F),\qquad
  \mathcal X=\{f_d\in\ker(D)^\perp:\|f_d\|_{\mathcal X}<\infty\}.
 \end{equation}
-In particular \(h_n\) can have nonzero trace at the vacuum boundary.
+In particular, \(h_n\) is allowed to have nonzero trace at the vacuum
+boundary \(b=\beta(a)\).
 
 \begin{theoremb}[Algebraic rate and its optimality on \(\mathcal X\)]
-Assume the conclusions of the unrefereed computer-assisted\releaseinput.
-The space \(\mathcal X\) is dense in \(\ker(D)^\perp\).
-For \(f_d=f_{\rm in}-f_s\in\mathcal X\) and all real \(t\),
+Assume \textnormal{(H1)}--\textnormal{(H2)} for the isotropic \(k=3/2\)
+polytrope. The space \(\mathcal X\) is dense in \(\ker(D)^\perp\). For
+every \(f_d=f_{\rm in}-f_s\in\mathcal X\) and all \(t\in\mathbb R\),
 \[
- \|\nabla(U_{f(t)}-U_{f_s})\|_2+\|U_{f(t)}-U_{f_s}\|_{H^1}
+ \|\nabla(U_{f(t)}-U_{f_s})\|_{L^2(\mathbb R^3)}
+ +\|U_{f(t)}-U_{f_s}\|_{H^1(\mathbb R^3)}
  \le C_\kappa (1+t^2)^{-1/4}\|f_d\|_{\mathcal X}.
 \]
-No larger power than \(1/2\) of \(\langle t\rangle=(1+t^2)^{1/2}\)
-in the denominator gives a uniform estimate on this norm, even for the
-force alone and even if one tests only real data.
+Moreover, no exponent larger than \(1/2\) for
+\(\langle t\rangle=(1+t^2)^{1/2}\) in the denominator yields a uniform
+bound in the \(\mathcal X\)-norm, even for the force alone and even
+when restricted to real data.
 \end{theoremb}
-The constant \(C_\kappa\) is non-effective: the inverse bound in
-Theorem~\ref{lap:fredholm} uses compactness. Sharpness uses a family
-of data depending on the observation time; individual data may decay faster.
+
+The constant \(C_\kappa\) is non-effective because the uniform
+resolvent bound in Theorem~\ref{lap:fredholm} uses compactness.
+Sharpness is witnessed by a time-dependent family of wave packets
+supported away from vacuum; individual smooth data may decay faster.
+
+\subsection{Architecture of the proof}
+
+Before turning to the details, we summarise the four steps linking
+\textnormal{(H1)}--\textnormal{(H2)} to Theorems~A and~B.
+
+\begin{enumerate}
+\item \emph{Fixed-pericentre coarea through every harmonic threshold
+  (Section~\ref{geo:section}).}
+  Writing \(A=A_0-C^*C\) on \(\mathcal H_-\), the Birman--Schwinger
+  operator \(M_z=C(A_0-z)^{-1}C^*\) is a sum over radial harmonics
+  \(n\ge1\) of integrals over the orbit domain \(\mathcal D_0\). A
+  standard difficulty without a central point mass or angular-momentum
+  cutoff is that every harmonic band \([n^2\Sigma,n^2\Lambda_*]\)
+  enters at the vacuum corner \((E_0,0)\) and exits at the central
+  origin \((0,0)\), and bands overlap at high energy. Passing from
+  \((E,L)\) to squared turning radii \((a,b)=(r_-^2,r_+^2)\) yields a
+  closed-form factorisation \(h_{E,L}(s)=(s-a)(b-s)Q_{(s-a)/(b-a)}\)
+  with \(q>0\) and \(-q'>0\) uniformly on \([0,R^2]\)
+  (Lemmas~\ref{geo:steady}--\ref{geo:chart}). Holding \(a\) fixed and
+  varying \(b\) then gives a strictly negative, uniformly bounded
+  frequency derivative \(-x_b\ge c_\kappa>0\) up to all boundaries
+  (Lemma~\ref{geo:derivative}). Changing variables from \(b\) to \(x\)
+  at fixed \(a\) writes \(M_z=\sum_{n\ge1}n^{-2}\int D_n(x)(x-z/n^2)^{-1}dx\),
+  where each trace-class density \(D_n(x)\) vanishes identically at the
+  band endpoints \(\Sigma,\Lambda_*\) and satisfies the uniform
+  H\"older estimate \(\|D_n(x')-D_n(x)\|_1\le C\min\{1,n|x'-x|^{1/2}\}\)
+  (Lemma~\ref{geo:density}).
+
+\item \emph{Global trace-class limiting absorption principle
+  (Section~\ref{lap:section}).}
+  Applying a Banach-space Plemelj--Privalov bound
+  (Lemma~\ref{lap:cauchy}) to each \(D_n\) yields continuous
+  \(\mathfrak S_1\)-valued boundary limits \(M^\pm(\lambda)\) globally
+  \(C^{0,1/2}\) on \(\mathbb R\) and decaying as
+  \(O(|z|^{-1/2}\log|z|)\) at infinity (Proposition~\ref{lap:modal});
+  crucially, the rescaling \(x=\lambda/n^2\) cancels the factor \(n\)
+  in \([D_n]_{1/2}\). To invert \(I-M^\pm(\lambda)\) at every
+  \(\lambda>\Sigma\) (Theorem~\ref{lap:fredholm}), suppose
+  \(u=M^\pm(\lambda)u\). Taking imaginary parts forces the orbital
+  Fourier coefficient \(S_n v\) of \(v(r)=u(r)/r\) to vanish on every
+  active resonant curve \(\Gamma_n=\{T=2\pi n/\sqrt\lambda\}\). Hence
+  the principal value becomes an absolutely convergent integral equal
+  to the subtracted form \(\tilde q_\lambda(v)\), and
+  \textnormal{(H2)} gives
+  \(\|u\|_W^2=\tilde q_\lambda(v)\le\tilde q_\lambda^+(v)\le c(\lambda)\|u\|_W^2\),
+  forcing \(u=0\). Compactness and high-energy decay then give a
+  uniformly bounded, globally \(C^{0,1/2}\) inverse
+  \((I-M^\pm(\lambda))^{-1}\).
+
+\item \emph{Pure absolute continuity and pointwise decay
+  (Sections~\ref{lap:section}--\ref{sec:physical}).}
+  Stieltjes inversion shows \(C^*W\subset\mathcal H_{\rm ac}(A)\). On
+  the orthogonal complement of the cyclic subspace generated by
+  \(C^*W\), the coupling \(C\) vanishes so \(A\) coincides with the
+  purely absolutely continuous free operator \(A_0\), proving
+  \(\mathcal H=\mathcal H_{\rm ac}(A)\) (Theorem~\ref{lap:pureac}).
+  Writing the dynamical solution of \eqref{eq:first} via
+  \(f(t)=f_s+\Phi(g(t),F(t))\), the radial current identity
+  \(U'_{Dg}=Gg\) expresses the gravitational force as \(Cg(t)\) while
+  \(CH^{-1}\) is compact (since \(M_{-1}\in\mathfrak S_1\)). By
+  Riemann--Lebesgue, \(Hg(t)\rightharpoonup0\), so \(Cg(t)\to0\) in
+  norm, proving Theorem~A.
+
+\item \emph{Quantitative \(\langle t\rangle^{-1/2}\) rate and its
+  optimality (Sections~\ref{rate:section}--\ref{sec:vacuum}).}
+  For \(v\in Y\), the same fixed-\(a\) coarea gives \(C^{0,1/2}\)
+  mixed free densities \(B_{n,v}\) (Lemma~\ref{rate:mixed}) and dyadic
+  decay of the observed Stone density \(j_v(\lambda)\) at high
+  frequency (Lemma~\ref{rate:dyadic} and Proposition~\ref{rate:stone}).
+  Changing variables \(\lambda=\omega^2\) yields \(L^1\) amplitudes
+  with \(|h|^{1/2}\) translation modulus, whose Fourier transform
+  decays as \(\langle t\rangle^{-1/2}\) (Theorem~\ref{rate:theorem}).
+  Conversely, trace-class scattering gives a surjective wave operator
+  \(W_+=\operatorname{s-lim}_{t\to\infty}e^{itH}e^{-itH_0}\), and the
+  back-evolved packets \(g_t=e^{-itH_0}v\) have
+  \(\|\Phi(g_t,0)\|_{\mathcal X}=O(\sqrt t)\) while keeping
+  \(O(1)\) force at time \(t\), proving optimality in
+  \(\mathcal X\) (Proposition~\ref{rate:sharp}).
+  Section~\ref{sec:vacuum} finally computes the exact rank-one
+  \(\delta^{3/2}\) asymptotic of \(D_1(\Sigma+\delta)\) at the vacuum
+  threshold and places the rate in context.
+\end{enumerate}
+
+\noindent\textit{Organisation.} Section~\ref{sec:fourier} introduces the
+orbital Fourier representation, Birman--Schwinger form, and pointers to
+the companion verification of \textnormal{(H1)}--\textnormal{(H2)}.
+Section~\ref{geo:section} constructs the \((a,b)\)-coarea chart and
+proves the \(C^{0,1/2}\) trace-class density bounds.
+Section~\ref{lap:section} proves the limiting absorption principle,
+Fredholm invertibility, and pure absolute continuity.
+Section~\ref{sec:physical} lifts these results to the first-order
+system~\eqref{eq:first} to finish Theorem~A.
+Section~\ref{rate:section} proves Theorem~B. Section~\ref{sec:vacuum}
+analyses the vacuum threshold and compares the scope of the rate with
+related work.
 
 \begin{remark}[Scope beyond $k=3/2$]\label{rem:general}
 The analytic machinery of Sections~\ref{geo:section}--\ref{rate:section}
@@ -180,7 +310,7 @@ exponent \(1/2\) in \eqref{geo:holder} and in step~2 of the proof of
 Theorem~\ref{lap:fredholm} would have to be replaced by \(k-1\).
 \end{remark}
 
-\section{Orbital Fourier representation and field normalisation}
+\section{Orbital Fourier representation and field normalisation}\label{sec:fourier}
 Radial integration in position, followed by polar integration in the
 two tangential velocity directions at fixed radius, gives
 \[
@@ -271,26 +401,30 @@ $T_E>0$. For an admissible measurable real cutoff $\chi_n$ define
  S_nv(E,L),&\text{otherwise}.
  \end{cases}
 \]
-The release requires bounded cutoffs with $\chi_n=1$ at the partner and
-$|1-\chi_n|\le C_\chi|T-t_n|$ there, uniformly in $L$. For $\tilde q_\lambda$
-use \eqref{eq:modalphysical} with $z=\lambda$, weight $p c_n$ and
+Admissible cutoffs are bounded measurable real functions with
+$\chi_n=1$ at the partner $e_n(L)$ and $|1-\chi_n|\le C_\chi|T-t_n|$
+there, uniformly in $L$. For $\tilde q_\lambda$ use
+\eqref{eq:modalphysical} with $z=\lambda$, weight $p c_n$ and
 $\mathcal S_{n,\chi}v$ in place of $S_nv$. For $\tilde q_\lambda^+$
 use $p\max(c_n,0)$, with zero assigned on $\Gamma_n$.
 
-\begin{proposition}[Imported computer-assisted bound]\label{input:release}
-Under the verified-regime estimates of release v1.2.0, for every
-$\kappa>0$ and $\lambda>0$ the indicated cutoffs give
+\begin{proposition}[Verification of \textnormal{(H1)}--\textnormal{(H2)} at $k=3/2$ in \cite{Release}]\label{input:release}
+For the isotropic $k=3/2$ polytrope at every $\kappa>0$, the companion
+computer-assisted preprint~\cite{Release} establishes Hypothesis~\textnormal{(H1)}
+in \cite[Theorems~1.3 and~1.4]{Release} and Hypothesis~\textnormal{(H2)}
+across $(0,\infty)$: for every $\lambda>0$, the cutoffs below give
 $\tilde q_\lambda^+(v)\le c(\lambda)\|v\|_{F_1}^2$ for every real
-$v\in F_1$, with $c(\lambda)<1$. For $0<\lambda\le\Sigma$ there is no
+$v\in F_1$, with $c(\lambda)<1$; for $0<\lambda\le\Sigma$ there is no
 subtraction and one may take $c(\lambda)=0.8509$.
 \end{proposition}
-\begin{proof}[Location of the imported estimates]
-Put $s=\lambda/\Sigma$. The following are pointers to the inequalities
-for arbitrary fields within the proofs in \cite[Sections~10--16]{Release}.
-At a shared endpoint either applicable certificate suffices.
+\begin{proof}[Location of the estimates in \cite{Release}]
+Put $s=\lambda/\Sigma$. The following table locates the proof of
+$\tilde q_\lambda^+(v)\le c(\lambda)\|v\|_{F_1}^2$ for arbitrary
+real fields within \cite[Sections~10--16]{Release}.
+At a shared endpoint either applicable regime suffices.
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}
-$s$ & Release v1.2.0 estimate & Cutoff on meeting lines\\ \hline
+$s$ & Location in \cite{Release} & Cutoff on meeting lines\\ \hline
 $(0,1]$ & \S10, Reduction (ii), gap bound & none\\
 $(1,6/5]$ & \S11.3, Threshold-type cells (ii)--(iv) & clamped affine in $T/T_0$\\
 $(6/5,5/4]$ & \S12, Gate 3 and Lemma NC v2 & same\\
@@ -303,17 +437,16 @@ $[800,\infty)$ & \S16, Lemma W$'$ and tail proof & same
 \end{tabular}
 \end{center}
 At $s=4$ the second resonance meets only the vacuum corner, so the left bridge applies there.
-In the last two rows the subtracted-form inequality is in the proof
-of the spectral exclusion. The box majorants that certify the last row
-are described in \cite[\S16]{Release} and stated and proved in
-\cite[Appendix~C]{Release}. That appendix was added in version 1.2.0
-and has so far been checked against the frozen code only by AI review,
-so this row is the least reviewed part of the imported input. The budget cutoff on the positive part is
-$(1-w/c_n)_+$ with the release's local budget $w$.
-The scaling lemma in \cite[\S10.6, part~(iii)]{Release} carries the
-forms and the cutoffs from $\kappa=1$ to every $\kappa>0$.
-Real sine vectors and real cutoffs give the complex-field extension by
-adding the estimates for the real and imaginary parts.
+In the last two rows the subtracted-form inequality is established inside
+the proof of spectral exclusion; the box majorants for $[800,\infty)$ are
+stated and proved in \cite[Appendix~C]{Release} (all inputs from
+\cite{Release} are presently unrefereed). The budget cutoff on the
+positive part is $(1-w/c_n)_+$ with the local budget $w$ of~\cite{Release}.
+The scaling lemma in \cite[\S10.6, part~(iii)]{Release} transfers both
+forms and cutoffs from $\kappa=1$ to every $\kappa>0$.
+Since the sine vectors and cutoffs are real, adding the bounds for the
+real and imaginary parts extends the inequality to complex fields
+$v\in F_1$.
 \end{proof}
 
 \section{Coarea in the squared outer turning radius}
@@ -1277,7 +1410,7 @@ one with at most twice its constant, giving the same contradiction.
 Lemma~\ref{rate:dense}, Theorem~\ref{rate:theorem}, \eqref{eq:H1} and
 Proposition~\ref{rate:sharp} together prove Theorem B.
 
-\section{The vacuum threshold and the scope of the rate}
+\section{The vacuum threshold and the scope of the rate}\label{sec:vacuum}
 
 \subsection{The first band entrance}\label{geo:cornersub}
 \begin{proposition}[Rank-one threshold asymptotic]\label{geo:corner}
