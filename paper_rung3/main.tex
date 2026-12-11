@@ -26,7 +26,8 @@
 \author{Maxwell Flanagan}
 \date{December 2026\thanks{In-tree revision after release v1.2.0. The
 v1.2.0 release asset is the 20-page version; this revision rewrites the
-abstract and Section~1 and rewords Proposition~\ref{input:release}; it
+abstract and Section~1 and rewords the definition of admissible cutoffs
+in Section~\ref{sec:fourier} and Proposition~\ref{input:release}; it
 does not change the mathematical content of any statement or proof.}}
 \begin{document}
 \maketitle
@@ -36,10 +37,11 @@ We prove a trace-class limiting absorption principle for the radial
 linearised gravitational Vlasov--Poisson system around the purely
 self-gravitating isotropic \(k=3/2\) polytrope (without an external
 central point mass), conditional on two explicit structural inputs:
-strict monotonicity of the radial period and a subtracted
-Birman--Schwinger form bound across the continuous spectrum
-(Hypotheses~\textnormal{(A1)}--\textnormal{(A2)}; these are the
-computer-assisted period and Birman--Schwinger bounds of the author's
+the maximum and strict monotonicity of the radial period with the
+spectrum \([\Sigma,\infty)\) of the odd Antonov operator, and a
+subtracted Birman--Schwinger form bound
+(Hypotheses~\textnormal{(A1)}--\textnormal{(A2)}: computer-assisted
+period, spectral and Birman--Schwinger inputs of the author's
 unrefereed release v1.2.0, whose certificates are those of v1.0.0,
 unchanged). Under these hypotheses, the odd
 Antonov operator has purely absolutely continuous spectrum
@@ -1562,11 +1564,13 @@ as used in Theorem~\ref{lap:fredholm}.
 \section*{Use of AI tools}
 OpenAI Codex assisted in drafting and revising this manuscript.
 The revision made after release v1.2.0 (the abstract, Section~1, the
-wording of Proposition~\ref{input:release} and the title-page note) was
-also prepared with AI assistance, including Claude Code (Anthropic).
-A separate Claude session audited an earlier draft against the stated
-release inputs, and another audited the post-release revision on
-10 December 2026. Neither audit reran the release certificates.
+wording of the admissible cutoffs and of
+Proposition~\ref{input:release}, and the title-page note) was also
+prepared with AI assistance, including Claude Code (Anthropic).
+Separate Claude sessions audited an earlier draft against the stated
+release inputs and the first post-release revision (commit 1fe8d79,
+10 December 2026); the follow-up revision was re-audited read-only on
+11 December 2026. No audit reran the release certificates.
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}

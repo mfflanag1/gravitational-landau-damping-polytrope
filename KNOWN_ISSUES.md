@@ -73,7 +73,8 @@ pinned.
   `damping/cert/validate.py`, `damping/cert/check_corner.py` and `damping/cert/tools/exact_cw.py`
   (added on 6 December 2026). `exact_cw.py` can be rerun on every stored `.npz`.
 - The `k = 3/2` cover of Proposition 9.7 (`period/cert/colab_n64000/`, 285,854 boxes) comes from a
-  single cloud run. `check_cover_A2.py` checks its exclusions and its coverage but takes the status of
+  single cloud run. `check_cover_A2.py` (the `A2` in `cover_A2` is a region name, unrelated to Hypothesis
+  (A2) of Paper 2) checks its exclusions and its coverage but takes the status of
   each box from the record. The box certificates have not been replayed in full (about 7 CPU-hours); the
   audit of 6 December replayed 13,192 boxes with no mismatch.
 - Section 11 of the paper quotes one figure (`max T_+ <= 4.0622` over diagonal boxes) from the
