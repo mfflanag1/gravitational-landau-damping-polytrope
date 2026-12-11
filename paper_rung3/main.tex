@@ -24,7 +24,10 @@
 
 \title{Pointwise gravitational Landau damping for the\\ isotropic three-halves polytrope}
 \author{Maxwell Flanagan}
-\date{December 2026}
+\date{December 2026\thanks{In-tree revision after release v1.2.0. The
+v1.2.0 release asset is the 20-page version; this revision rewrites the
+abstract and Section~1 and rewords Proposition~\ref{input:release}; it
+does not change the mathematical content of any statement or proof.}}
 \begin{document}
 \maketitle
 
@@ -35,8 +38,10 @@ self-gravitating isotropic \(k=3/2\) polytrope (without an external
 central point mass), conditional on two explicit structural inputs:
 strict monotonicity of the radial period and a subtracted
 Birman--Schwinger form bound across the continuous spectrum
-(Hypotheses~\textnormal{(H1)}--\textnormal{(H2)}, verified in a
-companion computer-assisted preprint). Under these hypotheses, the odd
+(Hypotheses~\textnormal{(A1)}--\textnormal{(A2)}; these are the
+computer-assisted period and Birman--Schwinger bounds of the author's
+unrefereed release v1.2.0, whose certificates are those of v1.0.0,
+unchanged). Under these hypotheses, the odd
 Antonov operator has purely absolutely continuous spectrum
 \([\Sigma,\infty)\). After subtracting the stationary component, the
 gravitational force in \(L^2(\mathbb R^3)\) and potential in
@@ -95,17 +100,21 @@ This paper is purely analytic and takes as input two concrete
 properties of the \(k=3/2\) polytrope, formulated so that the analytic
 proofs in Sections~\ref{geo:section}--\ref{rate:section} can be read
 and verified completely independently of their computer-assisted
-verification in the companion preprint~\cite{Release}:
+verification in the companion preprint~\cite{Release}. (The labels
+\textnormal{(A1)}--\textnormal{(A2)} are local to this paper;
+\cite[Remark~1.10]{Release} uses \textnormal{(H1)}--\textnormal{(H6)}
+for different items.)
 \begin{itemize}
-\item[\textbf{(H1)}] \emph{Period monotonicity and essential spectrum.}
-  On the closed orbit domain \(\overline{\mathcal D_0}\), the period
+\item[\textbf{(A1)}] \emph{Period monotonicity and essential spectrum.}
+  On the closure of the orbit domain \(\mathcal D_0\) (defined in
+  Section~\ref{sec:fourier}, before \eqref{eq:phase}), the period
   \(T\) attains its unique maximum \(T_0=T(E_0,0)\) at the
   radial-vacuum corner \((E_0,0)\), satisfies \(T_E>0\) and \(T_L<0\)
   in \(\mathcal D_0\), and admits a one-sided \(C^1\) extension at
   \((E_0,0)\) with \(T_E(E_0,0)>0\) and \(T_L(E_0,0)<0\). Moreover, the
   odd Antonov operator \(A\) defined in Section~\ref{sec:fourier}
   satisfies \(\sigma(A)=[\Sigma,\infty)\).
-\item[\textbf{(H2)}] \emph{Subtracted Birman--Schwinger form bound.}
+\item[\textbf{(A2)}] \emph{Subtracted Birman--Schwinger form bound.}
   For every \(\lambda\ge\Sigma\) there exist admissible measurable
   cutoffs \(\chi_n\) (Section~\ref{sec:fourier}) such that the positive
   subtracted quadratic form \(\tilde q_\lambda^+\) on real radial fields
@@ -118,7 +127,7 @@ verification in the companion preprint~\cite{Release}:
   \(c(\Sigma)<1\) (specifically \(c(\Sigma)\le 0.8509\)).
 \end{itemize}
 Proposition~\ref{input:release} records the exact locations in
-\cite{Release} where \textnormal{(H1)}--\textnormal{(H2)} are certified
+\cite{Release} where \textnormal{(A1)}--\textnormal{(A2)} are certified
 for \(k=3/2\) (where a scaling symmetry transfers the bounds from
 \(\kappa=1\) to every \(\kappa>0\), scaling squared frequencies by
 \(\kappa^3\) while leaving \(\lambda/\Sigma\) invariant). No new
@@ -126,7 +135,7 @@ numerical computation enters this paper. Constants below may depend on
 the fixed \(\kappa\).
 
 \begin{theorema}[Pure absolute continuity and pointwise damping]
-Assume \textnormal{(H1)}--\textnormal{(H2)} for the isotropic \(k=3/2\)
+Assume \textnormal{(A1)}--\textnormal{(A2)} for the isotropic \(k=3/2\)
 polytrope. Then the odd Antonov operator \(A\) has purely absolutely
 continuous spectrum \(\sigma(A)=\sigma_{\rm ac}(A)=[\Sigma,\infty)\).
 For every \(f_{\rm in}\in\mathcal H\), let \(f_s=\Pi_{\rm stat}f_{\rm in}\)
@@ -167,7 +176,7 @@ In particular, \(h_n\) is allowed to have nonzero trace at the vacuum
 boundary \(b=\beta(a)\).
 
 \begin{theoremb}[Algebraic rate and its optimality on \(\mathcal X\)]
-Assume \textnormal{(H1)}--\textnormal{(H2)} for the isotropic \(k=3/2\)
+Assume \textnormal{(A1)}--\textnormal{(A2)} for the isotropic \(k=3/2\)
 polytrope. The space \(\mathcal X\) is dense in \(\ker(D)^\perp\). For
 every \(f_d=f_{\rm in}-f_s\in\mathcal X\) and all \(t\in\mathbb R\),
 \[
@@ -186,10 +195,38 @@ resolvent bound in Theorem~\ref{lap:fredholm} uses compactness.
 Sharpness is witnessed by a time-dependent family of wave packets
 supported away from vacuum; individual smooth data may decay faster.
 
+\begin{remark}[Scope beyond $k=3/2$]\label{rem:general}
+The analytic machinery of Sections~\ref{geo:section}--\ref{rate:section}
+uses the computer-assisted certificates of \cite{Release} only through
+the imported period and Criterion~B bounds. For an isotropic polytrope
+\(f_0=(E_0-E)_+^k\) with \(3/2\le k<7/2\) and \(\kappa>0\), the density
+\(\rho_0\propto y^{k+3/2}\) still gives \(q\in C^2[0,R^2]\) with \(q>0\)
+and \(-q'>0\), and \(p=k(E_0-E)^{k-1}\in C^{0,1/2}\). We expect
+Theorems~A and~B to extend to such \(k\) under the hypotheses
+(i) \(\sup_{\mathcal D_0}T=T(E_0,0)\) and \(T_E>0\) on \(\mathcal D_0\),
+(ii) \(\|\mathcal M_\Sigma\|<1\), and (iii) for every \(\lambda>\Sigma\)
+there is an admissible family of cutoffs \(\chi_n\) for which the
+subtracted Criterion~B form satisfies
+\(\tilde q_\lambda^+(v)\le c(\lambda)\|v\|_{F_1}^2\) with \(c(\lambda)<1\)
+for all real \(v\in F_1\). The proofs do not carry over verbatim: the
+regularity bootstrap in the proof of Lemma~\ref{geo:steady} uses
+\(\rho_0=c_0y^3\); the explicit form \(p=\tfrac32\sqrt e\) enters
+Lemma~\ref{geo:density}, the choice of representative in the proof of
+Lemma~\ref{rate:mixed} and the check of the hypotheses of \cite{MRV23}
+in Proposition~\ref{rate:sharp}; Theorem~\ref{lap:fredholm} uses the
+certified value \(0.8509\) at \(k=3/2\); and Theorem~\ref{lap:pureac}
+takes \(\sigma(A)=[\Sigma,\infty)\) from \cite[Theorem~1.3]{Release},
+which for other \(k\) would have to follow from (i)--(iii). We have not
+written out these modifications and make no claim for \(k\ne3/2\). For
+\(1<k<3/2\) the weight \(p\) is only \(C^{0,k-1}\), and the H\"older
+exponent \(1/2\) in \eqref{geo:holder} and in step~2 of the proof of
+Theorem~\ref{lap:fredholm} would have to be replaced by \(k-1\).
+\end{remark}
+
 \subsection{Architecture of the proof}
 
 Before turning to the details, we summarise the four steps linking
-\textnormal{(H1)}--\textnormal{(H2)} to Theorems~A and~B.
+\textnormal{(A1)}--\textnormal{(A2)} to Theorems~A and~B.
 
 \begin{enumerate}
 \item \emph{Fixed-pericentre coarea through every harmonic threshold
@@ -199,14 +236,14 @@ Before turning to the details, we summarise the four steps linking
   \(n\ge1\) of integrals over the orbit domain \(\mathcal D_0\). A
   standard difficulty without a central point mass or angular-momentum
   cutoff is that every harmonic band \([n^2\Sigma,n^2\Lambda_*]\)
-  enters at the vacuum corner \((E_0,0)\) and exits at the central
-  origin \((0,0)\), and bands overlap at high energy. Passing from
+  enters at the vacuum corner \((E_0,0)\) and exits at the centre
+  \((a,b)=(0,0)\), and bands overlap at high energy. Passing from
   \((E,L)\) to squared turning radii \((a,b)=(r_-^2,r_+^2)\) yields a
   closed-form factorisation \(h_{E,L}(s)=(s-a)(b-s)Q_{(s-a)/(b-a)}\)
   with \(q>0\) and \(-q'>0\) uniformly on \([0,R^2]\)
   (Lemmas~\ref{geo:steady}--\ref{geo:chart}). Holding \(a\) fixed and
-  varying \(b\) then gives a strictly negative, uniformly bounded
-  frequency derivative \(-x_b\ge c_\kappa>0\) up to all boundaries
+  varying \(b\) then gives a frequency derivative \(x_b\) that is
+  negative and bounded away from zero, \(-x_b\ge c_\kappa>0\), up to all boundaries
   (Lemma~\ref{geo:derivative}). Changing variables from \(b\) to \(x\)
   at fixed \(a\) writes \(M_z=\sum_{n\ge1}n^{-2}\int D_n(x)(x-z/n^2)^{-1}dx\),
   where each trace-class density \(D_n(x)\) vanishes identically at the
@@ -229,7 +266,7 @@ Before turning to the details, we summarise the four steps linking
   active resonant curve \(\Gamma_n=\{T=2\pi n/\sqrt\lambda\}\). Hence
   the principal value becomes an absolutely convergent integral equal
   to the subtracted form \(\tilde q_\lambda(v)\), and
-  \textnormal{(H2)} gives
+  \textnormal{(A2)} gives
   \(\|u\|_W^2=\tilde q_\lambda(v)\le\tilde q_\lambda^+(v)\le c(\lambda)\|u\|_W^2\),
   forcing \(u=0\). Compactness and high-energy decay then give a
   uniformly bounded, globally \(C^{0,1/2}\) inverse
@@ -261,8 +298,8 @@ Before turning to the details, we summarise the four steps linking
   Conversely, trace-class scattering gives a surjective wave operator
   \(W_+=\operatorname{s-lim}_{t\to\infty}e^{itH}e^{-itH_0}\), and the
   back-evolved packets \(g_t=e^{-itH_0}v\) have
-  \(\|\Phi(g_t,0)\|_{\mathcal X}=O(\sqrt t)\) while keeping
-  \(O(1)\) force at time \(t\), proving optimality in
+  \(\|\Phi(g_t,0)\|_{\mathcal X}=O(\sqrt t)\) while their force at
+  time \(t\) does not tend to zero, proving optimality in
   \(\mathcal X\) (Proposition~\ref{rate:sharp}).
   Section~\ref{sec:vacuum} finally computes the exact rank-one
   \(\delta^{3/2}\) asymptotic of \(D_1(\Sigma+\delta)\) at the vacuum
@@ -271,7 +308,7 @@ Before turning to the details, we summarise the four steps linking
 
 \noindent\textit{Organisation.} Section~\ref{sec:fourier} introduces the
 orbital Fourier representation, Birman--Schwinger form, and pointers to
-the companion verification of \textnormal{(H1)}--\textnormal{(H2)}.
+the companion verification of \textnormal{(A1)}--\textnormal{(A2)}.
 Section~\ref{geo:section} constructs the \((a,b)\)-coarea chart and
 proves the \(C^{0,1/2}\) trace-class density bounds.
 Section~\ref{lap:section} proves the limiting absorption principle,
@@ -281,34 +318,6 @@ system~\eqref{eq:first} to finish Theorem~A.
 Section~\ref{rate:section} proves Theorem~B. Section~\ref{sec:vacuum}
 analyses the vacuum threshold and compares the scope of the rate with
 related work.
-
-\begin{remark}[Scope beyond $k=3/2$]\label{rem:general}
-The analytic machinery of Sections~\ref{geo:section}--\ref{rate:section}
-uses the computer-assisted certificates of \cite{Release} only through
-the imported period and Criterion~B bounds. For an isotropic polytrope
-\(f_0=(E_0-E)_+^k\) with \(3/2\le k<7/2\) and \(\kappa>0\), the density
-\(\rho_0\propto y^{k+3/2}\) still gives \(q\in C^2[0,R^2]\) with \(q>0\)
-and \(-q'>0\), and \(p=k(E_0-E)^{k-1}\in C^{0,1/2}\). We expect
-Theorems~A and~B to extend to such \(k\) under the hypotheses
-(i) \(\sup_{\mathcal D_0}T=T(E_0,0)\) and \(T_E>0\) on \(\mathcal D_0\),
-(ii) \(\|\mathcal M_\Sigma\|<1\), and (iii) for every \(\lambda>\Sigma\)
-there is an admissible family of cutoffs \(\chi_n\) for which the
-subtracted Criterion~B form satisfies
-\(\tilde q_\lambda^+(v)\le c(\lambda)\|v\|_{F_1}^2\) with \(c(\lambda)<1\)
-for all real \(v\in F_1\). The proofs do not carry over verbatim: the
-regularity bootstrap in the proof of Lemma~\ref{geo:steady} uses
-\(\rho_0=c_0y^3\); the explicit form \(p=\tfrac32\sqrt e\) enters
-Lemma~\ref{geo:density}, the choice of representative in the proof of
-Lemma~\ref{rate:mixed} and the check of the hypotheses of \cite{MRV23}
-in Proposition~\ref{rate:sharp}; Theorem~\ref{lap:fredholm} uses the
-certified value \(0.8509\) at \(k=3/2\); and Theorem~\ref{lap:pureac}
-takes \(\sigma(A)=[\Sigma,\infty)\) from \cite[Theorem~1.3]{Release},
-which for other \(k\) would have to follow from (i)--(iii). We have not
-written out these modifications and make no claim for \(k\ne3/2\). For
-\(1<k<3/2\) the weight \(p\) is only \(C^{0,k-1}\), and the H\"older
-exponent \(1/2\) in \eqref{geo:holder} and in step~2 of the proof of
-Theorem~\ref{lap:fredholm} would have to be replaced by \(k-1\).
-\end{remark}
 
 \section{Orbital Fourier representation and field normalisation}\label{sec:fourier}
 Radial integration in position, followed by polar integration in the
@@ -408,19 +417,23 @@ there, uniformly in $L$. For $\tilde q_\lambda$ use
 $\mathcal S_{n,\chi}v$ in place of $S_nv$. For $\tilde q_\lambda^+$
 use $p\max(c_n,0)$, with zero assigned on $\Gamma_n$.
 
-\begin{proposition}[Verification of \textnormal{(H1)}--\textnormal{(H2)} at $k=3/2$ in \cite{Release}]\label{input:release}
-For the isotropic $k=3/2$ polytrope at every $\kappa>0$, the companion
-computer-assisted preprint~\cite{Release} establishes Hypothesis~\textnormal{(H1)}
-in \cite[Theorems~1.3 and~1.4]{Release} and Hypothesis~\textnormal{(H2)}
-across $(0,\infty)$: for every $\lambda>0$, the cutoffs below give
+\begin{proposition}[Verification of \textnormal{(A1)}--\textnormal{(A2)} at $k=3/2$ in \cite{Release}]\label{input:release}
+For the isotropic $k=3/2$ polytrope at every $\kappa>0$, the author's
+unrefereed computer-assisted release v1.2.0~\cite{Release} establishes
+Hypothesis~\textnormal{(A1)} in \cite[Theorems~1.3 and~1.4]{Release}.
+Under the verified-regime estimates of release v1.2.0, for every
+$\kappa>0$ and $\lambda>0$ the cutoffs below give
 $\tilde q_\lambda^+(v)\le c(\lambda)\|v\|_{F_1}^2$ for every real
-$v\in F_1$, with $c(\lambda)<1$; for $0<\lambda\le\Sigma$ there is no
+$v\in F_1$, with $c(\lambda)<1$; this contains Hypothesis~\textnormal{(A2)}.
+For $0<\lambda\le\Sigma$ there is no
 subtraction and one may take $c(\lambda)=0.8509$.
 \end{proposition}
 \begin{proof}[Location of the estimates in \cite{Release}]
 Put $s=\lambda/\Sigma$. The following table locates the proof of
 $\tilde q_\lambda^+(v)\le c(\lambda)\|v\|_{F_1}^2$ for arbitrary
-real fields within \cite[Sections~10--16]{Release}.
+real fields within \cite[Sections~10--16]{Release}; the trace lemmas
+of \cite[\S11.4 and \S15]{Release} are proved in
+\cite[Appendices~A and~B]{Release}.
 At a shared endpoint either applicable regime suffices.
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}
@@ -438,9 +451,12 @@ $[800,\infty)$ & \S16, Lemma W$'$ and tail proof & same
 \end{center}
 At $s=4$ the second resonance meets only the vacuum corner, so the left bridge applies there.
 In the last two rows the subtracted-form inequality is established inside
-the proof of spectral exclusion; the box majorants for $[800,\infty)$ are
-stated and proved in \cite[Appendix~C]{Release} (all inputs from
-\cite{Release} are presently unrefereed). The budget cutoff on the
+the proof of spectral exclusion. The box majorants that certify the last
+row are described in \cite[\S16]{Release} and stated and proved in
+\cite[Appendix~C]{Release}. That appendix was added in version 1.2.0
+and has so far been checked against the frozen code only by AI review,
+so this row is the least reviewed part of the imported input. (All
+inputs from \cite{Release} are presently unrefereed.) The budget cutoff on the
 positive part is $(1-w/c_n)_+$ with the local budget $w$ of~\cite{Release}.
 The scaling lemma in \cite[\S10.6, part~(iii)]{Release} transfers both
 forms and cutoffs from $\kappa=1$ to every $\kappa>0$.
@@ -1545,8 +1561,12 @@ as used in Theorem~\ref{lap:fredholm}.
 
 \section*{Use of AI tools}
 OpenAI Codex assisted in drafting and revising this manuscript.
+The revision made after release v1.2.0 (the abstract, Section~1, the
+wording of Proposition~\ref{input:release} and the title-page note) was
+also prepared with AI assistance, including Claude Code (Anthropic).
 A separate Claude session audited an earlier draft against the stated
-release inputs. That audit did not rerun the release certificates.
+release inputs, and another audited the post-release revision on
+10 December 2026. Neither audit reran the release certificates.
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}

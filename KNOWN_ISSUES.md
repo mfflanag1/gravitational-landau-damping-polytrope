@@ -5,8 +5,9 @@ unsound. Most sit in files that belong to one of the seven frozen certificate ma
 cannot be edited without a new freeze, because the cell records and the tail record embed the hashes of
 the programs that produced them.
 
-The findings come from the re-audit of 3 December 2026 and the audit of 6 December 2026 (see "Review
-Status" in `README.md` and Section 18 of `paper_full/main.tex`). Line numbers refer to the files as frozen.
+The findings come from the re-audit of 3 December 2026, the audit of 6 December 2026 and the bug-class
+sweep of 8 December 2026 (see [`AUDIT_LOG.md`](AUDIT_LOG.md) and Section 18 of `paper_full/main.tex`).
+Line numbers refer to the files as frozen.
 
 ## 1. Wrong or missing comments in frozen files
 
@@ -71,7 +72,7 @@ pinned.
   and exact-rational checks are archived as logs in `damping/cert/logs/`, with the checking programs
   `damping/cert/validate.py`, `damping/cert/check_corner.py` and `damping/cert/tools/exact_cw.py`
   (added on 6 December 2026). `exact_cw.py` can be rerun on every stored `.npz`.
-- The `k = 3/2` cover of Proposition 6.6 (`period/cert/colab_n64000/`, 285,854 boxes) comes from a
+- The `k = 3/2` cover of Proposition 9.7 (`period/cert/colab_n64000/`, 285,854 boxes) comes from a
   single cloud run. `check_cover_A2.py` checks its exclusions and its coverage but takes the status of
   each box from the record. The box certificates have not been replayed in full (about 7 CPU-hours); the
   audit of 6 December replayed 13,192 boxes with no mismatch.
@@ -135,3 +136,24 @@ on 4 December 2026 as the paper cites them.
 The paper cites Remark 7.6 of Hadžić, Rein and Straub (Arch. Ration. Mech. Anal. 243, 2022) for the lower
 bound of the operator restricted to odd functions. In arXiv:2102.11672v2 that statement is part (b) of
 the remark. The lettering in the published version was not checked.
+
+## 7. Found by the bug-class sweep of 8 December 2026
+
+None of these affects a recorded bound. The full list of that sweep's findings (S1, M1–M10) and its scope
+limits are in [`AUDIT_LOG.md`](AUDIT_LOG.md).
+
+- **S1 (latent).** `damping/cert/src_v3/qeval.py`, `Q(..., upper=False)`: its docstring requires
+  `ib > ia` and leaves degenerate node pairs to the callers, and on such pairs the lower path returns
+  false values (for example `1.33e23` where `q` is at most `0.59993`). Two `v6` callers do not mask them:
+  `damping/embedded_cert/v6/strip_cert.py`, lines 167–169, and `band_cert4.py`, line 115. In every
+  recorded `v6` cell no degenerate box is in Γ: the recorded cells stop at η_hi = 1/5, and a degenerate
+  box would first enter Γ at η_hi = 9/40. The later engines (`mid/*/nc_strip.py`, `tail/v3/bw_cert.py`,
+  `tail/cells_v3/dir_ops.py` and `lemmaB.py`) call `Q` through explicit masks. Before any reuse of `v6` at
+  larger η, these callers must mask `ib1e > ia1` or `qeval.Q` must raise.
+- **M2.** `damping/tail/v3/bwp_cert.py`, line 96: `wl = max(dn(dh - db), 0.0)` is used as a lower bound of
+  `(b0 - a0)+`, but `dh` and `db` are both rounded up, so `wl` can exceed the true value by about 2 ulp. This
+  affects only `I1^R` on diagonal boxes, at about 1e-16 relative, but it contradicts Remark C.15 of the
+  paper (every quantity entering from below is rounded down). The fix would be `dn(b0 - a0)`.
+- **M10.** `damping/embedded_cert/v6/threshold_cell.py` reads the step-1 record
+  `damping/cert/runs/v3_k3_2_L1024_nr512_ew.json` next to its `.npz` (lines 29 and 46–47). That `.json`
+  is not in this repository, so `B_off` for Theorem T cannot be rerun from the tag alone.
